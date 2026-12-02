@@ -184,6 +184,9 @@ namespace YAESU_FT_891_Front_End
 
             fT891S_SerialPort.OpenPort(FT891S_CatManager.currentRadioState.ComPort);
 
+            Console.Write("Port is ");
+            Console.WriteLine(FT891S_CatManager.currentRadioState.ComPort);
+
             sprite = new Sprite(this, WaterfallCanvas, BandScopeCanvas);
 
             waterFallSweep = new WaterFallSweep(this, BandScopeCanvas, SweepYellowCursorCanvas);
@@ -1904,18 +1907,56 @@ namespace YAESU_FT_891_Front_End
             fT891S_SerialPort.LoadComPorts();
         }
 
+        private int selectedCOMPortDestination;
+        private void ComPortDestinationTextBlock_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is TextBlock textBlock && textBlock.Tag is string selectedPort)
+            {
+                switch (selectedPort)
+                {
+                    case "0"://Rig CAT Port
+                        selectedCOMPortDestination = 0;
+                        CATControllerComPortNameTextBlock.Background = (SolidColorBrush)new BrushConverter().ConvertFromString("#444444");
+                        ComPortNameTextBlock.Background = new SolidColorBrush(Colors.Black);
+                        break;
+                    case "1"://CAT Controller Port
+                        selectedCOMPortDestination = 1;
+                        ComPortNameTextBlock.Background = (SolidColorBrush)new BrushConverter().ConvertFromString("#444444");
+                        CATControllerComPortNameTextBlock.Background = new SolidColorBrush(Colors.Black);
+                        break;
+                }
+            }
+        }
         private void ComPortTile_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button button && button.Tag is string selectedPort)
             {
-                ComPortNameTextBlock.Text = selectedPort;
-                FT891S_CatManager.currentRadioState.ComPort = selectedPort;
-                ComportTextBlock.Text = selectedPort;
+                if (selectedCOMPortDestination >= 0 && selectedCOMPortDestination <= 1)
+                {
+                    switch (selectedCOMPortDestination)
+                    {
+                        case 0:
+                            ComPortNameTextBlock.Text = selectedPort;
+                            FT891S_CatManager.currentRadioState.ComPort = selectedPort;
+                            ComportTextBlock.Text = selectedPort;
+                            break;
+                        case 1:
+                            CATControllerComPortNameTextBlock.Text = selectedPort;
+                            FT891S_CatManager.currentRadioState.CATControllerComPort = selectedPort;
+                            //ComportTextBlock.Text = selectedPort;
+                            break;
+                    }
 
-                // The user clicked a specific COM port tile
-                System.Diagnostics.Debug.WriteLine($"Selected Port: {selectedPort}");
+                    // The user clicked a specific COM port tile
+                    System.Diagnostics.Debug.WriteLine($"Selected Port: {selectedPort}");
+                }
+                else
+                {
+                    // The user clicked a specific COM port tile
+                    System.Diagnostics.Debug.WriteLine("Please select a serial port first");
 
-                // TODO: Highlight the active selection visually or initiate connection to the FT-891
+                    // TODO: Highlight the active selection visually or initiate connection to the FT-891
+                }
             }
         }
 
@@ -2015,6 +2056,7 @@ namespace YAESU_FT_891_Front_End
             }
         }
 
+        
         private void CallSignButton_Click(object sender, RoutedEventArgs e)
         {
             EventHorizonRequesterNotification msg = new EventHorizonRequesterNotification(this, new OracleCustomMessage { MessageTitleTextBlock = "FT891S Information Request", InformationTextBlock = "Please enter a valid call sign!" }, RequesterTypes.Input);
@@ -2128,5 +2170,6 @@ namespace YAESU_FT_891_Front_End
             else if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.CB)
                 SelectMeter(Meters.Analogue);
         }
+
     }
 }

@@ -82,6 +82,7 @@ namespace FT891S_CatControl
         public FastStep FastStep { get; set; }
 
         public String ComPort { get; set; }
+        public String CATControllerComPort { get; set; }
         public int DeveloperMode { get; set; } = (int)DeveloperModes.DeveloperMode_OFF;
         public String CallSign { get; set; }
 

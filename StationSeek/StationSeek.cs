@@ -21,13 +21,14 @@ namespace YAESU_FT_891_Front_End
         public const byte _40M = 2;
         public const byte _30M = 3;
         public const byte _20M = 4;
-        public const byte _15M = 5;
-        public const byte _12M = 6;
-        public const byte _11M = 7;
-        public const byte _10M = 8;
-        public const byte _6M = 9;
-        public const byte _START = 10;
-        public const byte _STOP = 11;
+        public const byte _17M = 5;
+        public const byte _15M = 6;
+        public const byte _12M = 7;
+        public const byte _11M = 8;
+        public const byte _10M = 9;
+        public const byte _6M = 10;
+        public const byte _START = 11;
+        public const byte _STOP = 12;
     }
     public struct StationScopeTransportButtons
     {
@@ -312,6 +313,7 @@ namespace YAESU_FT_891_Front_End
                 mainWindow._40MATextBlock.Foreground = new SolidColorBrush(Colors.White);
                 mainWindow._30MATextBlock.Foreground = new SolidColorBrush(Colors.White);
                 mainWindow._20MATextBlock.Foreground = new SolidColorBrush(Colors.White);
+                mainWindow._17MATextBlock.Foreground = new SolidColorBrush(Colors.White);
                 mainWindow._15MATextBlock.Foreground = new SolidColorBrush(Colors.White);
                 mainWindow._12MATextBlock.Foreground = new SolidColorBrush(Colors.White);
                 mainWindow._11MATextBlock.Foreground = new SolidColorBrush(Colors.White);
@@ -445,6 +447,31 @@ namespace YAESU_FT_891_Front_End
                     CurrentThresholdValue = currentStationSeekCriteria.Threshold;
                     mainWindow.ThresholdValueLabel.Content = CurrentThresholdValue.ToString();
                     mainWindow._20MATextBlock.Foreground = new SolidColorBrush(Colors.Orange);
+                    break;
+                case ScanBands._17M:
+                    CurrentScanBand = ScanBands._17M;
+                    mainWindow.ScanBandStartFreqTextBlock.Text = "18.068.000";
+                    mainWindow.ScanBandEndFreqTextBlock.Text = "18.168.000";
+                    mainWindow.ScanBandModeTextBlock.Text = "USB";
+                    mainWindow.ScanBandStepFreqTextBlock.Text = "500";
+
+                    currentStationSeekCriteria.ScanBand = ScanBands._17M;
+                    currentStationSeekCriteria.StartFreq = 18068000;
+                    currentStationSeekCriteria.EndFreq = 18168000;
+                    currentStationSeekCriteria.RadioMode = RadioMode.USB;
+                    currentStationSeekCriteria.StepFreq = 500;
+                    currentStationSeekCriteria.Threshold = 5;
+
+                    mainWindow.ScanBandStartFreqDisplay.Frequency = currentStationSeekCriteria.StartFreq;
+                    mainWindow.ScanBandEndFreqDisplay.Frequency = currentStationSeekCriteria.EndFreq;
+                    mainWindow.ScanBandStepFreqDisplay.Frequency = currentStationSeekCriteria.StepFreq;
+
+                    mainWindow.Mode_ModeChange(currentStationSeekCriteria.RadioMode);
+                    mainWindow.modeUserControl.ChangeMode(currentStationSeekCriteria.RadioMode);
+
+                    CurrentThresholdValue = currentStationSeekCriteria.Threshold;
+                    mainWindow.ThresholdValueLabel.Content = CurrentThresholdValue.ToString();
+                    mainWindow._17MATextBlock.Foreground = new SolidColorBrush(Colors.Orange);
                     break;
                 case ScanBands._15M:
                     CurrentScanBand = ScanBands._15M;

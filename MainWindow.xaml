@@ -824,7 +824,7 @@
                         </Grid>
                     </Canvas>
 
-                    <Canvas x:Name="SettingsTabCanvas" Canvas.Left="274" Canvas.Top="97" Style="{StaticResource DisplayCanvasStyle}" Background="Transparent" Visibility="Hidden">
+                    <Canvas x:Name="SettingsTabCanvas" Canvas.Left="274" Canvas.Top="97" Style="{StaticResource DisplayCanvasStyle}" Background="Transparent" Visibility="Collapsed">
                         <Grid Margin="10">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="20"/>
@@ -832,9 +832,9 @@
                                 <RowDefinition Height="40"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="140"/>
                                 <ColumnDefinition Width="90"/>
-                                <ColumnDefinition Width="310"/>
+                                <ColumnDefinition Width="300"/>
                                 <ColumnDefinition Width="100"/>
                             </Grid.ColumnDefinitions>
 
@@ -844,12 +844,14 @@
                                 <TextBlock Text="COM PORT" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
                                 <TextBlock Text="CALL SIGN" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
                                 <TextBlock Text="DEVELOPER MODE" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
+                                <TextBlock Text="CAT CONTROLLER PORT" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
                             </StackPanel>
 
                             <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical">
-                                <TextBlock x:Name="ComPortNameTextBlock" Text="COM8" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0"/>
+                                <TextBlock x:Name="ComPortNameTextBlock" Tag="0" Text="COM8" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0" Background="#444444" IsHitTestVisible="True" MouseLeftButtonDown="ComPortDestinationTextBlock_MouseLeftButtonDown"/>
                                 <TextBlock x:Name="CallSignTextBlock" Text="G7UIV" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0"/>
                                 <TextBlock x:Name="DeveloperModeTextBlock" Text="OFF" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0"/>
+                                <TextBlock x:Name="CATControllerComPortNameTextBlock" Tag="1" Text="COM3" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0" Background="#444444" IsHitTestVisible="True" MouseLeftButtonDown="ComPortDestinationTextBlock_MouseLeftButtonDown"/>
                             </StackPanel>
 
                             <ScrollViewer Grid.Row="1" Grid.Column="2" VerticalScrollBarVisibility="Auto">
@@ -1323,61 +1325,67 @@
                                             <TextBlock x:Name="_160MBTextBlock" Text="1.8Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="1" Canvas.Left="73" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="1" Canvas.Left="68" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_80MATextBlock" Text="80M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_80MBTextBlock" Text="3.5Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="2" Canvas.Left="126" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="2" Canvas.Left="116" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_40MATextBlock" Text="40M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_40MBTextBlock" Text="7Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="3" Canvas.Left="179" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="3" Canvas.Left="164" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_30MATextBlock" Text="30M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_30MBTextBlock" Text="10Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="4" Canvas.Left="232" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="4" Canvas.Left="212" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_20MATextBlock" Text="20M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_20MBTextBlock" Text="14Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="5" Canvas.Left="285" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="5" Canvas.Left="260" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                        <StackPanel Orientation="Vertical">
+                                            <TextBlock x:Name="_17MATextBlock" Text="17M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                                            <TextBlock x:Name="_17MBTextBlock" Text="18Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Tag="6" Canvas.Left="308" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_15MATextBlock" Text="15M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_15MBTextBlock" Text="21Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="6" Canvas.Left="338" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="7" Canvas.Left="356" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_12MATextBlock" Text="12M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_12MBTextBlock" Text="24.5Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="7" Canvas.Left="391" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="8" Canvas.Left="404" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_11MATextBlock" Text="11M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_11MBTextBlock" Text="27Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="8" Canvas.Left="444" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="9" Canvas.Left="452" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_10MATextBlock" Text="10M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_10MBTextBlock" Text="28Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="9" Canvas.Left="497" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="10" Canvas.Left="500" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="_6MATextBlock" Text="6M" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                                             <TextBlock x:Name="_6MBTextBlock" Text="50Mhz" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
                                     </Border>
-                                    <Border Tag="10" Canvas.Left="550" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" Width="69" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
+                                    <Border Tag="11" Canvas.Left="548" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" Width="71" MouseLeftButtonDown="StationScopeBandButtons_MouseLeftButtonDown">
                                         <StackPanel Orientation="Vertical">
                                             <TextBlock x:Name="StartStopTextBlock" Text="START" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="White"/>
                                         </StackPanel>
