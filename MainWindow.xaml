@@ -63,18 +63,20 @@
                         <TextBlock Width="150" Text="MULTI" FontSize="15" FontWeight="Bold" Foreground="White" TextAlignment ="Center" Opacity="0.6"/>
                     </Canvas>
 
-                    <Canvas Canvas.Left="206" Canvas.Top="63" Width="90" Height="10" Background="#22444444" IsHitTestVisible="False" MouseLeftButtonDown="TimeSliceOnOffCanvas_MouseLeftButtonDown">
-                        <TextBlock Canvas.Top="-3" Text="DEVELOPER MODE" FontSize="10" FontWeight="Bold" Foreground="#ff8d7a69"/>
-                        <TextBlock x:Name="DeveloperModeOnOffTextBlock" Canvas.Left="94" Canvas.Top="-3" Text="OFF" FontSize="10" FontWeight="Bold" Foreground="White" Opacity="0.6"/>
+                    <Canvas Canvas.Left="194" Canvas.Top="63" Width="53" Height="10" Background="#22444444" IsHitTestVisible="False" MouseLeftButtonDown="TimeSliceOnOffCanvas_MouseLeftButtonDown">
+                        <TextBlock Canvas.Top="-3" Text="DEV MD" FontSize="10" FontWeight="Bold" Foreground="#ff8d7a69"/>
+                        <TextBlock x:Name="DeveloperModeOnOffTextBlock" Canvas.Left="42" Canvas.Top="-3" Text="OFF" FontSize="10" FontWeight="Bold" Foreground="White" Opacity="0.6"/>
                     </Canvas>
                     
-                    <Canvas Canvas.Left="316" Canvas.Top="63" Width="230" Height="10" IsHitTestVisible="False">
-                        <TextBlock Canvas.Left="12" Canvas.Top="-3" Text="COM PORT" FontSize="10" FontWeight="Bold" Foreground="#ff8d7a69"/>
-                        <TextBlock x:Name="ComportTextBlock" Canvas.Left="66" Canvas.Top="-3" Text="COM8" Width="34" FontSize="10" Foreground="White" Opacity="0.6" TextAlignment="Left" HorizontalAlignment="Left"/>
-                        <Rectangle x:Name="ComportGreenRectangle" Canvas.Left="101" Canvas.Top="-1" Height="10" Width="20" StrokeThickness="0" Stroke="Black" Fill="LightGreen" Opacity="0.2"/>
-                        <TextBlock Canvas.Left="128" Canvas.Top="-3" Text="RADIO ID" FontSize="10" FontWeight="Bold" Foreground="#ff8d7a69"/>
-                        <TextBlock x:Name="RadioIDTextBlock" Canvas.Left="180" Canvas.Top="-3" Text="??????" Width="34" FontSize="10" Foreground="White" Opacity="0.6" TextAlignment="Left" HorizontalAlignment="Left"/>
-                        <Rectangle x:Name="RadioIDAmberLED" Canvas.Left="214" Canvas.Top="-1" Height="10" Width="20" StrokeThickness="0" Stroke="Black" Fill="Orange" Opacity="0.2"/>
+                    <Canvas Canvas.Left="260" Canvas.Top="63" Width="230" Height="10" IsHitTestVisible="False">
+                        <TextBlock Canvas.Left="0" Canvas.Top="-3" Text="COM PORTS" FontSize="10" FontWeight="Bold" Foreground="#ff8d7a69"/>
+                        <TextBlock x:Name="ComportTextBlock" Canvas.Left="62" Canvas.Top="-3" Text="COM8" ToolTip="RIG" Width="34" FontSize="10" Foreground="White" Opacity="0.6" TextAlignment="Left" HorizontalAlignment="Left"/>
+                        <Rectangle x:Name="ComportGreenRectangle" Canvas.Left="98" Canvas.Top="-1" Height="10" Width="20" StrokeThickness="0" Stroke="Black" Fill="LightGreen" Opacity="0.2"/>
+                        <TextBlock x:Name="CATControllerComportTextBlock" Canvas.Left="124" Canvas.Top="-3" Text="COM8" ToolTip="CAT CTR" Width="34" FontSize="10" Foreground="White" Opacity="0.6" TextAlignment="Left" HorizontalAlignment="Left"/>
+                        <Rectangle x:Name="CATControllerComportGreenRectangle" Canvas.Left="160" Canvas.Top="-1" Height="10" Width="20" StrokeThickness="0" Stroke="Black" Fill="LightGreen" Opacity="0.2"/>
+                        <TextBlock Canvas.Left="188" Canvas.Top="-3" Text="RADIO ID" FontSize="10" FontWeight="Bold" Foreground="#ff8d7a69"/>
+                        <TextBlock x:Name="RadioIDTextBlock" Canvas.Left="238" Canvas.Top="-3" Text="??????" Width="34" FontSize="10" Foreground="White" Opacity="0.6" TextAlignment="Left" HorizontalAlignment="Left"/>
+                        <Rectangle x:Name="RadioIDAmberLED" Canvas.Left="276" Canvas.Top="-1" Height="10" Width="20" StrokeThickness="0" Stroke="Black" Fill="Orange" Opacity="0.2"/>
                     </Canvas>
 
                     <Canvas Canvas.Left="560" Canvas.Top="63" Width="52" Height="10" Background="#22444444" MouseLeftButtonDown="TimeSliceOnOffCanvas_MouseLeftButtonDown">

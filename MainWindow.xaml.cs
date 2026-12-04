@@ -38,6 +38,8 @@ namespace YAESU_FT_891_Front_End
 
         public FT891S_SerialPort fT891S_SerialPort;
 
+        public CatController catController;
+
         public FrequencyManagement frequencyManagement;
 
         public int TranceiverTXRXState = TranceiverStates.RadioTXOff;
@@ -137,6 +139,8 @@ namespace YAESU_FT_891_Front_End
         {
             fT891S_SerialPort = new FT891S_SerialPort(this);
 
+            catController = new CatController(this);
+
             memorySlot = new MemorySlot(this);
 
             qMBRigStates = new QMBRigStates(this);
@@ -186,6 +190,11 @@ namespace YAESU_FT_891_Front_End
 
             Console.Write("Port is ");
             Console.WriteLine(FT891S_CatManager.currentRadioState.ComPort);
+
+            catController.ConnectToCATControllerComPort(FT891S_CatManager.currentRadioState.CATControllerComPort);
+
+            Console.Write("CAT Controller Port is ");
+            Console.WriteLine(FT891S_CatManager.currentRadioState.CATControllerComPort);
 
             sprite = new Sprite(this, WaterfallCanvas, BandScopeCanvas);
 
@@ -308,6 +317,8 @@ namespace YAESU_FT_891_Front_End
             }
 
             _catManager.StopOutgoingDataLoop();
+
+            //catController.DisconnectCATControllerSerialPort();
 
             // Save the current state back to disk
             RadioStateManager.SaveState(FT891S_CatManager.currentRadioState);
