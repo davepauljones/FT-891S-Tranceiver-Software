@@ -22,7 +22,7 @@ namespace YAESU_FT_891_Front_End
         private string _modeHex = "2"; // 2 = USB
         private int _txPower = 25;
         //private int _afGain = 120;
-        private int _rfGain = 30;
+        //private int _rfGain = 30;
         private int _sMeter = 85;
         private int _nbMode = 0;
         private int _nrMode = 0;
@@ -231,8 +231,37 @@ namespace YAESU_FT_891_Front_End
                     break;
 
                 case "RG": // RF Gain (RG0; read)
-                    isRoutinePoll = true;
-                    SendCat($"RG0{_rfGain:D3};", isRoutinePoll);
+                    if (payload.Length <= 1)
+                    {
+                        isRoutinePoll = true;
+                        SendCat($"RG0{FT891S_CatManager.currentRadioState.RFGain:D3};", isRoutinePoll);
+                    }
+                    else
+                    {
+                        // Payload format from setRFGain is "0" + 3-digit gain (e.g., "0150")
+                        string numPart = payload.Length >= 4 ? payload.Substring(1, 3) : payload;
+                        if (int.TryParse(numPart, out int newRf))
+                        {
+                            if (newRf < 0) newRf = 0;
+                            if (newRf > FT891S_CatManager.currentRadioState.RFGainMaxValue) newRf = FT891S_CatManager.currentRadioState.RFGainMaxValue;
+
+                            FT891S_CatManager.currentRadioState.RFGain = newRf;
+                            isRoutinePoll = false; // Show write commands even when hiding routine polls
+                            UpdateUi(async () =>
+                            {
+                                FT891S_CatManager.currentRadioState.RFGain = Math.Min(Math.Max(FT891S_CatManager.currentRadioState.RFGain, 0), FT891S_CatManager.currentRadioState.RFGainMaxValue);
+
+                                if (FT891S_CatManager.currentRadioState.RFGain == 0)
+                                    mainWindow.RFGainTextBlock.Foreground = new SolidColorBrush(Colors.Red);
+                                else
+                                    mainWindow.Foreground = new SolidColorBrush(Colors.White);
+
+                                mainWindow.RFGainTextBlock.Text = FT891S_CatManager.currentRadioState.RFGain.ToString() + " RF";
+
+                                await mainWindow._catManager.SendCatCommandAsync("RG", new object[] { 0, FT891S_CatManager.currentRadioState.RFGain }, mainWindow._catManager.OutGoingDataLoopDelay);
+                            });
+                        }
+                    }
                     break;
 
                 case "NB": // Noise Blanker (NB0; read)

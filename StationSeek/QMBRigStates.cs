@@ -257,7 +257,7 @@ namespace YAESU_FT_891_Front_End
         {
             mainWindow.frequencyManagement.SetFrequency(MemorySlot.MemorySlots.VFO_A, radioState.VfoAFrequency, mainWindow.MainFrequencyTextBlock);
 
-            await mainWindow._catManager.SendCatCommandAsync("RG", new object[] { 0, 30 }, mainWindow._catManager.OutGoingDataLoopDelay);
+            await mainWindow._catManager.SendCatCommandAsync("RG", new object[] { 0, FT891S_CatManager.currentRadioState.RFGainMaxValue }, mainWindow._catManager.OutGoingDataLoopDelay);
         }
 
         public async void QMBStore()
