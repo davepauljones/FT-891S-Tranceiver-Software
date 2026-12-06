@@ -88,75 +88,75 @@
 
         <Canvas>
 
-            <Border Canvas.Left="-1" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" Width="20" CornerRadius="0,0,0,24" BorderThickness="0"/>
+            <Border Canvas.Left="-1" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="20" CornerRadius="0,0,0,24" BorderThickness="0"/>
 
-            <Border Tag="0" Canvas.Left="20" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="0" Canvas.Left="20" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="EDIT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="LOCKED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="1" Canvas.Left="73" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="1" Canvas.Left="73" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="START" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="STOPPED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="2" Canvas.Left="126" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="2" Canvas.Left="126" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="DELAY" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="5s" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="3" Canvas.Left="179" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="3" Canvas.Left="179" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="REPEAT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="OFF" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="4" Canvas.Left="232" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="4" Canvas.Left="232" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="SEND" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="A" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="5" Canvas.Left="285" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="5" Canvas.Left="285" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="EDIT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="LOCKED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="6" Canvas.Left="338" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="6" Canvas.Left="338" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="START" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="STOPPED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="7" Canvas.Left="391" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="7" Canvas.Left="391" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="DELAY" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="5s" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="8" Canvas.Left="444" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="8" Canvas.Left="444" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="REPEAT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="OFF" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="9" Canvas.Left="497" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="9" Canvas.Left="497" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="SEND" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="B" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="10" Canvas.Left="550" Canvas.Top="129" ToolTip="START / STOP DECODING" Style="{StaticResource StationScopeButtonBorderStyle}" Width="69" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
+            <Border Tag="10" Canvas.Left="550" Canvas.Top="129" ToolTip="START / STOP DECODING" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="69" MouseLeftButtonDown="MorseCodeButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="START" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
 
-            <Border Canvas.Left="620" Canvas.Top="129" Style="{StaticResource StationScopeButtonBorderStyle}" Width="21" CornerRadius="0,0,24,0"/>
+            <Border Canvas.Left="620" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="21" CornerRadius="0,0,24,0"/>
 
         </Canvas>
 
