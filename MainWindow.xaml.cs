@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using YAESU_FT_891_Front_End.Misc;
 using YAESU_FT_891_Front_End.Models;
 using YAESU_FT_891_Front_End.Radio;
 using static YAESU_FT_891_Front_End.Animations;
@@ -243,6 +244,8 @@ namespace YAESU_FT_891_Front_End
 
             //await memorySlot.GetVFOs();
 
+            Init_FunctionButtonsABC();
+
             if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
             {
                 //Speech Recognition   
@@ -255,18 +258,12 @@ namespace YAESU_FT_891_Front_End
 
                 buttonConsole.UpdateButton(StatusBarIndicatorConsole.Console.Recognition, true, true, false, false, false);
 
-                //QRZ
-                QRZExpandRetractButtonAreaCanvas.Visibility = Visibility.Visible;
-
                 //Display Switched Un implemented so far
                 TuneTextBlock.Visibility = Visibility.Visible;
                 CenterCursorFixTextBlock.Visibility = Visibility.Visible;
             }
             else
             {
-                //QRZ
-                QRZExpandRetractButtonAreaCanvas.Visibility = Visibility.Collapsed;
-
                 //Display Switched Un implemented so far
                 TuneTextBlock.Visibility = Visibility.Collapsed;
                 CenterCursorFixTextBlock.Visibility = Visibility.Collapsed;
@@ -698,16 +695,19 @@ namespace YAESU_FT_891_Front_End
             if (!isDragging) return;
             e.Handled = true;
 
-            Point pos = e.GetPosition(VFOKnobAreaCanvas);
-            double deltaY = _lastMousePos.Y - pos.Y;
-
-            if (DateTime.Now > (RigBlurVFOKnobAreaCanvas_PreviewMouseDown_DateTime + TimeSpan.FromMilliseconds(250)))
+            if (FT891S_CatManager.currentRadioState.LockVFO == LockVFO.LockVFO_OFF)
             {
-                ApplyKnobInput(deltaY); // Your specific business logic
-                ProcessKnobRotation(ref _lastBlurSpeed, ref _blurImpulse, ref _lastMoveTime, RigBlurVFOCanvas, deltaY);
-                SignifyMovement(_lastMoveTime, RigBlurVFOCanvas, _blurTimer);
+                Point pos = e.GetPosition(VFOKnobAreaCanvas);
+                double deltaY = _lastMousePos.Y - pos.Y;
+
+                if (DateTime.Now > (RigBlurVFOKnobAreaCanvas_PreviewMouseDown_DateTime + TimeSpan.FromMilliseconds(250)))
+                {
+                    ApplyKnobInput(deltaY); // Your specific business logic
+                    ProcessKnobRotation(ref _lastBlurSpeed, ref _blurImpulse, ref _lastMoveTime, RigBlurVFOCanvas, deltaY);
+                    SignifyMovement(_lastMoveTime, RigBlurVFOCanvas, _blurTimer);
+                }
+                _lastMousePos = pos;
             }
-            _lastMousePos = pos;
         }
 
         private void VFOKnobAreaCanvas_PreviewMouseUp(object sender, MouseButtonEventArgs e)
@@ -730,16 +730,19 @@ namespace YAESU_FT_891_Front_End
         {
             e.Handled = true;
 
-            if (!isDragging) _lastBlurSpeed = 0;
+            if (FT891S_CatManager.currentRadioState.LockVFO == LockVFO.LockVFO_OFF)
+            {
+                if (!isDragging) _lastBlurSpeed = 0;
 
-            double delta = (e.Delta > 0 ? 1 : -1) * 6.0;
-            ApplyKnobInput(delta);
+                double delta = (e.Delta > 0 ? 1 : -1) * 6.0;
+                ApplyKnobInput(delta);
 
-            // Accumulate structural wheel impulse capped tightly at 6
-            _blurImpulse += Math.Abs(delta) * 0.8;
-            if (_blurImpulse > 6.0) _blurImpulse = 6.0;
+                // Accumulate structural wheel impulse capped tightly at 6
+                _blurImpulse += Math.Abs(delta) * 0.8;
+                if (_blurImpulse > 6.0) _blurImpulse = 6.0;
 
-            SignifyMovement(_lastMoveTime, RigBlurVFOCanvas, _blurTimer);
+                SignifyMovement(_lastMoveTime, RigBlurVFOCanvas, _blurTimer);
+            }
         }
 
         private void RigCanvas_MouseDown(object sender, MouseButtonEventArgs e)
@@ -757,31 +760,140 @@ namespace YAESU_FT_891_Front_End
             });
         }
 
-        private void AButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
+        FT891_FunctionButton functionButton;
+        private async void AButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
         {
             Canvas c = (Canvas)sender;
-            AnimateButtonClick(c, () =>
+
+            // Duration required to qualify as a long press (e.g., 1000 milliseconds)
+            int holdDurationMs = 600;
+            int elapsedMs = 0;
+            int pollIntervalMs = 50;
+
+            // Monitor the mouse state while it's held down
+            while (e.ButtonState == MouseButtonState.Pressed && elapsedMs < holdDurationMs)
             {
-                
-            }); 
+                await Task.Delay(pollIntervalMs);
+                elapsedMs += pollIntervalMs;
+
+                // Optional safety: check if the mouse cursor drifted outside the control boundaries
+                var position = Mouse.GetPosition(c);
+                if (position.X < 0 || position.Y < 0 || position.X > c.ActualWidth || position.Y > c.ActualHeight)
+                {
+                    // Dragged outside, cancel the press
+                    return;
+                }
+            }
+
+            // Check if the user held it long enough
+            if (elapsedMs >= holdDurationMs)
+            {
+                // --- LONG PRESS ACTION ---
+                AnimateButtonClick(c, async () =>
+                {
+                    currentFunctionButton = FT891_FunctionButton.A;
+
+                    CatFunctionPicker.Visibility = Visibility.Visible;
+                });
+            }
+            else
+            {
+                // --- SHORT PRESS ACTION (Released early) ---
+                AnimateButtonClick(c, async () =>
+                {
+
+                });
+            }
         }
 
-        private void BButtonCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        private async void BButtonCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             Canvas c = (Canvas)sender;
-            AnimateButtonClick(c, () =>
+
+            // Duration required to qualify as a long press (e.g., 1000 milliseconds)
+            int holdDurationMs = 600;
+            int elapsedMs = 0;
+            int pollIntervalMs = 50;
+
+            // Monitor the mouse state while it's held down
+            while (e.ButtonState == MouseButtonState.Pressed && elapsedMs < holdDurationMs)
             {
-               
-            });
+                await Task.Delay(pollIntervalMs);
+                elapsedMs += pollIntervalMs;
+
+                // Optional safety: check if the mouse cursor drifted outside the control boundaries
+                var position = Mouse.GetPosition(c);
+                if (position.X < 0 || position.Y < 0 || position.X > c.ActualWidth || position.Y > c.ActualHeight)
+                {
+                    // Dragged outside, cancel the press
+                    return;
+                }
+            }
+
+            // Check if the user held it long enough
+            if (elapsedMs >= holdDurationMs)
+            {
+                // --- LONG PRESS ACTION ---
+                AnimateButtonClick(c, async () =>
+                {
+                    currentFunctionButton = FT891_FunctionButton.B;
+
+                    CatFunctionPicker.Visibility = Visibility.Visible;
+                });
+            }
+            else
+            {
+                // --- SHORT PRESS ACTION (Released early) ---
+                AnimateButtonClick(c, async () =>
+                {
+
+                });
+            }
         }
 
-        private void CButtonCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        private async void CButtonCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             Canvas c = (Canvas)sender;
-            AnimateButtonClick(c, () =>
+
+            // Duration required to qualify as a long press (e.g., 1000 milliseconds)
+            int holdDurationMs = 600;
+            int elapsedMs = 0;
+            int pollIntervalMs = 50;
+
+            // Monitor the mouse state while it's held down
+            while (e.ButtonState == MouseButtonState.Pressed && elapsedMs < holdDurationMs)
             {
-                
-            });
+                await Task.Delay(pollIntervalMs);
+                elapsedMs += pollIntervalMs;
+
+                // Optional safety: check if the mouse cursor drifted outside the control boundaries
+                var position = Mouse.GetPosition(c);
+                if (position.X < 0 || position.Y < 0 || position.X > c.ActualWidth || position.Y > c.ActualHeight)
+                {
+                    // Dragged outside, cancel the press
+                    return;
+                }
+            }
+
+            // Check if the user held it long enough
+            if (elapsedMs >= holdDurationMs)
+            {
+                // --- LONG PRESS ACTION ---
+                AnimateButtonClick(c, async () =>
+                {
+                    currentFunctionButton = FT891_FunctionButton.C;
+
+                    CatFunctionPicker.Visibility = Visibility.Visible;
+                });
+            }
+            else
+            {
+                // --- SHORT PRESS ACTION (Released early) ---
+                AnimateButtonClick(c, async () =>
+                {
+
+                });
+            }
         }
 
         private async void FastButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
@@ -804,12 +916,32 @@ namespace YAESU_FT_891_Front_End
             });
         }
 
+        private async void LockCanvas_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            Canvas c = (Canvas)sender;
+
+            AnimateButtonClick(c, async () =>
+            {
+                if (FT891S_CatManager.currentRadioState.LockVFO == LockVFO.LockVFO_OFF)
+                {
+                    LockFontAwesome.Opacity = 0.7;
+                    LockBorder.Opacity = 1;
+                    await _catManager.SendCatCommandAsync("LK", new object[] { (int)LockVFO.LockVFO_ON }, _catManager.OutGoingDataLoopDelay);
+                }
+                else
+                {
+                    LockFontAwesome.Opacity = 0.4;
+                    LockBorder.Opacity = 0.2;
+                    await _catManager.SendCatCommandAsync("LK", new object[] { (int)LockVFO.LockVFO_OFF }, _catManager.OutGoingDataLoopDelay);
+                }
+            });
+        }
         private async void PowerOffButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
         {
             Canvas c = (Canvas)sender;
 
             // Duration required to qualify as a long press (e.g., 1000 milliseconds)
-            int holdDurationMs = 1000;
+            int holdDurationMs = 600;
             int elapsedMs = 0;
             int pollIntervalMs = 50;
 
@@ -849,10 +981,6 @@ namespace YAESU_FT_891_Front_End
                         await Task.Delay(1200);
 
                         await _catManager.SendCatCommandAsync("PS", new object[] { (int)PowerSwitchModes.PowerSwitchMode_OFF }, _catManager.OutGoingDataLoopDelay);
-
-                        _catManager.StopOutgoingDataLoop();
-
-                        Application.Current.Shutdown();
                     }
                     else
                     {
@@ -865,13 +993,26 @@ namespace YAESU_FT_891_Front_End
                 // --- SHORT PRESS ACTION (Released early) ---
                 AnimateButtonClick(c, async () =>
                 {
-                   
-                    _catManager.StopOutgoingDataLoop();
-
-                    Application.Current.Shutdown();
-                   
+                    
                 });
             }
+        }
+        private async void CloseCanvas_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            Canvas c = (Canvas)sender;
+
+            AnimateButtonClick(c, async () =>
+            {
+
+            });
+        }
+        private async void CloseCanvas_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            _catManager.StopOutgoingDataLoop();
+
+            await Task.Delay(500);
+
+            Application.Current.Shutdown();
         }
 
         public int stationScopeListViewSelectedItem;
@@ -2180,6 +2321,36 @@ namespace YAESU_FT_891_Front_End
                 SelectMeter(Meters.CB);
             else if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.CB)
                 SelectMeter(Meters.Analogue);
+        }
+
+        private FT891_FunctionButton currentFunctionButton;
+        private Ft891CatControlDefinition _pendingDefinition;
+        // 1. Capture the picked command while the picker fades out
+        private void CatFunctionPicker_CatFunctionPicked(object sender, CatFunctionPickedEventArgs e)
+        {
+            _pendingDefinition = e.ControlDefinition;
+
+            switch (currentFunctionButton)
+            {
+                case FT891_FunctionButton.A:
+                    FT891S_CatManager.currentRadioState.ButtonA_Definition = _pendingDefinition;
+                    AButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonA_Definition.ShortLabel;
+                    break;
+                case FT891_FunctionButton.B:
+                    FT891S_CatManager.currentRadioState.ButtonB_Definition = _pendingDefinition;
+                    BButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonB_Definition.ShortLabel;
+                    break;
+                case FT891_FunctionButton.C:
+                    FT891S_CatManager.currentRadioState.ButtonC_Definition = _pendingDefinition;
+                    CButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonC_Definition.ShortLabel;
+                    break;
+            }
+        }
+        private void Init_FunctionButtonsABC()
+        {
+            AButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonA_Definition.ShortLabel;
+            BButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonB_Definition.ShortLabel;
+            CButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonC_Definition.ShortLabel;
         }
 
     }

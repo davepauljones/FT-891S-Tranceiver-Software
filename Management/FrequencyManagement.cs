@@ -92,7 +92,6 @@ namespace YAESU_FT_891_Front_End
 
                 //added temp to get functions working in the intrim
                 SetFrequency(frequency);
-                
 
                 if (memorySlotIndex == MemorySlots.VFO_A) UpdateVFODialPosition(frequency);
             }

@@ -329,15 +329,16 @@
                  ToolTip="FAST / NORMAL"
                  MouseDown="FastButtonCanvas_MouseDown"/>
 
-                    <Canvas x:Name="PowerOffButtonCanvas"
-                Width="124"
-                Height="20"
-                Canvas.Left="1073"
-                Canvas.Top="8"
-                Background="Transparent"
-                Panel.ZIndex="1"
-                ToolTip="SHORT PRESS TOGGLE SOFTWARE ON/OFF | LONG PRESS TOGGLES RIG ON/OFF ALSO"
-                MouseDown="PowerOffButtonCanvas_MouseDown"/>
+                    <Canvas Width="46" Height="20" Canvas.Left="1074" Canvas.Top="7" Background="Transparent" MouseDown="LockCanvas_MouseDown">
+                        <fa:FontAwesome x:Name="LockFontAwesome" Canvas.Left="19" Canvas.Top="1" Icon="Lock" FontSize="18" Foreground="White" IsHitTestVisible="False" Opacity="0.4"/>
+                    </Canvas>
+                    <Canvas x:Name="PowerOffButtonCanvas" Width="28" Height="20" Canvas.Left="1122" Canvas.Top="8"
+                        Background="Transparent" Panel.ZIndex="1" ToolTip="LONG PRESS TO POWER ON / OFF THE RADIO"
+                        MouseDown="PowerOffButtonCanvas_MouseDown">
+                    </Canvas>
+                    <Canvas x:Name="CloseCanvas" Width="56" Height="20" Canvas.Left="1154" Canvas.Top="7" Background="Transparent" MouseLeftButtonDown ="CloseCanvas_MouseLeftButtonDown" MouseLeftButtonUp ="CloseCanvas_MouseLeftButtonUp">
+                        <fa:FontAwesome Canvas.Left="13" Canvas.Top="1" Icon="Close" FontSize="18" Foreground="White" IsHitTestVisible="False" Opacity="0.4"/>
+                    </Canvas>
 
                     <Canvas x:Name="VFOKnobAreaCanvas"
                  Width="382"
@@ -520,6 +521,10 @@
 
                             <Border x:Name="NarrowLabelBorder" Canvas.Left="320" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
                                 <Label Content="NAR" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
+                            </Border>
+
+                            <Border x:Name="LockBorder" Canvas.Left="256" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige">
+                                <Label Content="LOCK" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
                             <Border x:Name="FastNormalBorder" Canvas.Left="288" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige">
@@ -1476,6 +1481,10 @@
                                Minimum="5" Maximum="100" DefaultWatt="5" WattChanged="WattUserControl_WattChanged" Visibility="Hidden"/>
 
                         <modeUserControl:ModeUserControl x:Name="modeUserControl" Canvas.Left="170" Canvas.Top="-12" Panel.ZIndex="1" Width="300" Height="166" ModeChanged="ModeUserControl_ModeChanged" Visibility="Hidden"/>
+
+                        <!-- Picker Overlay (starts collapsed/hidden) -->
+                        <local:FunctionKeyPickerControl x:Name="CatFunctionPicker" Canvas.Left="30" Canvas.Top="-100" Panel.ZIndex="1"  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        CatFunctionPicked="CatFunctionPicker_CatFunctionPicked" Visibility="Collapsed"/>
 
                     </Canvas>
                 </Canvas>

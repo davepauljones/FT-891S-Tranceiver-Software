@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using YAESU_FT_891_Front_End; // NOTE: Ensure "WindowsBase" is in your Project References!
+using YAESU_FT_891_Front_End.Misc;
 using YAESU_FT_891_Front_End.Models;
 using static FT891S_CatControl.CatStructure;
 using static YAESU_FT_891_Front_End.HelperFunctions;
@@ -80,6 +81,7 @@ namespace FT891S_CatControl
         public BCMode DNFMode { get; set; }
 
         public FastStep FastStep { get; set; }
+        public LockVFO LockVFO { get; set; }
 
         public String ComPort { get; set; }
         public String CATControllerComPort { get; set; }
@@ -89,6 +91,10 @@ namespace FT891S_CatControl
         public PowerSwitchModes PowerSwitch { get; set; } = (int)PowerSwitchModes.PowerSwitchMode_OFF;
 
         public int SelectedMeter { get; set; }
+
+        public Ft891CatControlDefinition ButtonA_Definition { get; set; }
+        public Ft891CatControlDefinition ButtonB_Definition { get; set; }
+        public Ft891CatControlDefinition ButtonC_Definition { get; set; }
     }
 
     // =========================================================================
@@ -335,6 +341,7 @@ namespace FT891S_CatControl
         public int IfShiftHz { get; set; }// SHift from 0-1200Hz in 20Hz steps
     }
     public enum FastStep { FastStep_OFF = 0, FastStep_ON = 1 }
+    public enum LockVFO { LockVFO_OFF = 0, LockVFO_ON = 1 }
 
     public enum DeveloperModes { DeveloperMode_OFF = 0, DeveloperMode_ON = 1 }
     public enum PowerSwitchModes { PowerSwitchMode_OFF = 0, PowerSwitchMode_ON = 1 }
@@ -687,6 +694,13 @@ namespace FT891S_CatControl
             dict => 0,
             result => { }
         );
+        public static readonly FT891S_CatCommand<int> LK = new FT891S_CatCommand<int>(
+            "LK",
+            new CatStructure().Expect("P1", 1),
+            new CatStructure().Expect("P1", 1),
+            dict => int.Parse(dict["P1"]),
+            result => FT891S_CatManager.currentRadioState.LockVFO = (LockVFO)result
+        );
         public static readonly Dictionary<string, ICatCommand> ParsersByOpCode = new Dictionary<string, ICatCommand>()
         {
             { "BY", BY },
@@ -719,7 +733,8 @@ namespace FT891S_CatControl
             { "NA", NA },
             { "BC", BC },
             { "SQ", SQ },
-            { "SV", SV }
+            { "SV", SV },
+            { "LK", LK }
         };
 
         // Example method to build the transmission string for the radio
@@ -1071,6 +1086,17 @@ namespace FT891S_CatControl
                 mainWindow.FastNormalBorder.Opacity = 0.2;
             else
                 mainWindow.FastNormalBorder.Opacity = 1;
+
+            if (currentRadioState.LockVFO == LockVFO.LockVFO_OFF)
+            {
+                mainWindow.LockFontAwesome.Opacity = 0.4;
+                mainWindow.LockBorder.Opacity = 0.2;
+            }
+            else
+            {
+                mainWindow.LockFontAwesome.Opacity = 0.7;
+                mainWindow.LockBorder.Opacity = 1;
+            }
         }
 
         /// <summary>
@@ -1331,6 +1357,12 @@ namespace FT891S_CatControl
                             await SendCatCommandAsync("SH", "0", OutGoingDataLoopDelay);
                         }
                         break;
+                    case 17:
+                        if (mainWindow.TranceiverTXRXState == TranceiverStates.RadioTXOff)
+                        {
+                            await mainWindow._catManager.SendCatCommandAsync("LK", mainWindow._catManager.OutGoingDataLoopDelay);
+                        }
+                        break;
                 }
             }
         }
@@ -1344,7 +1376,7 @@ namespace FT891S_CatControl
 
             while (!token.IsCancellationRequested)
             {
-                if (packet == 17)
+                if (packet == 18)
                     packet = 0;
 
                 await MainWaterfallOutGoingData(packet);

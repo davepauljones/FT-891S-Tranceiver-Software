@@ -1,0 +1,206 @@
+﻿<UserControl x:Class="YAESU_FT_891_Front_End.FunctionKeyPickerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="592">
+    <Border Width="592" Height="300" Panel.ZIndex="1" CornerRadius="5" Background="Gray" Visibility="Visible">
+        <Canvas>
+            <TextBlock Text="CAT FUNCTION"
+                       Style="{StaticResource SimulatedWaterfallTextBlockStyle}"
+                       Width="582" Height="20" Canvas.Left="5" Canvas.Top="6"
+                       Foreground="White" Background="#666666" />
+
+            <!-- Row 1 (y=34) -->
+            <Border x:Name="ABBorder" Tag="A_B" Canvas.Left="4" Canvas.Top="34" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="A/B" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="ACBorder" Tag="AC" Canvas.Left="77" Canvas.Top="34" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="TUNER" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="AGBorder" Tag="AG" Canvas.Left="150" Canvas.Top="34" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="AF GAIN" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="AIBorder" Tag="AI" Canvas.Left="223" Canvas.Top="34" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="AUTO INFO" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="AMBorder" Tag="AM" Canvas.Left="296" Canvas.Top="34" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="AM WIDE" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="BABorder" Tag="BA" Canvas.Left="369" Canvas.Top="34" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="B TO A" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="BDBorder" Tag="BD" Canvas.Left="442" Canvas.Top="34" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="BAND DN" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="BIBorder" Tag="BI" Canvas.Left="515" Canvas.Top="34" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="BK-IN" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+
+            <!-- Row 2 (y=67) -->
+            <Border x:Name="BMBorder" Tag="BM" Canvas.Left="4" Canvas.Top="67" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="BAND SEL" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="BPBorder" Tag="BP" Canvas.Left="77" Canvas.Top="67" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="MAN NOTCH" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="BSBorder" Tag="BS" Canvas.Left="150" Canvas.Top="67" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="BAND SWAP" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="BUBorder" Tag="BU" Canvas.Left="223" Canvas.Top="67" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="BAND UP" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="BYBorder" Tag="BY" Canvas.Left="296" Canvas.Top="67" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="BUSY" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="CHBorder" Tag="CH" Canvas.Left="369" Canvas.Top="67" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="CH STEP" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="CNBorder" Tag="CN" Canvas.Left="442" Canvas.Top="67" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="CTC/DCS" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="COBorder" Tag="CO" Canvas.Left="515" Canvas.Top="67" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="CONTOUR/APF" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+
+            <!-- Row 3 (y=100) -->
+            <Border x:Name="CSBorder" Tag="CS" Canvas.Left="4" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="CW SPOT" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="CTBorder" Tag="CT" Canvas.Left="77" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="CTCSS/DCS" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="EXBorder" Tag="EX" Canvas.Left="150" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="EX MENU" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="FABorder" Tag="FA" Canvas.Left="223" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="VFO A" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="FBBorder" Tag="FB" Canvas.Left="296" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="VFO B" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="GTBorder" Tag="GT" Canvas.Left="369" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="AGC" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="IDBorder" Tag="ID" Canvas.Left="442" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="CAT ID" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="IFBorder" Tag="IF" Canvas.Left="515" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="IF INFO" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+
+            <!-- Row 4 (y=133) -->
+            <Border x:Name="ISBorder" Tag="IS" Canvas.Left="4" Canvas.Top="133" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="IF SHIFT" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="KPBorder" Tag="KP" Canvas.Left="77" Canvas.Top="133" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="KEY PITCH" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="KSBorder" Tag="KS" Canvas.Left="150" Canvas.Top="133" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="KEY SPEED" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="LKBorder" Tag="LK" Canvas.Left="223" Canvas.Top="133" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="LOCK" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="LMBorder" Tag="LM" Canvas.Left="296" Canvas.Top="133" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="LOAD MEM" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="MDBorder" Tag="MD" Canvas.Left="369" Canvas.Top="133" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="MODE" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="MLBorder" Tag="ML" Canvas.Left="442" Canvas.Top="133" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="MONI LVL" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="MRBorder" Tag="MR" Canvas.Left="515" Canvas.Top="133" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="MEM READ" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+
+            <!-- Row 5 (y=166) -->
+            <Border x:Name="MSBorder" Tag="MS" Canvas.Left="4" Canvas.Top="166" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="METER" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="MWBorder" Tag="MW" Canvas.Left="77" Canvas.Top="166" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="MEM WRITE" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="MXBorder" Tag="MX" Canvas.Left="150" Canvas.Top="166" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="MOX" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="NABorder" Tag="NA" Canvas.Left="223" Canvas.Top="166" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="NARROW" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="NBBorder" Tag="NB" Canvas.Left="296" Canvas.Top="166" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="NB" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="NLBorder" Tag="NL" Canvas.Left="369" Canvas.Top="166" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="NB LEVEL" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="NRBorder" Tag="NR" Canvas.Left="442" Canvas.Top="166" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="DNR" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="NTBorder" Tag="NT" Canvas.Left="515" Canvas.Top="166" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="NOTCH" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+
+            <!-- Row 6 (y=199) -->
+            <Border x:Name="PABorder" Tag="PA" Canvas.Left="4" Canvas.Top="199" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="IPO/AMP" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="PCBorder" Tag="PC" Canvas.Left="77" Canvas.Top="199" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="TX PWR" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="PRBorder" Tag="PR" Canvas.Left="150" Canvas.Top="199" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="PROC" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="RABorder" Tag="RA" Canvas.Left="223" Canvas.Top="199" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="ATT" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="RGBorder" Tag="RG" Canvas.Left="296" Canvas.Top="199" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="RF GAIN" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="RIBorder" Tag="RI" Canvas.Left="369" Canvas.Top="199" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="RPT SHIFT" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="RMBorder" Tag="RM" Canvas.Left="442" Canvas.Top="199" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="MTR MODE" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="RTBorder" Tag="RT" Canvas.Left="515" Canvas.Top="199" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="CLAR" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+
+            <!-- Row 7 (y=232) -->
+            <Border x:Name="SHBorder" Tag="SH" Canvas.Left="4" Canvas.Top="232" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="WIDTH" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="SQBorder" Tag="SQ" Canvas.Left="77" Canvas.Top="232" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="SQUELCH" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="STBorder" Tag="ST" Canvas.Left="150" Canvas.Top="232" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="SPLIT" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="SVBorder" Tag="SV" Canvas.Left="223" Canvas.Top="232" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="SWAP VFO" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="TSBorder" Tag="TS" Canvas.Left="296" Canvas.Top="232" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="TX STOP" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="TXBorder" Tag="TX" Canvas.Left="369" Canvas.Top="232" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="TX SET" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="ULBorder" Tag="UL" Canvas.Left="442" Canvas.Top="232" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="PLL LOCK" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="UPBorder" Tag="UP" Canvas.Left="515" Canvas.Top="232" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="MIC UP" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+
+            <!-- Row 8 (y=265) -->
+            <Border x:Name="VXBorder" Tag="VX" Canvas.Left="4" Canvas.Top="265" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="VOX" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border x:Name="CLEARBorder" Tag="NONE" Canvas.Left="517" Canvas.Top="266.5" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" BorderBrush="White" BorderThickness="2" Width="70" Height="21" Background="Gray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="CLEAR" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="White" Margin="0,-1.5,0,0" />
+            </Border>
+        </Canvas>
+    </Border>
+</UserControl>
