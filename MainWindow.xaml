@@ -495,43 +495,43 @@
                                 <Label x:Name="PowerControlLabel" Content="100W" Style="{StaticResource DisplayThreeCharLabelStyle}"/>
                             </Border>
 
-                            <Border x:Name="ShiftLabelBorder" Canvas.Left="288" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
+                            <Border x:Name="ShiftLabelBorder" Tag="7" Canvas.Left="288" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="SFT" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="WidthLabelBorder" Canvas.Left="256" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
+                            <Border x:Name="WidthLabelBorder" Tag="8" Canvas.Left="256" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="WDT" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="ContourLabelBorder" Canvas.Left="224" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
+                            <Border x:Name="ContourLabelBorder" Tag="3" Canvas.Left="224" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="CNT" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="NotchLabelBorder" Canvas.Left="192" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
+                            <Border x:Name="NotchLabelBorder" Tag="1" Canvas.Left="192" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="NCH" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="NBLabelBorder" Canvas.Left="160" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
+                            <Border x:Name="NBLabelBorder" Tag="0" Canvas.Left="160" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="NB" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="DNRLabelBorder" Canvas.Left="384" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
+                            <Border x:Name="DNRLabelBorder" Tag="9" Canvas.Left="384" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="DNR" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="NarrowLabelBorder" Canvas.Left="320" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
+                            <Border x:Name="NarrowLabelBorder" Tag="10" Canvas.Left="320" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="NAR" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="LockBorder" Canvas.Left="256" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige">
+                            <Border x:Name="LockBorder" Canvas.Left="256" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="LockToggleBorder_MouseLeftButtonDown">
                                 <Label Content="LOCK" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="FastNormalBorder" Canvas.Left="288" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige">
+                            <Border x:Name="FastNormalBorder" Canvas.Left="288" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FastToggleBorder_MouseLeftButtonDown">
                                 <Label Content="FAST" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
-                            <Border x:Name="DNFLabelBorder" Canvas.Left="352" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" Visibility="Visible">
+                            <Border x:Name="DNFLabelBorder" Tag="11" Canvas.Left="352" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="DNF" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 

@@ -901,45 +901,53 @@ namespace YAESU_FT_891_Front_End
             }
         }
 
-        private async void FastButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
+        private void FastButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
         {
             Canvas c = (Canvas)sender;
             AnimateButtonClick(c, async () =>
             {
-                if (tuningStep == 10)
-                {
-                    tuningStep = 100;
-                    FastNormalBorder.Opacity = 1;
-                    await _catManager.SendCatCommandAsync("FS", new object[] { (int)FastStep.FastStep_ON }, _catManager.OutGoingDataLoopDelay);
-                }
-                else
-                {
-                    tuningStep = 10;
-                    FastNormalBorder.Opacity = 0.2;
-                    await _catManager.SendCatCommandAsync("FS", new object[] { (int)FastStep.FastStep_OFF }, _catManager.OutGoingDataLoopDelay);
-                }
+                FastToggle();
             });
         }
+        private async void FastToggle()
+        {
+            if (tuningStep == 10)
+            {
+                tuningStep = 100;
+                FastNormalBorder.Opacity = 1;
+                await _catManager.SendCatCommandAsync("FS", new object[] { (int)FastStep.FastStep_ON }, _catManager.OutGoingDataLoopDelay);
+            }
+            else
+            {
+                tuningStep = 10;
+                FastNormalBorder.Opacity = 0.2;
+                await _catManager.SendCatCommandAsync("FS", new object[] { (int)FastStep.FastStep_OFF }, _catManager.OutGoingDataLoopDelay);
+            }
+        }
 
-        private async void LockCanvas_MouseDown(object sender, MouseButtonEventArgs e)
+        private void LockCanvas_MouseDown(object sender, MouseButtonEventArgs e)
         {
             Canvas c = (Canvas)sender;
 
             AnimateButtonClick(c, async () =>
             {
-                if (FT891S_CatManager.currentRadioState.LockVFO == LockVFO.LockVFO_OFF)
-                {
-                    LockFontAwesome.Opacity = 0.7;
-                    LockBorder.Opacity = 1;
-                    await _catManager.SendCatCommandAsync("LK", new object[] { (int)LockVFO.LockVFO_ON }, _catManager.OutGoingDataLoopDelay);
-                }
-                else
-                {
-                    LockFontAwesome.Opacity = 0.4;
-                    LockBorder.Opacity = 0.2;
-                    await _catManager.SendCatCommandAsync("LK", new object[] { (int)LockVFO.LockVFO_OFF }, _catManager.OutGoingDataLoopDelay);
-                }
+                LockToggle();
             });
+        }
+        private async void LockToggle()
+        {
+            if (FT891S_CatManager.currentRadioState.LockVFO == LockVFO.LockVFO_OFF)
+            {
+                LockFontAwesome.Opacity = 0.7;
+                LockBorder.Opacity = 1;
+                await _catManager.SendCatCommandAsync("LK", new object[] { (int)LockVFO.LockVFO_ON }, _catManager.OutGoingDataLoopDelay);
+            }
+            else
+            {
+                LockFontAwesome.Opacity = 0.4;
+                LockBorder.Opacity = 0.2;
+                await _catManager.SendCatCommandAsync("LK", new object[] { (int)LockVFO.LockVFO_OFF }, _catManager.OutGoingDataLoopDelay);
+            }
         }
         private async void PowerOffButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -2221,5 +2229,29 @@ namespace YAESU_FT_891_Front_End
             }
         }
 
+        private void FilterToggleBorder_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var border = sender as Border;
+            var code = border.Tag.ToString();
+            uint switchValue = uint.Parse(code);
+
+            filterWaveControl.ButtonSelection(Convert.ToByte(switchValue));
+
+            if (ConsoleDebugLevel == ConsoleDebugLevels.All)
+            {
+                Console.Write("StationScopeBandButtons_MouseLeftButtonDown = ");
+                Console.WriteLine(switchValue);
+            }
+        }
+
+        private void LockToggleBorder_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            LockToggle();
+        }
+
+        private void FastToggleBorder_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            FastToggle();
+        }
     }
 }
