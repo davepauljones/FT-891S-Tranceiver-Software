@@ -180,6 +180,9 @@
     <Compile Include="UserControls\FunctionKeyPickerControl.xaml.cs">
       <DependentUpon>FunctionKeyPickerControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\SettingsUserControl.xaml.cs">
+      <DependentUpon>SettingsUserControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\WattChangedEventArgs.cs" />
     <Compile Include="UserControls\WattUserControl.xaml.cs">
       <DependentUpon>WattUserControl.xaml</DependentUpon>
@@ -261,6 +264,10 @@
       <DependentUpon>YaesuListView.xaml</DependentUpon>
     </Compile>
     <Page Include="UserControls\FunctionKeyPickerControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\SettingsUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

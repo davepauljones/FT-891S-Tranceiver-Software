@@ -138,9 +138,13 @@ namespace YAESU_FT_891_Front_End
         }
         async void Init_Startup()
         {
+            // Load the saved state or defaults
+            FT891S_CatManager.currentRadioState = RadioStateManager.LoadState();
+
             fT891S_SerialPort = new FT891S_SerialPort(this);
 
-            catController = new CatController(this);
+            if (FT891S_CatManager.currentRadioState.HasCATController)
+                catController = new CatController(this);
 
             memorySlot = new MemorySlot(this);
 
@@ -184,15 +188,13 @@ namespace YAESU_FT_891_Front_End
 
             packetManagement = new PacketManagement(this);
 
-            // Load the saved state or defaults
-            FT891S_CatManager.currentRadioState = RadioStateManager.LoadState();
-
             fT891S_SerialPort.OpenPort(FT891S_CatManager.currentRadioState.ComPort);
 
             Console.Write("Port is ");
             Console.WriteLine(FT891S_CatManager.currentRadioState.ComPort);
 
-            catController.ConnectToCATControllerComPort(FT891S_CatManager.currentRadioState.CATControllerComPort);
+            if (FT891S_CatManager.currentRadioState.HasCATController)
+                catController.ConnectToCATControllerComPort(FT891S_CatManager.currentRadioState.CATControllerComPort);
 
             Console.Write("CAT Controller Port is ");
             Console.WriteLine(FT891S_CatManager.currentRadioState.CATControllerComPort);
@@ -214,8 +216,11 @@ namespace YAESU_FT_891_Front_End
 
             tranceiverDisplayModes.SwitchToTranceiverMode(TranceiverModes.BootUp);
             UsersCallSignTextBlock.Text = FT891S_CatManager.currentRadioState.CallSign;
-            CallSignTextBlock.Text = FT891S_CatManager.currentRadioState.CallSign;
-            SetDeveloperMode(true);
+
+            SettingsUserControlUserControl.Init_MainWindow(this);
+
+            SettingsUserControlUserControl.CallSignTextBlock.Text = FT891S_CatManager.currentRadioState.CallSign;
+            SettingsUserControlUserControl.SetDeveloperMode(true);
 
             _modeMapper = new FT891ModeMapper();
             modeUserControl.SetSupportedModes(_modeMapper.SupportedModes);
@@ -2054,175 +2059,6 @@ namespace YAESU_FT_891_Front_End
             }
         }
 
-        private void BtnRefresh_Click(object sender, RoutedEventArgs e)
-        {
-            fT891S_SerialPort.LoadComPorts();
-        }
-
-        private int selectedCOMPortDestination;
-        private void ComPortDestinationTextBlock_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            if (sender is TextBlock textBlock && textBlock.Tag is string selectedPort)
-            {
-                switch (selectedPort)
-                {
-                    case "0"://Rig CAT Port
-                        selectedCOMPortDestination = 0;
-                        CATControllerComPortNameTextBlock.Background = (SolidColorBrush)new BrushConverter().ConvertFromString("#444444");
-                        ComPortNameTextBlock.Background = new SolidColorBrush(Colors.Black);
-                        break;
-                    case "1"://CAT Controller Port
-                        selectedCOMPortDestination = 1;
-                        ComPortNameTextBlock.Background = (SolidColorBrush)new BrushConverter().ConvertFromString("#444444");
-                        CATControllerComPortNameTextBlock.Background = new SolidColorBrush(Colors.Black);
-                        break;
-                }
-            }
-        }
-        private void ComPortTile_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button button && button.Tag is string selectedPort)
-            {
-                if (selectedCOMPortDestination >= 0 && selectedCOMPortDestination <= 1)
-                {
-                    switch (selectedCOMPortDestination)
-                    {
-                        case 0:
-                            ComPortNameTextBlock.Text = selectedPort;
-                            FT891S_CatManager.currentRadioState.ComPort = selectedPort;
-                            ComportTextBlock.Text = selectedPort;
-                            break;
-                        case 1:
-                            CATControllerComPortNameTextBlock.Text = selectedPort;
-                            FT891S_CatManager.currentRadioState.CATControllerComPort = selectedPort;
-                            //ComportTextBlock.Text = selectedPort;
-                            break;
-                    }
-
-                    // The user clicked a specific COM port tile
-                    System.Diagnostics.Debug.WriteLine($"Selected Port: {selectedPort}");
-                }
-                else
-                {
-                    // The user clicked a specific COM port tile
-                    System.Diagnostics.Debug.WriteLine("Please select a serial port first");
-
-                    // TODO: Highlight the active selection visually or initiate connection to the FT-891
-                }
-            }
-        }
-
-        private void SettingsCanvas_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            if (tranceiverDisplayModes.CurrentTranceiverMode.ID != TranceiverModes.Settings)
-            {
-                TabControlCanvas.Visibility = Visibility.Hidden;
-                DefaultCanvas.Visibility = Visibility.Hidden;
-                FunctioMenuTabCanvas.Visibility = Visibility.Hidden;
-                SettingsTabCanvas.Visibility = Visibility.Visible;
-
-                tranceiverDisplayModes.LastTranceiverMode = tranceiverDisplayModes.CurrentTranceiverMode;
-
-                tranceiverDisplayModes.ToggleTranceiverMode(TranceiverModes.Settings);
-
-                fT891S_SerialPort.LoadComPorts();
-            }
-            else if (tranceiverDisplayModes.CurrentTranceiverMode.ID == TranceiverModes.Settings)
-            {
-                TabControlCanvas.Visibility = Visibility.Visible;
-                DefaultCanvas.Visibility = Visibility.Visible;
-                FunctioMenuTabCanvas.Visibility = Visibility.Hidden;
-                SettingsTabCanvas.Visibility = Visibility.Hidden;
-
-                tranceiverDisplayModes.SwitchToTranceiverMode(tranceiverDisplayModes.LastTranceiverMode.ID);
-            }
-
-            // --- WE CLICKED ---
-            if (ConsoleDebugLevel == ConsoleDebugLevels.All)
-            {
-                Console.WriteLine("SettingsCanvas_MouseLeftButtonDown");
-            }
-        }
-
-        private void SaveButton_Click(object sender, RoutedEventArgs e)
-        {
-            // Save the current state back to disk
-            RadioStateManager.SaveState(FT891S_CatManager.currentRadioState);
-
-            EventHorizonRequesterNotification msg = new EventHorizonRequesterNotification(this, new OracleCustomMessage { MessageTitleTextBlock = "FT891S Information", InformationTextBlock = "You will have to restart FT891S for changes to take affect!" }, RequesterTypes.OK);
-            msg.ShowDialog();
-        }
-
-        private void DeveloperModeButton_Click(object sender, RoutedEventArgs e)
-        {
-            SetDeveloperMode();
-        }
-
-        private void SetDeveloperMode(bool ReadModeOnly = false)
-        {
-            if (!(ReadModeOnly))
-            {
-                if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_OFF)
-                {
-                    FT891S_CatManager.currentRadioState.DeveloperMode = (int)DeveloperModes.DeveloperMode_ON;
-                    DeveloperModeTextBlock.Text = "ON";
-                    DeveloperModeOnOffTextBlock.Text = "ON";
-                    VoiceCommandStatusBarCanvas.Visibility = Visibility.Visible;
-                }
-                else if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
-                {
-                    FT891S_CatManager.currentRadioState.DeveloperMode = (int)DeveloperModes.DeveloperMode_OFF;
-                    DeveloperModeTextBlock.Text = "OFF";
-                    DeveloperModeOnOffTextBlock.Text = "OFF";
-                    VoiceCommandStatusBarCanvas.Visibility = Visibility.Collapsed;
-                }
-                else
-                {
-                    FT891S_CatManager.currentRadioState.DeveloperMode = (int)DeveloperModes.DeveloperMode_OFF;
-                    DeveloperModeTextBlock.Text = "OFF";
-                    DeveloperModeOnOffTextBlock.Text = "OFF";
-                    VoiceCommandStatusBarCanvas.Visibility = Visibility.Collapsed;
-                }
-            }
-            else
-            {
-                if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_OFF)
-                {
-                    DeveloperModeTextBlock.Text = "OFF";
-                    DeveloperModeOnOffTextBlock.Text = "OFF";
-                    VoiceCommandStatusBarCanvas.Visibility = Visibility.Collapsed;
-                }
-                else if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
-                {
-                    DeveloperModeTextBlock.Text = "ON";
-                    DeveloperModeOnOffTextBlock.Text = "ON";
-                    VoiceCommandStatusBarCanvas.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    FT891S_CatManager.currentRadioState.DeveloperMode = (int)DeveloperModes.DeveloperMode_OFF;
-                    DeveloperModeTextBlock.Text = "OFF";
-                    DeveloperModeOnOffTextBlock.Text = "OFF";
-                    VoiceCommandStatusBarCanvas.Visibility = Visibility.Collapsed;
-                }
-            }
-        }
-
-        
-        private void CallSignButton_Click(object sender, RoutedEventArgs e)
-        {
-            EventHorizonRequesterNotification msg = new EventHorizonRequesterNotification(this, new OracleCustomMessage { MessageTitleTextBlock = "FT891S Information Request", InformationTextBlock = "Please enter a valid call sign!" }, RequesterTypes.Input);
-            //msg.ShowDialog();
-
-            // Show the dialog and check if the user clicked "Enter" (true)
-            if (msg.ShowDialog() == true)
-            {
-                // Retrieve the text entered by the user
-                FT891S_CatManager.currentRadioState.CallSign = msg.InputResult;
-                CallSignTextBlock.Text = msg.InputResult;
-            }
-        }
-
         private async void GainUserControl_GainChanged(object sender, GainChangedEventArgs e)
         {
             Console.Write("Gain is now set to ");
@@ -2351,6 +2187,38 @@ namespace YAESU_FT_891_Front_End
             AButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonA_Definition.ShortLabel;
             BButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonB_Definition.ShortLabel;
             CButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonC_Definition.ShortLabel;
+        }
+
+        private void SettingsCanvas_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (tranceiverDisplayModes.CurrentTranceiverMode.ID != TranceiverModes.Settings)
+            {
+                TabControlCanvas.Visibility = Visibility.Hidden;
+                DefaultCanvas.Visibility = Visibility.Hidden;
+                FunctioMenuTabCanvas.Visibility = Visibility.Hidden;
+                SettingsUserControlUserControl.Visibility = Visibility.Visible;
+
+                tranceiverDisplayModes.LastTranceiverMode = tranceiverDisplayModes.CurrentTranceiverMode;
+
+                tranceiverDisplayModes.ToggleTranceiverMode(TranceiverModes.Settings);
+
+                fT891S_SerialPort.LoadComPorts();
+            }
+            else if (tranceiverDisplayModes.CurrentTranceiverMode.ID == TranceiverModes.Settings)
+            {
+                TabControlCanvas.Visibility = Visibility.Visible;
+                DefaultCanvas.Visibility = Visibility.Visible;
+                FunctioMenuTabCanvas.Visibility = Visibility.Hidden;
+                SettingsUserControlUserControl.Visibility = Visibility.Hidden;
+
+                tranceiverDisplayModes.SwitchToTranceiverMode(tranceiverDisplayModes.LastTranceiverMode.ID);
+            }
+
+            // --- WE CLICKED ---
+            if (ConsoleDebugLevel == ConsoleDebugLevels.All)
+            {
+                Console.WriteLine("SettingsCanvas_MouseLeftButtonDown");
+            }
         }
 
     }

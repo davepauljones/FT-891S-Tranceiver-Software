@@ -831,69 +831,7 @@
                         </Grid>
                     </Canvas>
 
-                    <Canvas x:Name="SettingsTabCanvas" Canvas.Left="274" Canvas.Top="97" Style="{StaticResource DisplayCanvasStyle}" Background="Transparent" Visibility="Collapsed">
-                        <Grid Margin="10">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="20"/>
-                                <RowDefinition Height="162"/>
-                                <RowDefinition Height="40"/>
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="140"/>
-                                <ColumnDefinition Width="90"/>
-                                <ColumnDefinition Width="300"/>
-                                <ColumnDefinition Width="100"/>
-                            </Grid.ColumnDefinitions>
-
-                            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Text="SETTINGS" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" TextAlignment="Center"/>
-
-                            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Vertical" Margin="0,0,4,0">
-                                <TextBlock Text="COM PORT" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
-                                <TextBlock Text="CALL SIGN" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
-                                <TextBlock Text="DEVELOPER MODE" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
-                                <TextBlock Text="CAT CONTROLLER PORT" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
-                            </StackPanel>
-
-                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical">
-                                <TextBlock x:Name="ComPortNameTextBlock" Tag="0" Text="COM8" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0" Background="#444444" IsHitTestVisible="True" MouseLeftButtonDown="ComPortDestinationTextBlock_MouseLeftButtonDown"/>
-                                <TextBlock x:Name="CallSignTextBlock" Text="G7UIV" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0"/>
-                                <TextBlock x:Name="DeveloperModeTextBlock" Text="OFF" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0"/>
-                                <TextBlock x:Name="CATControllerComPortNameTextBlock" Tag="1" Text="COM3" Canvas.Left="10" Canvas.Top="20" FontWeight="Bold" Foreground="White" TextAlignment="Left" Margin="4,0,0,0" Background="#444444" IsHitTestVisible="True" MouseLeftButtonDown="ComPortDestinationTextBlock_MouseLeftButtonDown"/>
-                            </StackPanel>
-
-                            <ScrollViewer Grid.Row="1" Grid.Column="2" VerticalScrollBarVisibility="Auto">
-                                <ItemsControl x:Name="IcComPorts">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <WrapPanel IsItemsHost="True" Orientation="Horizontal"/>
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-
-                                    <!-- Template for each COM Port "Icon Tile" -->
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Button Style="{StaticResource TransparentButtonStyle}" Width="75" Height="65" Margin="5" Click="ComPortTile_Click" Tag="{Binding}">
-                                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                    <!-- Simple vector icon or symbol resembling a device/port -->
-                                                    <TextBlock Text="🔌" FontSize="20" HorizontalAlignment="Center" Foreground="Yellow"/>
-                                                    <TextBlock Text="{Binding}" FontSize="12" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" Margin="0,3,0,0"/>
-                                                </StackPanel>
-                                            </Button>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
-
-                            <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal">
-                                <Button Content="REFRESH PORTS" Style="{StaticResource FilterButtonStyle}" Click="BtnRefresh_Click"/>
-                                <Button Content="CALL SIGN" Style="{StaticResource FilterButtonStyle}" Click="CallSignButton_Click"/>
-                                <Button Content="DEVELOPER MODE" Style="{StaticResource FilterButtonStyle}" Width="96" Click="DeveloperModeButton_Click"/>
-                            </StackPanel>
-
-                            <Button x:Name="SaveButton" Grid.Row="2" Grid.Column="3" Content="SAVE" Style="{StaticResource FilterButtonStyle}" Click="SaveButton_Click"/>
-
-                        </Grid>
-                    </Canvas>
+                    <local:SettingsUserControl x:Name="SettingsUserControlUserControl" Canvas.Left="274" Canvas.Top="97" Visibility="Collapsed"/>
 
                     <Canvas x:Name="TabControlCanvas" Canvas.Left="274" Canvas.Top="182" Style="{StaticResource TabCanvasStyle}">
                         <TabControl x:Name="TabControlTabControl" Padding="0" Background="Transparent">

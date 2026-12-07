@@ -386,7 +386,7 @@ namespace YAESU_FT_891_Front_End
             string[] ports = SerialPort.GetPortNames();
 
             // Feed the array directly to the ItemsControl
-            mainWindow.IcComPorts.ItemsSource = ports;
+            mainWindow.SettingsUserControlUserControl.IcComPorts.ItemsSource = ports;
         }
 
     }

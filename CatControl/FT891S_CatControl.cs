@@ -85,6 +85,7 @@ namespace FT891S_CatControl
 
         public String ComPort { get; set; }
         public String CATControllerComPort { get; set; }
+        public bool HasCATController { get; set; }
         public int DeveloperMode { get; set; } = (int)DeveloperModes.DeveloperMode_OFF;
         public String CallSign { get; set; }
 
