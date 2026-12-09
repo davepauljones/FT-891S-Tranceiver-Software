@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 
 namespace YAESU_FT_891_Front_End.Misc
 {
-
     public enum FT891_FunctionButton
     {
         A,

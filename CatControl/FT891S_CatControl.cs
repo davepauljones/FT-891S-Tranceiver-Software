@@ -65,6 +65,8 @@ namespace FT891S_CatControl
         public WidthModes WidthMode { get; set; }
         public WidthValues WidthValue { get; set; } = 0;
 
+        public TuneMode TuneMode { get; set; }
+
         public NotchPayloadModes NotchSwitchPayloadMode { get; set; }
         public NotchOnOffModes NotchSwitch { get; set; } = 0;
         public NotchPayloadModes NotchFreqPayloadMode { get; set; }
@@ -270,6 +272,7 @@ namespace FT891S_CatControl
     public enum IFMode { IF_OFF = 0, IF_ON = 1 }
 
     public enum WidthModes { SH_OFF = 0, SH_ON = 1 }
+    public enum TuneMode { TNR_OFF = 0, TNR_ON = 1, TNR_StartTunning = 2 }
     public enum NotchPayloadModes { ManualNotchOnOff = 0, ManualNotchFrequency = 1 }
     public enum ContourPayloadModes { ContourOnOff = 0, ContourFrequency = 1, APFOnOff = 2, APFFrequency = 3 }
     public enum NAMode { NA_OFF = 0, NA_ON = 1 }//Narrow
@@ -321,6 +324,12 @@ namespace FT891S_CatControl
         public int Fixed { get; set; }
         public WidthModes Switch { get; set; }
         public WidthValues Values { get; set; }
+    }
+    public class TuneResult
+    {
+        public int Fixed { get; set; }
+        public int Fixed2 { get; set; }
+        public TuneMode Mode { get; set; }
     }
     public class NotchResult
     {
@@ -702,6 +711,24 @@ namespace FT891S_CatControl
             dict => int.Parse(dict["P1"]),
             result => FT891S_CatManager.currentRadioState.LockVFO = (LockVFO)result
         );
+        //AC = Antenna Tuner Control
+        public static readonly FT891S_CatCommand<TuneResult> AC = new FT891S_CatCommand<TuneResult>(
+            "AC",
+            new CatStructure().Expect("P1", 1).Expect("P2", 1).Expect("P3", 1),
+            new CatStructure().Expect("P1", 1).Expect("P2", 1).Expect("P3", 1),
+
+            dict => new TuneResult
+            {
+                Fixed = int.Parse(dict["P1"]),
+                Fixed2 = int.Parse(dict["P2"]),
+                Mode = dict.ContainsKey("P3") ? (TuneMode)int.Parse(dict["P3"]) : 0,
+            },
+            result => {
+                //Do nothing with Fixed
+                //Do nothing with Fixed2
+                FT891S_CatManager.currentRadioState.TuneMode = result.Mode;
+            }
+        );
         public static readonly Dictionary<string, ICatCommand> ParsersByOpCode = new Dictionary<string, ICatCommand>()
         {
             { "BY", BY },
@@ -735,7 +762,8 @@ namespace FT891S_CatControl
             { "BC", BC },
             { "SQ", SQ },
             { "SV", SV },
-            { "LK", LK }
+            { "LK", LK },
+            { "AC", AC }
         };
 
         // Example method to build the transmission string for the radio
@@ -1098,6 +1126,15 @@ namespace FT891S_CatControl
                 mainWindow.LockFontAwesome.Opacity = 0.7;
                 mainWindow.LockBorder.Opacity = 1;
             }
+
+            if (currentRadioState.TuneMode == TuneMode.TNR_OFF)
+            {
+                mainWindow.TuneBorder.Opacity = 0.2;
+            }
+            else
+            {
+                mainWindow.TuneBorder.Opacity = 1;
+            }
         }
 
         /// <summary>
@@ -1364,10 +1401,23 @@ namespace FT891S_CatControl
                             await mainWindow._catManager.SendCatCommandAsync("LK", mainWindow._catManager.OutGoingDataLoopDelay);
                         }
                         break;
+                    case 18:
+                        if (mainWindow.TranceiverTXRXState == TranceiverStates.RadioTXOff)
+                        {
+                            await mainWindow._catManager.SendCatCommandAsync("AC", mainWindow._catManager.OutGoingDataLoopDelay);
+                        }
+                        break;
+                    case 19:
+                        if (mainWindow.TranceiverTXRXState == TranceiverStates.RadioTXOff)
+                        {
+                            await mainWindow._catManager.SendCatCommandAsync("FB", mainWindow._catManager.OutGoingDataLoopDelay);
+                        }
+                        break;
                 }
             }
         }
 
+        bool SendCommandsAtBootUp = false;
         public int OutGoingDataLoopDelay = 5;
         public async Task OutgoingDataLoop(CancellationToken token)
         {
@@ -1377,7 +1427,7 @@ namespace FT891S_CatControl
 
             while (!token.IsCancellationRequested)
             {
-                if (packet == 18)
+                if (packet == 20)
                     packet = 0;
 
                 await MainWaterfallOutGoingData(packet);
@@ -1386,6 +1436,30 @@ namespace FT891S_CatControl
                 {
                     case TranceiverModes.BootUp:
                         await SendCatCommandAsync("ID", OutGoingDataLoopDelay);
+
+                        if (SendCommandsAtBootUp == false)
+                        {
+                            mainWindow.Dispatcher.Invoke(() =>
+                            {
+                                SendCommandsAtBootUp = true;
+                                mainWindow.SubLargeFrequencyDisplay.Frequency = FT891S_CatManager.currentRadioState.VfoBFrequency;
+                            });
+                            
+                            await mainWindow._catManager.SendCatCommandAsync("FB", new object[] { FT891S_CatManager.currentRadioState.VfoBFrequency }, OutGoingDataLoopDelay);
+                        }
+
+                        bool radioIdValid = await mainWindow.Dispatcher.InvokeAsync(() => mainWindow.RadioIDTextBlock.Text != "??????");
+
+                        if (radioIdValid)
+                        {
+                            await Task.Delay(4000);
+
+                            await mainWindow.Dispatcher.InvokeAsync(() =>
+                            {
+                                mainWindow.tranceiverDisplayModes.SwitchToTranceiverMode(
+                                    TranceiverModes.MainWaterfall);
+                            });
+                        }
                         break;
                     case TranceiverModes.MainWaterfall:
                         break;

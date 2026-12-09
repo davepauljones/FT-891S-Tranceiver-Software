@@ -9,6 +9,7 @@
         xmlns:local="clr-namespace:YAESU_FT_891_Front_End"
         xmlns:meter="clr-namespace:HamRadioControls"
         xmlns:bandUserControl="clr-namespace:YAESU_FT_891_Front_End"
+        xmlns:stepUserControl="clr-namespace:YAESU_FT_891_Front_End"
         xmlns:wattUserControl="clr-namespace:YAESU_FT_891_Front_End"
         xmlns:modeUserControl="clr-namespace:YAESU_FT_891_Front_End"
         xmlns:frequencyDisplay="clr-namespace:YAESU_FT_891_Front_End"
@@ -425,6 +426,16 @@
                     <Canvas x:Name="DefaultCanvas" Canvas.Left="274" Canvas.Top="97" Style="{StaticResource DisplayCanvasStyle}">
                         <Canvas>
 
+                            <Canvas Tag="0" Canvas.Left="10" Canvas.Top="11" ToolTip="Previous Meter" Width="20" Height="20" Opacity="0.5" Background="#11666666" Panel.ZIndex="1" MouseLeftButtonDown="SignalMeterCanvas_MouseLeftButtonDown">
+                                <fa:FontAwesome Icon="LevelUp" FontSize="22" Foreground="White" IsHitTestVisible="False"/>
+                            </Canvas>
+                            
+                            <TextBlock x:Name="SignalMeterTextBlock" Canvas.Left="12" Canvas.Top="29" Text="0" Foreground="White" Opacity="0.5" Width="60"/>
+
+                            <Canvas Tag="1" Canvas.Left="10" Canvas.Top="43" ToolTip="Next Meter" Width="20" Height="20" Opacity="0.5" Background="#11666666" Panel.ZIndex="1" MouseLeftButtonDown="SignalMeterCanvas_MouseLeftButtonDown">
+                                <fa:FontAwesome Icon="LevelDown" FontSize="22" Foreground="White" IsHitTestVisible="False"/>
+                            </Canvas>
+
                             <Border x:Name="RFLabelBorder" Tag="0" Canvas.Left="0" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" Panel.ZIndex="1" MouseLeftButtonDown="ToggleRFDialFunctionBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="RF" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
@@ -467,8 +478,8 @@
                                 <Label x:Name="FunctionModeLabel" Content="LEVEL" FontFamily="Consolas" Foreground="Orange" Padding="0" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalAlignment="Top" VerticalContentAlignment="Top" Margin="0,-1,0,0"/>
                             </Border>
 
-                            <Border Canvas.Left="230" Canvas.Top="2" Style="{StaticResource DisplayThreeCharBorderStyle}" Background="DarkGoldenrod" MouseLeftButtonDown="SIG_MouseLeftButtonDown" IsHitTestVisible="True">
-                                <Label Content="SIG" Style="{StaticResource DisplayThreeCharLabelStyle}" />
+                            <Border Canvas.Left="230" Canvas.Top="2" Style="{StaticResource DisplayThreeCharBorderStyle}" Background="DarkGoldenrod" MouseLeftButtonDown="StepBorder_MouseLeftButtonDown" IsHitTestVisible="True">
+                                <Label Content="STEP" Style="{StaticResource DisplayThreeCharLabelStyle}" />
                             </Border>
 
                             <Border x:Name="MainVFOABLabelBorder" Canvas.Left="286" Canvas.Top="2" Style="{StaticResource DisplayThreeCharBorderStyle}" Background="Gray">
@@ -521,6 +532,10 @@
 
                             <Border x:Name="NarrowLabelBorder" Tag="10" Canvas.Left="320" Canvas.Top="71" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="FilterToggleBorder_MouseLeftButtonDown" Visibility="Visible">
                                 <Label Content="NAR" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
+                            </Border>
+
+                            <Border x:Name="TuneBorder" Canvas.Left="224" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="TuneToggleBorder_MouseLeftButtonDown">
+                                <Label Content="TUNE" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Foreground="Black"/>
                             </Border>
 
                             <Border x:Name="LockBorder" Canvas.Left="256" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="30" Background="Beige" IsHitTestVisible="True" MouseLeftButtonDown="LockToggleBorder_MouseLeftButtonDown">
@@ -1414,6 +1429,8 @@
                         </TabControl>
 
                         <bandUserControl:BandUserControl x:Name="bandUserControl" Canvas.Left="170" Canvas.Top="-10" Panel.ZIndex="1" Width="300" Height="126" BandChanged="BandUserControl_BandChanged" Visibility="Hidden"/>
+
+                        <stepUserControl:StepUserControl x:Name="stepUserControl" Canvas.Left="170" Canvas.Top="-10" Panel.ZIndex="1" Width="300" Height="126" StepChanged="StepUserControl_StepChanged" Visibility="Hidden"/>
 
                         <wattUserControl:WattUserControl x:Name="wattUserControl" Canvas.Left="170" Canvas.Top="-12" Panel.ZIndex="1" Width="300" Height="166"
                                Minimum="5" Maximum="100" DefaultWatt="5" WattChanged="WattUserControl_WattChanged" Visibility="Hidden"/>

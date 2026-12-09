@@ -177,6 +177,9 @@
     <Compile Include="CatController\CatController.cs" />
     <Compile Include="MiscFunctions\Functions.cs" />
     <Compile Include="Misc\MyEnums.cs" />
+    <Compile Include="UserControls\StepUserControl.xaml.cs">
+      <DependentUpon>StepUserControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\FunctionKeyPickerControl.xaml.cs">
       <DependentUpon>FunctionKeyPickerControl.xaml</DependentUpon>
     </Compile>
@@ -263,6 +266,10 @@
     <Compile Include="UserControls\YaesuListView.xaml.cs">
       <DependentUpon>YaesuListView.xaml</DependentUpon>
     </Compile>
+    <Page Include="UserControls\StepUserControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\FunctionKeyPickerControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

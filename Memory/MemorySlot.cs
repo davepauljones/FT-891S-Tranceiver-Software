@@ -53,14 +53,14 @@ namespace YAESU_FT_891_Front_End
         {
             RadioState rs = new RadioState();
             rs.VfoAFrequency = 14200000;
-            rs.VfoBFrequency = 7150000;
+            rs.VfoBFrequency = FT891S_CatManager.currentRadioState.VfoBFrequency;
             rs.ModeA = RadioMode.USB;
             rs.WattsA = 5;
 
             MemorySlotDictionary.Add(MemorySlots.VFO_A, rs);//main is the contents of VFO A
 
             rs = new RadioState();
-            rs.VfoAFrequency = 7150000;
+            rs.VfoAFrequency = FT891S_CatManager.currentRadioState.VfoBFrequency;
             rs.VfoBFrequency = 14200000;
             rs.ModeB = RadioMode.AM;
             rs.WattsB = 10;
@@ -91,111 +91,75 @@ namespace YAESU_FT_891_Front_End
             }
         }
 
-        //public void InitVFOs()
+        // 1. Changed from 'async void' to 'async Task' for proper async handling and error tracking
+        //public async Task GetVFOs()
         //{
-        //    RadioState main;
+        //    //mainWindow._catManager.StopOutgoingDataLoop();
 
-        //    if (MemorySlotDictionary.TryGetValue((int)MemorySlots.VFO_A, out main))
+        //    // 1. Declare out variables explicitly before using them (Required in older C#)
+        //    RadioState vfoAState = new RadioState();
+        //    RadioState vfoBState = new RadioState();
+
+        //    //retreive VFO A & B Frequency
+        //    await mainWindow._catManager.SendCatCommandAsync("FA", mainWindow._catManager.OutGoingDataLoopDelay);
+        //    vfoAState.VfoAFrequency = FT891S_CatManager.currentRadioState.VfoAFrequency;
+
+        //    //Note Rig Mode is the mode of VFO-A Main
+        //    //retreive Rig Mode
+        //    await mainWindow._catManager.SendCatCommandAsync("MD", "0", mainWindow._catManager.OutGoingDataLoopDelay);
+        //    vfoAState.ModeA = FT891S_CatManager.currentRadioState.ModeA;
+
+        //    //Note Rig Power is the Power of VFO-A Main
+        //    //retreive Rig Power
+        //    await mainWindow._catManager.SendCatCommandAsync("PC", mainWindow._catManager.OutGoingDataLoopDelay);
+        //    vfoAState.WattsA = FT891S_CatManager.currentRadioState.WattsA;
+
+        //    //SV = Swap VFO
+        //    await mainWindow._catManager.SendCatCommandAsync("SV", mainWindow._catManager.OutGoingDataLoopDelay);
+
+        //    await mainWindow._catManager.SendCatCommandAsync("FA", mainWindow._catManager.OutGoingDataLoopDelay);
+        //    vfoBState.VfoBFrequency = FT891S_CatManager.currentRadioState.VfoBFrequency;
+
+        //    mainWindow.Mode_ModeChange(FT891S_CatManager.currentRadioState.ModeA);
+        //    vfoBState.ModeB = FT891S_CatManager.currentRadioState.ModeA;
+
+        //    await mainWindow._catManager.SendCatCommandAsync("PC", new object[] { FT891S_CatManager.currentRadioState.WattsA }, mainWindow._catManager.OutGoingDataLoopDelay);
+        //    vfoBState.WattsB = FT891S_CatManager.currentRadioState.WattsA;
+
+        //    RadioState retreivedVfoAState;
+        //    RadioState retreivedVfoBState;
+
+        //    // 2. Fetch both states safely
+        //    if (MemorySlotDictionary.TryGetValue((int)MemorySlots.VFO_A, out retreivedVfoAState) &&
+        //        MemorySlotDictionary.TryGetValue((int)MemorySlots.VFO_B, out retreivedVfoBState))
         //    {
-        //        MainRigState = main;
-        //        CurrentOccupierOfMainRigState = MemorySlots.VFO_A;
+        //        retreivedVfoAState.VfoAFrequency = vfoAState.VfoAFrequency;
+        //        retreivedVfoAState.ModeA = vfoAState.ModeA;
+        //        retreivedVfoAState.WattsA = vfoAState.WattsA;
+                
+        //        retreivedVfoBState.VfoBFrequency = vfoBState.VfoBFrequency;
+
+        //        //5.Update local state references based on the new positions
+        //        MainRigState = MemorySlotDictionary[(int)MemorySlots.VFO_A];
+        //        SubRigState = MemorySlotDictionary[(int)MemorySlots.VFO_B];
         //    }
 
-        //    RadioState sub;
-
-        //    if (MemorySlotDictionary.TryGetValue((int)MemorySlots.VFO_B, out sub))
+        //    // 6. Update the UI Labels
+        //    if (CurrentOccupierOfMainRigState == MemorySlots.VFO_A)
         //    {
-        //        SubRigState = sub;
-        //        CurrentOccupierOfSubRigState = MemorySlots.VFO_B;
+        //        mainWindow.MainVFOABLabel.Content = "VFO-A";
+        //        mainWindow.SubVFOABLabel.Content = "VFO-B";
+        //    }
+        //    else
+        //    {
+        //        mainWindow.MainVFOABLabel.Content = "VFO-B";
+        //        mainWindow.SubVFOABLabel.Content = "VFO-A";
         //    }
 
+        //    // 7. Refresh UI Frequencies
         //    mainWindow.frequencyManagement.GetFrequency(MemorySlots.VFO_A, mainWindow.MainFrequencyTextBlock);
         //    mainWindow.frequencyManagement.GetFrequency(MemorySlots.VFO_B, mainWindow.SubFrequencyTextBlock);
-
-        //    //mainWindow.MainVFOABLabel.Content = SubRigState.Mode;
-
-        //    RigModeDisplay rmcm = RigStateChanges.ChangeMode(MainRigState.ModeA);
-
-        //    mainWindow.MainRigModeLabelBorder.Background = new SolidColorBrush(rmcm.BackgroundColor);
-        //    mainWindow.MainRigModeLabel.Foreground = new SolidColorBrush(rmcm.ForegroundColor);
-        //    mainWindow.MainRigModeLabel.Content = rmcm.Name;
-
-        //    RigModeDisplay rmcs = RigStateChanges.ChangeMode(SubRigState.ModeA);
-
-        //    mainWindow.SubRigModeLabelBorder.Background = new SolidColorBrush(rmcs.BackgroundColor);
-        //    mainWindow.SubRigModeLabel.Foreground = new SolidColorBrush(rmcs.ForegroundColor);
-        //    mainWindow.SubRigModeLabel.Content = rmcs.Name;
-
         //}
-        // 1. Changed from 'async void' to 'async Task' for proper async handling and error tracking
-        public async Task GetVFOs()
-        {
-            //mainWindow._catManager.StopOutgoingDataLoop();
-
-            // 1. Declare out variables explicitly before using them (Required in older C#)
-            RadioState vfoAState = new RadioState();
-            RadioState vfoBState = new RadioState();
-
-            //retreive VFO A & B Frequency
-            await mainWindow._catManager.SendCatCommandAsync("FA", mainWindow._catManager.OutGoingDataLoopDelay);
-            vfoAState.VfoAFrequency = FT891S_CatManager.currentRadioState.VfoAFrequency;
-
-            //Note Rig Mode is the mode of VFO-A Main
-            //retreive Rig Mode
-            await mainWindow._catManager.SendCatCommandAsync("MD", "0", mainWindow._catManager.OutGoingDataLoopDelay);
-            vfoAState.ModeA = FT891S_CatManager.currentRadioState.ModeA;
-
-            //Note Rig Power is the Power of VFO-A Main
-            //retreive Rig Power
-            await mainWindow._catManager.SendCatCommandAsync("PC", mainWindow._catManager.OutGoingDataLoopDelay);
-            vfoAState.WattsA = FT891S_CatManager.currentRadioState.WattsA;
-
-            //SV = Swap VFO
-            await mainWindow._catManager.SendCatCommandAsync("SV", mainWindow._catManager.OutGoingDataLoopDelay);
-
-            await mainWindow._catManager.SendCatCommandAsync("FA", mainWindow._catManager.OutGoingDataLoopDelay);
-            vfoBState.VfoBFrequency = FT891S_CatManager.currentRadioState.VfoBFrequency;
-
-            mainWindow.Mode_ModeChange(FT891S_CatManager.currentRadioState.ModeA);
-            vfoBState.ModeB = FT891S_CatManager.currentRadioState.ModeA;
-
-            await mainWindow._catManager.SendCatCommandAsync("PC", new object[] { FT891S_CatManager.currentRadioState.WattsA }, mainWindow._catManager.OutGoingDataLoopDelay);
-            vfoBState.WattsB = FT891S_CatManager.currentRadioState.WattsA;
-
-            RadioState retreivedVfoAState;
-            RadioState retreivedVfoBState;
-
-            // 2. Fetch both states safely
-            if (MemorySlotDictionary.TryGetValue((int)MemorySlots.VFO_A, out retreivedVfoAState) &&
-                MemorySlotDictionary.TryGetValue((int)MemorySlots.VFO_B, out retreivedVfoBState))
-            {
-                retreivedVfoAState.VfoAFrequency = vfoAState.VfoAFrequency;
-                retreivedVfoAState.ModeA = vfoAState.ModeA;
-                retreivedVfoAState.WattsA = vfoAState.WattsA;
-                
-                retreivedVfoBState.VfoBFrequency = vfoBState.VfoBFrequency;
-
-                //5.Update local state references based on the new positions
-                MainRigState = MemorySlotDictionary[(int)MemorySlots.VFO_A];
-                SubRigState = MemorySlotDictionary[(int)MemorySlots.VFO_B];
-            }
-
-            // 6. Update the UI Labels
-            if (CurrentOccupierOfMainRigState == MemorySlots.VFO_A)
-            {
-                mainWindow.MainVFOABLabel.Content = "VFO-A";
-                mainWindow.SubVFOABLabel.Content = "VFO-B";
-            }
-            else
-            {
-                mainWindow.MainVFOABLabel.Content = "VFO-B";
-                mainWindow.SubVFOABLabel.Content = "VFO-A";
-            }
-
-            // 7. Refresh UI Frequencies
-            mainWindow.frequencyManagement.GetFrequency(MemorySlots.VFO_A, mainWindow.MainFrequencyTextBlock);
-            mainWindow.frequencyManagement.GetFrequency(MemorySlots.VFO_B, mainWindow.SubFrequencyTextBlock);
-        }
         public async Task SwapVFOs(MainWindow mainWindow)
         {
             mainWindow._catManager.StopOutgoingDataLoop();

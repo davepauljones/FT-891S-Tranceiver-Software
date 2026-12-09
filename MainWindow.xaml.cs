@@ -146,7 +146,7 @@ namespace YAESU_FT_891_Front_End
             if (FT891S_CatManager.currentRadioState.HasCATController)
                 catController = new CatController(this);
 
-            memorySlot = new MemorySlot(this);
+            memorySlot = new MemorySlot(this);  
 
             qMBRigStates = new QMBRigStates(this);
 
@@ -230,8 +230,6 @@ namespace YAESU_FT_891_Front_End
             filterWaveControl = new FilterWaveControl(this);
             FiltersCanvas.Children.Add(filterWaveControl);
 
-            //filterWave = new FilterWave(this, filterWaveControl);
-
             filterWaveControl.Background = new SolidColorBrush(Colors.Transparent);
 
             _catManager.StartOutgoingDataLoop();
@@ -246,8 +244,6 @@ namespace YAESU_FT_891_Front_End
             WaterfallImage.Source = psudo3DWaterfall.Bitmap;
 
             SelectMeter(FT891S_CatManager.currentRadioState.SelectedMeter);
-
-            //await memorySlot.GetVFOs();
 
             Init_FunctionButtonsABC();
 
@@ -283,6 +279,7 @@ namespace YAESU_FT_891_Front_End
                     FT891S_CatManager.currentRadioState.SelectedMeter = Meters.Analogue;
                     SignalMeterViewbox.Visibility = Visibility.Collapsed;
                     AnalogueSignalMeterViewbox.Visibility = Visibility.Visible;
+                    
                     break;
                 case Meters.CB:
                     FT891S_CatManager.currentRadioState.SelectedMeter = Meters.CB;
@@ -290,6 +287,8 @@ namespace YAESU_FT_891_Front_End
                     AnalogueSignalMeterViewbox.Visibility = Visibility.Collapsed;
                     break;
             }
+
+            SignalMeterTextBlock.Text = meter.ToString();
         }
         private void BlurTimer_Tick(object sender, EventArgs e)
         {
@@ -1141,9 +1140,9 @@ namespace YAESU_FT_891_Front_End
         private void ABButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
         {
             Canvas c = (Canvas)sender;
-            AnimateButtonClick(c, () =>
+            AnimateButtonClick(c, async () =>
             {
-                memorySlot.SwapVFOs(this);
+                await memorySlot.SwapVFOs(this);
             });
         }
 
@@ -2050,20 +2049,19 @@ namespace YAESU_FT_891_Front_End
         {
             if (!stationSeek.IsScanning)
             {
+                // Get the currently selected tuning step
+                long step = StepUserControl.currentStepFrequency;
 
                 if (e.Key == Key.Down)
                 {
-                    LargeFrequencyDisplay.Frequency -= 1000;
-
-                    e.Handled = true; // Prevent the event from bubbling/scrolling parent containers
+                    LargeFrequencyDisplay.Frequency -= step;
+                    e.Handled = true;
                 }
                 else if (e.Key == Key.Up)
                 {
-                    LargeFrequencyDisplay.Frequency += 1000;
-
+                    LargeFrequencyDisplay.Frequency += step;
                     e.Handled = true;
                 }
-
             }
         }
 
@@ -2161,10 +2159,10 @@ namespace YAESU_FT_891_Front_End
 
         private void SIG_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.Analogue)
-                SelectMeter(Meters.CB);
-            else if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.CB)
-                SelectMeter(Meters.Analogue);
+            //if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.Analogue)
+            //    SelectMeter(Meters.CB);
+            //else if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.CB)
+            //    SelectMeter(Meters.Analogue);
         }
 
         private FT891_FunctionButton currentFunctionButton;
@@ -2253,5 +2251,114 @@ namespace YAESU_FT_891_Front_End
         {
             FastToggle();
         }
+
+        private async void TuneToggleBorder_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            Border b = (Border)sender;
+
+            // Duration required to qualify as a long press (e.g., 1000 milliseconds)
+            int holdDurationMs = 600;
+            int elapsedMs = 0;
+            int pollIntervalMs = 50;
+
+            // Monitor the mouse state while it's held down
+            while (e.ButtonState == MouseButtonState.Pressed && elapsedMs < holdDurationMs)
+            {
+                await Task.Delay(pollIntervalMs);
+                elapsedMs += pollIntervalMs;
+
+                // Optional safety: check if the mouse cursor drifted outside the control boundaries
+                var position = Mouse.GetPosition(b);
+                if (position.X < 0 || position.Y < 0 || position.X > b.ActualWidth || position.Y > b.ActualHeight)
+                {
+                    // Dragged outside, cancel the press
+                    return;
+                }
+            }
+
+            // Check if the user held it long enough
+            if (elapsedMs >= holdDurationMs)
+            {
+                // --- LONG PRESS ACTION ---
+
+                TuneBorder.Opacity = 1;
+                TuneTextBlock.Visibility = Visibility.Visible;
+                FT891S_CatManager.currentRadioState.TuneMode = TuneMode.TNR_StartTunning;
+                await _catManager.SendCatCommandAsync("AC", new object[] { 0, 0, (int)TuneMode.TNR_StartTunning }, _catManager.OutGoingDataLoopDelay);
+            }
+            else
+            {
+                TuneToggle();
+            }   
+        }
+
+        private async void TuneToggle()
+        {
+            switch(FT891S_CatManager.currentRadioState.TuneMode)
+            {
+                case TuneMode.TNR_OFF:
+                    TuneBorder.Opacity = 1;
+                    TuneTextBlock.Visibility = Visibility.Visible;
+                    await _catManager.SendCatCommandAsync("AC", new object[] { 0, 0, (int)TuneMode.TNR_ON }, _catManager.OutGoingDataLoopDelay);
+                    break;
+                case TuneMode.TNR_ON:
+                    TuneBorder.Opacity = 0.2;
+                    TuneTextBlock.Visibility = Visibility.Collapsed;
+                    await _catManager.SendCatCommandAsync("AC", new object[] { 0, 0, (int)TuneMode.TNR_OFF }, _catManager.OutGoingDataLoopDelay);
+                    break;
+            }
+        }
+
+        private void SignalMeterCanvas_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var canvas = sender as Canvas;
+            var code = canvas.Tag.ToString();
+            uint switchValue = uint.Parse(code);
+
+            if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.Analogue && switchValue == 0)
+                SelectMeter(Meters.Analogue);
+            else if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.Analogue && switchValue == 1)
+                SelectMeter(Meters.CB);
+            else if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.CB && switchValue == 0)
+                SelectMeter(Meters.Analogue);
+            else if (FT891S_CatManager.currentRadioState.SelectedMeter == Meters.CB && switchValue == 1)
+                SelectMeter(Meters.CB);
+
+            if (ConsoleDebugLevel == ConsoleDebugLevels.All)
+            {
+                Console.Write("SignalMeterCanvas_MouseLeftButtonDown = ");
+                Console.WriteLine(switchValue);
+            }
+        }
+
+        private void StepBorder_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (stepUserControl.Visibility != Visibility.Visible)
+            {
+                // 1. Instant Show: Make it visible and reset opacity to full
+                stepUserControl.Visibility = Visibility.Visible;
+                stepUserControl.Opacity = 1.0;
+            }
+            else
+            {
+                FadoutUserControl(stepUserControl, 0);
+            }
+        }
+
+        private void StepUserControl_StepChanged( object sender, StepChangedEventArgs e)
+        {
+            byte selectedStep = e.SelectedStep;
+            long selectedFrequency = e.SelectedFrequency;
+
+            // Update the tuning increment
+            tuningStep = selectedFrequency;
+
+            if (ConsoleDebugLevel == ConsoleDebugLevels.All)
+            {
+                Console.WriteLine(
+                $"Tuning step changed: {selectedFrequency} Hz");
+            }
+        }
+
     }
 }
