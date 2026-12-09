@@ -66,6 +66,7 @@ namespace FT891S_CatControl
         public WidthValues WidthValue { get; set; } = 0;
 
         public TuneMode TuneMode { get; set; }
+        public byte TuneStep { get; set; }
 
         public NotchPayloadModes NotchSwitchPayloadMode { get; set; }
         public NotchOnOffModes NotchSwitch { get; set; } = 0;

@@ -19,6 +19,7 @@ using static YAESU_FT_891_Front_End.Animations;
 using static YAESU_FT_891_Front_End.HelperFunctions;
 using static YAESU_FT_891_Front_End.MyStructs;
 using static YAESU_FT_891_Front_End.RigStateChanges;
+using static YAESU_FT_891_Front_End.StepUserControl;
 
 namespace YAESU_FT_891_Front_End
 {
@@ -246,6 +247,8 @@ namespace YAESU_FT_891_Front_End
             SelectMeter(FT891S_CatManager.currentRadioState.SelectedMeter);
 
             Init_FunctionButtonsABC();
+
+            stepUserControl.ChangeStep(FT891S_CatManager.currentRadioState.TuneStep);
 
             if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
             {
@@ -738,7 +741,7 @@ namespace YAESU_FT_891_Front_End
             {
                 if (!isDragging) _lastBlurSpeed = 0;
 
-                double delta = (e.Delta > 0 ? 1 : -1) * 6.0;
+                double delta = (e.Delta > 0 ? 1 : -1) * 1.0;
                 ApplyKnobInput(delta);
 
                 // Accumulate structural wheel impulse capped tightly at 6
@@ -910,18 +913,20 @@ namespace YAESU_FT_891_Front_End
         }
         private async void FastToggle()
         {
-            if (tuningStep == 10)
+            if (FT891S_CatManager.currentRadioState.TuneStep == Steps._10)
             {
-                tuningStep = 100;
+                FT891S_CatManager.currentRadioState.TuneStep = Steps._100;            
                 FastNormalBorder.Opacity = 1;
                 await _catManager.SendCatCommandAsync("FS", new object[] { (int)FastStep.FastStep_ON }, _catManager.OutGoingDataLoopDelay);
             }
             else
             {
-                tuningStep = 10;
+                FT891S_CatManager.currentRadioState.TuneStep = Steps._10;
                 FastNormalBorder.Opacity = 0.2;
                 await _catManager.SendCatCommandAsync("FS", new object[] { (int)FastStep.FastStep_OFF }, _catManager.OutGoingDataLoopDelay);
             }
+
+            stepUserControl.ChangeStep(FT891S_CatManager.currentRadioState.TuneStep);
         }
 
         private void LockCanvas_MouseDown(object sender, MouseButtonEventArgs e)
@@ -2352,6 +2357,8 @@ namespace YAESU_FT_891_Front_End
 
             // Update the tuning increment
             tuningStep = selectedFrequency;
+
+            FT891S_CatManager.currentRadioState.TuneStep = selectedStep;
 
             if (ConsoleDebugLevel == ConsoleDebugLevels.All)
             {
