@@ -17,6 +17,7 @@ namespace YAESU_FT_891_Front_End
         public const int StationScope = 2;
         public const int NoiseFilters = 3;
         public const int MorseCode = 4;
+        public const int DigitalVoiceSystem = 5;
         public const int FunctionMenu = 10;
         public const int CatCommandLog = 11;
         public const int Settings = 12;
@@ -59,6 +60,9 @@ namespace YAESU_FT_891_Front_End
 
             TranceiverMode MorseCode = new TranceiverMode { ID = TranceiverModes.MorseCode, ShortName = "DECODER", LongName = "CW DECODER", HasTabItem = true };
             TranceiverModesDictionary.Add(TranceiverModes.MorseCode, MorseCode);
+
+            TranceiverMode DigitalVoiceSystem = new TranceiverMode { ID = TranceiverModes.DigitalVoiceSystem, ShortName = "DVS SYSTEM", LongName = "DVS SYSTEM", HasTabItem = true };
+            TranceiverModesDictionary.Add(TranceiverModes.DigitalVoiceSystem, DigitalVoiceSystem);
 
             TranceiverMode FunctionMenu = new TranceiverMode { ID = TranceiverModes.FunctionMenu, ShortName = "FUNCTION", LongName = "FUNCTION MENU", HasTabItem = false };
             TranceiverModesDictionary.Add(TranceiverModes.FunctionMenu, FunctionMenu);
@@ -113,6 +117,10 @@ namespace YAESU_FT_891_Front_End
                 tranceiverMode = TranceiverModes.MorseCode;
             }
             else if (tranceiverMode == TranceiverModes.MorseCode)
+            {
+                tranceiverMode = TranceiverModes.DigitalVoiceSystem;
+            }
+            else if (tranceiverMode == TranceiverModes.DigitalVoiceSystem)
             {
                 tranceiverMode = TranceiverModes.MainWaterfall;
             }

@@ -1,0 +1,176 @@
+﻿<UserControl x:Class="YAESU_FT_891_Front_End.DigitalVoiceSystem"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:YAESU_FT_891_Front_End"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+             mc:Ignorable="d" 
+             d:DesignHeight="154" d:DesignWidth="643">
+    <Canvas>
+
+        <Canvas x:Name="DigitalVoiceSystemCanvas" Style="{StaticResource TabCanvasStyle}" Background="#ff444444">
+            <Canvas Canvas.Left="0" Canvas.Top="0">
+
+                <StackPanel Orientation="Vertical" Canvas.Left="0" Canvas.Top="1">
+                    <TextBox x:Name="DVS_CH1TextBox" mah:TextBoxHelper.Watermark="CH1" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                    <TextBox x:Name="DVS_CH2TextBox" mah:TextBoxHelper.Watermark="CH2" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                    <TextBox x:Name="DVS_CH3TextBox" mah:TextBoxHelper.Watermark="CH3" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                    <TextBox x:Name="DVS_CH4TextBox" mah:TextBoxHelper.Watermark="CH4" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                    <TextBox x:Name="DVS_CH5TextBox" mah:TextBoxHelper.Watermark="CH5" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                </StackPanel>
+
+                <Border Canvas.Left="267" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
+                    <Canvas Width="52" Height="126" VerticalAlignment="Top">
+
+                        <Border Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Add Station To QMB List" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome Icon="AngleDoubleRight" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Increase Threshold Value" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome Icon="AngleUp" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Threshold Value" Margin="1,0,1,0" BorderThickness="0">
+                            <Grid>
+                                <Label x:Name="ThresholdValueLabel" Content="7" Height="24" Margin="0,1,0,0" Padding="0" VerticalContentAlignment="Center" FontWeight="Bold" FontFamily="Consolas" FontSize="16" Foreground="#7FFFFFFF" HorizontalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Tag="2" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Decrease Threshold Value" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome Icon="AngleDown" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border x:Name="SortButtonToolTipBorder" Tag="5" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Sort By Signal Strength" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome Icon="SortAmountDesc" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="14"/>
+                            </Grid>
+                        </Border>
+
+                    </Canvas>
+                </Border>
+
+                <StackPanel Orientation="Vertical" Canvas.Left="321" Canvas.Top="1">
+                    <TextBox x:Name="DVS_CW_CH1TextBox" mah:TextBoxHelper.Watermark="CH1" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                    <TextBox x:Name="DVS_CW_CH2TextBox" mah:TextBoxHelper.Watermark="CH2" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                    <TextBox x:Name="DVS_CW_CH3TextBox" mah:TextBoxHelper.Watermark="CH3" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                    <TextBox x:Name="DVS_CW_CH4TextBox" mah:TextBoxHelper.Watermark="CH4" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                    <TextBox x:Name="DVS_CW_CH5TextBox" mah:TextBoxHelper.Watermark="CH5" Style="{StaticResource DVSInputTextBoxStyle}"/>
+                </StackPanel>
+
+                <Border Canvas.Left="588" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
+                    <Canvas Width="52" Height="126" VerticalAlignment="Top">
+
+                        <Border x:Name="SetTimeSpanBorder" Tag="9" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Start Setting The Play Time Span" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome x:Name="SetTimeSpanFontAwesome" Icon="ClockOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Tag="3" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Remove QMB Station" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome Icon="MinusSquareOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border Tag="4" Canvas.Left="0" Canvas.Top="50" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Clear All QMB Stations" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome Icon="SquareOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                            </Grid>
+                        </Border>
+                        <Border x:Name="PlayStopButtonBorder" Tag="6" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Start Scanning The QMB" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome x:Name="PlayStopButtonIconFontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
+                            </Grid>
+                        </Border>
+                        <Border Tag="7" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Update Selected QMB From VFO" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                            <Grid>
+                                <fa:FontAwesome Icon="AngleDoubleLeft" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                            </Grid>
+                        </Border>
+
+                    </Canvas>
+                </Border>
+
+            </Canvas>
+
+        </Canvas>
+
+        <Canvas>
+
+            <Border Canvas.Left="-1" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="20" CornerRadius="0,0,0,24" BorderThickness="0"/>
+
+            <Border Tag="0" Canvas.Left="20" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="EDIT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="LOCKED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="1" Canvas.Left="73" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="START" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="STOPPED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="2" Canvas.Left="126" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="DELAY" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="5s" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="3" Canvas.Left="179" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="REPEAT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="OFF" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="4" Canvas.Left="232" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="SEND" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="A" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="5" Canvas.Left="285" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="EDIT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="LOCKED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="6" Canvas.Left="338" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="START" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="STOPPED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="7" Canvas.Left="391" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="DELAY" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="5s" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="8" Canvas.Left="444" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="REPEAT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="OFF" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="9" Canvas.Left="497" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="SEND" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="B" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="10" Canvas.Left="550" Canvas.Top="129" ToolTip="START / STOP DECODING" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="69" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="START" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="White"/>
+                </StackPanel>
+            </Border>
+
+            <Border Canvas.Left="620" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="21" CornerRadius="0,0,24,0"/>
+
+        </Canvas>
+
+    </Canvas>
+
+</UserControl>

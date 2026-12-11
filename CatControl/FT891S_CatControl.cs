@@ -55,10 +55,10 @@ namespace FT891S_CatControl
         public long RadioID { get; set; }
         public int SMeter { get; set; }
         public ScanMode ScanMode { get; set; }
-        
+
         public NBMode NoiseBlankerMode { get; set; }
         public int NoiseBlankerLevel { get; set; } = 0;
-        
+
         public DNRModes DNRMode { get; set; }
         public DNRValues DNRValue { get; set; } = DNRValues.DNR_01;
 
@@ -75,7 +75,7 @@ namespace FT891S_CatControl
 
         public ContourPayloadModes ContourSwitchPayloadMode { get; set; }
         public ContourOnOffModes ContourSwitch { get; set; } = 0;
-        public int ContourFreq {  get; set; } = 0;
+        public int ContourFreq { get; set; } = 0;
         public APFOnOffModes APFSwitch { get; set; } = 0;
         public int APFFreq { get; set; } = 0;
 
@@ -99,6 +99,15 @@ namespace FT891S_CatControl
         public Ft891CatControlDefinition ButtonA_Definition { get; set; }
         public Ft891CatControlDefinition ButtonB_Definition { get; set; }
         public Ft891CatControlDefinition ButtonC_Definition { get; set; }
+
+        public DigitalVoiceSystemClass DVS_CH1_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_CH2_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_CH3_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_CH4_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_CH5_Definition { get; set; }
+
+        public DvsRecordState DvsRecordState { get; set; }
+        public DvsPlaybackState DvsPlaybackState { get; set; }
     }
 
     // =========================================================================
@@ -730,6 +739,20 @@ namespace FT891S_CatControl
                 FT891S_CatManager.currentRadioState.TuneMode = result.Mode;
             }
         );
+        public static readonly FT891S_CatCommand<int> LM = new FT891S_CatCommand<int>(
+            "LM",
+            new CatStructure().Expect("P1", 1).Expect("P2", 1),
+            new CatStructure().Expect("P1", 1).Expect("P2", 1),
+            dict => int.Parse(dict["P1"] + dict["P2"]),
+            result => FT891S_CatManager.currentRadioState.DvsRecordState = (DvsRecordState)result
+        );
+        public static readonly FT891S_CatCommand<int> PB = new FT891S_CatCommand<int>(
+            "PB",
+            new CatStructure().Expect("P1", 1).Expect("P2", 1),
+            new CatStructure().Expect("P1", 1).Expect("P2", 1),
+            dict => int.Parse(dict["P1"] + dict["P2"]),
+            result => FT891S_CatManager.currentRadioState.DvsPlaybackState = (DvsPlaybackState)result
+        );
         public static readonly Dictionary<string, ICatCommand> ParsersByOpCode = new Dictionary<string, ICatCommand>()
         {
             { "BY", BY },
@@ -764,7 +787,9 @@ namespace FT891S_CatControl
             { "SQ", SQ },
             { "SV", SV },
             { "LK", LK },
-            { "AC", AC }
+            { "AC", AC },
+            { "LM", LM },
+            { "PB", PB }
         };
 
         // Example method to build the transmission string for the radio

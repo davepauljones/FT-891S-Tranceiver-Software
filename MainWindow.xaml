@@ -1368,7 +1368,11 @@
                                     <local:MorseCode x:Name="MorseCodeUserControl"/>
                                 </Grid>
                             </TabItem>
-
+                            <TabItem Tag="5">
+                                <Grid>
+                                    <local:DigitalVoiceSystem x:Name="DigitalVoiceSystemUserControl"/>
+                                </Grid>
+                            </TabItem>
 
                             <TabItem Tag="11">
                                 <Grid>
