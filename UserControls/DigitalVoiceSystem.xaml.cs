@@ -19,23 +19,37 @@ namespace YAESU_FT_891_Front_End
         public const int AddToSequencerListView = 0;
         public const int RemoveRecordVoice = 2;
     }
-    public enum DvsRecordState
+    public enum SequenceTypes
     {
-        Stopped = 0,
-        RecordingCh1 = 1,
-        RecordingCh2 = 2,
-        RecordingCh3 = 3,
-        RecordingCh4 = 4,
-        RecordingCh5 = 5
+        VoiceRecording,
+        PauseTimeSpan
     }
-    public enum DvsPlaybackState
+    public enum ChannelSlots
     {
-        Stopped = 0,
-        PlayingCh1 = 1,
-        PlayingCh2 = 2,
-        PlayingCh3 = 3,
-        PlayingCh4 = 4,
-        PlayingCh5 = 5
+        TS0,
+        CH1,
+        CH2,
+        CH3,
+        CH4,
+        CH5
+    }
+    public enum RecordStates
+    {
+        Stopped,
+        RecordingCh1,
+        RecordingCh2,
+        RecordingCh3,
+        RecordingCh4,
+        RecordingCh5
+    }
+    public enum PlaybackStates
+    {
+        Stopped,
+        PlayingCh1,
+        PlayingCh2,
+        PlayingCh3,
+        PlayingCh4,
+        PlayingCh5
     }
     public enum LoadMessage
     {
@@ -57,9 +71,10 @@ namespace YAESU_FT_891_Front_End
     }
     public class DigitalVoiceSystemClass
     {
-        public int CH_Slot {  get; set; }
-        public String RecordText { get; set; }
-        public TimeSpan RecordingDuration { get; set; }
+        public SequenceTypes SequenceType { get; set; }
+        public ChannelSlots ChannelSlot { get; set; }
+        public String RecordTransscript { get; set; }
+        public TimeSpan RecordingTimeSpan { get; set; }
 
     }
     public partial class DigitalVoiceSystem : UserControl
@@ -72,15 +87,18 @@ namespace YAESU_FT_891_Front_End
         private CWDecoderDiagnostic latestDiagnostic;
         private bool hasPendingDiagnostic;
 
-        private List<DigitalVoiceSystemClass> RecordVoices = new List<DigitalVoiceSystemClass>
+        private List<DigitalVoiceSystemClass> SequencePickerList = new List<DigitalVoiceSystemClass>
         {
-            new DigitalVoiceSystemClass{ CH_Slot=1, RecordText="CQ CQ THIS IS G7UIV", RecordingDuration=TimeSpan.FromSeconds(3) },
-            new DigitalVoiceSystemClass{ CH_Slot=2, RecordText="CQ DX CQ DX QRZ", RecordingDuration=TimeSpan.FromSeconds(2) },
-            new DigitalVoiceSystemClass{ CH_Slot=3, RecordText="G7UIV LISTENING QRZ", RecordingDuration=TimeSpan.FromSeconds(2) },
-            new DigitalVoiceSystemClass{ CH_Slot=4, RecordText="CQ CQ G7UIV LISTENING", RecordingDuration=TimeSpan.FromSeconds(3) },
-            new DigitalVoiceSystemClass{ CH_Slot=5, RecordText="G7UIV CALLING CQ PHONETIC", RecordingDuration=TimeSpan.FromSeconds(3) }
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="3s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTransscript="CQ CQ THIS IS G7UIV", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH2, RecordTransscript="CQ DX CQ DX QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTransscript="G7UIV LISTENING QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTransscript="CQ CQ G7UIV LISTENING", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH5, RecordTransscript="G7UIV CALLING CQ PHONETIC", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="4s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(4) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="5s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(5) }
         };
-        private List<DigitalVoiceSystemClass> SequencerList = new List<DigitalVoiceSystemClass>();
+        private List<DigitalVoiceSystemClass> SequencePlayerList = new List<DigitalVoiceSystemClass>();
         public DigitalVoiceSystem()
         {
             InitializeComponent();
@@ -92,12 +110,17 @@ namespace YAESU_FT_891_Front_End
             uiTelemetryTimer.Tick += UiTelemetryTimer_Tick;
             uiTelemetryTimer.Start();
 
-            Init_MorseCode();
+            Init_DVS();
         }
 
-        private void Init_MorseCode()
+        private void Init_DVS()
         {
+            SequencePickerListView.Items.Clear();
 
+            foreach (DigitalVoiceSystemClass newItem in SequencePickerList)
+            {
+                CreateSequencePickerListViewItem(SequencePickerListView, newItem);
+            }
         }
 
         
@@ -119,37 +142,41 @@ namespace YAESU_FT_891_Front_End
            
         }
 
+        private void CreateSequencePickerListViewItem(ListView listView, DigitalVoiceSystemClass newItem)
+        {
+            var stackPanel = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Height = 24,
+                Tag = newItem
+            };
+
+            Label channelSlotLabel = new Label { Content = newItem.ChannelSlot, Foreground = new SolidColorBrush(Colors.White) };
+            Label recordedTranscriptLabel = new Label { Content = newItem.RecordTransscript, Foreground = new SolidColorBrush(Colors.White) };
+            Label recordingTimeSpanLabel = new Label { Content = newItem.RecordingTimeSpan.Seconds, Foreground = new SolidColorBrush(Colors.White) };
+
+            stackPanel.Children.Add(channelSlotLabel);
+            stackPanel.Children.Add(recordedTranscriptLabel);
+            stackPanel.Children.Add(recordingTimeSpanLabel);
+
+            listView.Items.Add(stackPanel);
+        }
 
         public void ButtonSelection(byte buttonClicked)
         {
             switch (buttonClicked)
             {
                 case TransportButtons.AddToSequencerListView:
-                    if (RecordedVoiceListView.SelectedIndex != -1)
+                    if (SequencePickerListView.SelectedIndex != -1)
                     {
                         var newItem = new DigitalVoiceSystemClass
                         {
-                            CH_Slot = RecordVoices[RecordedVoiceListView.SelectedIndex].CH_Slot,
-                            RecordText = RecordVoices[RecordedVoiceListView.SelectedIndex].RecordText,
-                            RecordingDuration = RecordVoices[RecordedVoiceListView.SelectedIndex].RecordingDuration
+                            ChannelSlot = SequencePickerList[SequencePickerListView.SelectedIndex].ChannelSlot,
+                            RecordTransscript = SequencePickerList[SequencePickerListView.SelectedIndex].RecordTransscript,
+                            RecordingTimeSpan = SequencePickerList[SequencePickerListView.SelectedIndex].RecordingTimeSpan
                         };
 
-                        SequencerList.Add(newItem);
-
-                        StackPanel sp = new StackPanel();
-
-                        sp.Orientation = Orientation.Horizontal;
-                        sp.Height = 24;
-
-                        Label slotLabel = new Label { Content = newItem.CH_Slot, Foreground = new SolidColorBrush(Colors.White) };
-                        Label recordedTextLabel = new Label { Content = newItem.RecordText, Foreground = new SolidColorBrush(Colors.White) };
-                        Label recordingDurationTextLabel = new Label { Content = newItem.RecordingDuration.Seconds, Foreground = new SolidColorBrush(Colors.White) };
-
-                        sp.Children.Add(slotLabel);
-                        sp.Children.Add(recordedTextLabel);
-                        sp.Children.Add(recordingDurationTextLabel);
-
-                        SequencerListView.Items.Add(sp);
+                        CreateSequencePickerListViewItem(SequencerPlayerListView, newItem);
                     }
                     break;
                 case TransportButtons.RemoveRecordVoice:

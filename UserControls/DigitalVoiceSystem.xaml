@@ -13,85 +13,46 @@
         <Canvas x:Name="DigitalVoiceSystemCanvas" Style="{StaticResource TabCanvasStyle}" Background="#ff444444">
             <Canvas Canvas.Left="0" Canvas.Top="0">
 
-                <ListView x:Name="RecordedVoiceListView" SelectionMode="Single" BorderThickness="0" PreviewMouseLeftButtonDown="RecordVoiceListView_PreviewMouseLeftButtonDown">
-                    <ListView.ItemContainerStyle>
-                        <Style TargetType="ListViewItem">
-                            <Setter Property="Height" Value="25.8"/>
-                            <Setter Property="Padding" Value="0"/>
-                            <Setter Property="Margin" Value="0"/>
-                        </Style>
-                    </ListView.ItemContainerStyle>
-                    <ListView.Template>
-                        <ControlTemplate>
-                            <ItemsPresenter></ItemsPresenter>
-                        </ControlTemplate>
-                    </ListView.Template>
-                    <ListViewItem>
-                        <StackPanel Orientation="Horizontal">
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock Text="CH1" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH1TextBox" Text="CQ CQ THIS IS G7UIV" Style="{StaticResource DVSTextBlockStyle}" Width="190" TextAlignment="Left"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH1TimeSpanTextBox" Text="3s" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                        </StackPanel>
-                    </ListViewItem>
-                    <ListViewItem>
-                        <StackPanel Orientation="Horizontal">
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock Text="CH2" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH2TextBox" Text="CQ DX CQ DX QRZ" Style="{StaticResource DVSTextBlockStyle}" Width="190" TextAlignment="Left"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH2TimeSpanTextBox" Text="2s" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                        </StackPanel>
-                    </ListViewItem>
-                    <ListViewItem>
-                        <StackPanel Orientation="Horizontal">
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock Text="CH3" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH3TextBox" Text="G7UIV LISTENING QRZ" Style="{StaticResource DVSTextBlockStyle}" Width="190" TextAlignment="Left"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH3TimeSpanTextBox" Text="2s" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                        </StackPanel>
-                    </ListViewItem>
-                    <ListViewItem>
-                        <StackPanel Orientation="Horizontal">
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock Text="CH4" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH4TextBox" Text="CQ CQ G7UIV LISTENING" Style="{StaticResource DVSTextBlockStyle}" Width="190" TextAlignment="Left"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH4TimeSpanTextBox" Text="3s" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                        </StackPanel>
-                    </ListViewItem>
-                    <ListViewItem>
-                        <StackPanel Orientation="Horizontal">
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock Text="CH5" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH5TextBox" Text="G7UIV CALLING CQ PHONETIC" Style="{StaticResource DVSTextBlockStyle}" Width="190" TextAlignment="Left"/>
-                            </Border>
-                            <Border BorderThickness="1" BorderBrush="White">
-                                <TextBlock x:Name="DVS_CH5TimeSpanTextBox" Text="3s" Style="{StaticResource DVSTitleTextBlockStyle}"/>
-                            </Border>
-                        </StackPanel>
-                    </ListViewItem>
-                </ListView>
+                <Border Canvas.Left="0" Canvas.Top="-1" BorderThickness="1" BorderBrush="LightGray" Padding="0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="177"/>
+                            <ColumnDefinition Width="88"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0" Content="Sequence Picker" Height="14" Padding="0" Margin="2,0,0,0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Left" Foreground="White"/>
+
+                        <Grid x:Name="SequencePickerCountGrid" Grid.Column="1" Opacity="0.6" Width="88" Height="14" Background="White" Visibility="Visible">
+                            <Label x:Name="SequencePickerCountLabel" Content="1 of 1" Height="38" Padding="0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Center"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Canvas.Left="0" Canvas.Top="15" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Width="284" Height="111">
+
+                    <StackPanel Orientation="Vertical" Margin="0,2,0,0">
+
+                        <ListView x:Name="SequencePickerListView" SelectionMode="Single" BorderThickness="0" PreviewMouseLeftButtonDown="RecordVoiceListView_PreviewMouseLeftButtonDown">
+                            
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="Height" Value="25.8"/>
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            
+                            <ListView.Template>
+                                <ControlTemplate>
+                                    <ItemsPresenter></ItemsPresenter>
+                                </ControlTemplate>
+                            </ListView.Template>
+                            
+                        </ListView>
+
+                    </StackPanel>
+
+                </ScrollViewer>
 
                 <Border Canvas.Left="267" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
                     <Canvas Width="52" Height="126" VerticalAlignment="Top">
@@ -126,7 +87,7 @@
                 </Border>
 
                 <Border Canvas.Left="320" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
-                    <Canvas x:Name="QMBListCanvas" Width="267" Height="126">
+                    <Canvas Width="267" Height="126">
 
                         <Border Canvas.Left="0" Canvas.Top="-1" BorderThickness="1" BorderBrush="LightGray" Padding="0">
                             <Grid>
@@ -135,10 +96,10 @@
                                     <ColumnDefinition Width="88"/>
                                 </Grid.ColumnDefinitions>
 
-                                <Label Grid.Column="0" Content="Sequencer" Height="14" Padding="0" Margin="2,0,0,0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Left" Foreground="White"/>
+                                <Label Grid.Column="0" Content="Sequence Player" Height="14" Padding="0" Margin="2,0,0,0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Left" Foreground="White"/>
 
-                                <Grid x:Name="QMBCountGrid" Grid.Column="1" Opacity="0.6" Width="88" Height="14" Background="White" Visibility="Visible">
-                                    <Label x:Name="QMBCountLabel" Content="1 of 1" Height="38" Padding="0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Center"/>
+                                <Grid x:Name="SequencerCountGrid" Grid.Column="1" Opacity="0.6" Width="88" Height="14" Background="White" Visibility="Visible">
+                                    <Label x:Name="SequencerCountLabel" Content="1 of 1" Height="38" Padding="0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Center"/>
                                 </Grid>
                             </Grid>
                         </Border>
@@ -147,7 +108,7 @@
 
                             <StackPanel Orientation="Vertical" Margin="0,2,0,0">
 
-                                <ListView x:Name="SequencerListView" SelectionMode="Single" BorderThickness="0" PreviewMouseLeftButtonDown="SequencerListView_PreviewMouseLeftButtonDown">
+                                <ListView x:Name="SequencerPlayerListView" SelectionMode="Single" BorderThickness="0" PreviewMouseLeftButtonDown="SequencerListView_PreviewMouseLeftButtonDown">
                                     <ListView.ItemContainerStyle>
                                         <Style TargetType="ListViewItem">
                                             <Setter Property="Height" Value="Auto"/>

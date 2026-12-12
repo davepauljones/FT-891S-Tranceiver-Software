@@ -106,8 +106,8 @@ namespace FT891S_CatControl
         public DigitalVoiceSystemClass DVS_CH4_Definition { get; set; }
         public DigitalVoiceSystemClass DVS_CH5_Definition { get; set; }
 
-        public DvsRecordState DvsRecordState { get; set; }
-        public DvsPlaybackState DvsPlaybackState { get; set; }
+        public RecordStates RecordState { get; set; }
+        public PlaybackStates PlaybackState { get; set; }
     }
 
     // =========================================================================
@@ -744,14 +744,14 @@ namespace FT891S_CatControl
             new CatStructure().Expect("P1", 1).Expect("P2", 1),
             new CatStructure().Expect("P1", 1).Expect("P2", 1),
             dict => int.Parse(dict["P1"] + dict["P2"]),
-            result => FT891S_CatManager.currentRadioState.DvsRecordState = (DvsRecordState)result
+            result => FT891S_CatManager.currentRadioState.RecordState = (RecordStates)result
         );
         public static readonly FT891S_CatCommand<int> PB = new FT891S_CatCommand<int>(
             "PB",
             new CatStructure().Expect("P1", 1).Expect("P2", 1),
             new CatStructure().Expect("P1", 1).Expect("P2", 1),
             dict => int.Parse(dict["P1"] + dict["P2"]),
-            result => FT891S_CatManager.currentRadioState.DvsPlaybackState = (DvsPlaybackState)result
+            result => FT891S_CatManager.currentRadioState.PlaybackState = (PlaybackStates)result
         );
         public static readonly Dictionary<string, ICatCommand> ParsersByOpCode = new Dictionary<string, ICatCommand>()
         {
