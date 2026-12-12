@@ -517,17 +517,33 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
     </Style>
-    <Style x:Key="DVSInputTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
-        <Setter Property="Width" Value="263"/>
+    <!--<Style x:Key="DVSInputTextBoxStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="Width" Value="200"/>
         <Setter Property="Height" Value="25"/>
         <Setter Property="MinHeight" Value="25"/>
-        <Setter Property="Margin" Value="2,0,0,0"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
         <Setter Property="FontSize" Value="14"/>
-        <Setter Property="Padding" Value="0,0,0,0"/>
+        <Setter Property="Padding" Value="0"/>
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="HorizontalContentAlignment" Value="Left"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>-->
+    <Style x:Key="DVSTextBlockStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="Width" Value="190"/>
+        <Setter Property="Height" Value="21"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Margin" Value="2,0,0,0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="DVSTitleTextBlockStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DVSTextBlockStyle}">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
     </Style>
 
 </ResourceDictionary>

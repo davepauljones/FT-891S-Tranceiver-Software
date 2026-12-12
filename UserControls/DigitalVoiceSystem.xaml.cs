@@ -1,16 +1,24 @@
 ﻿using CWDecoder;
 using System;
 using System.Threading;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using static YAESU_FT_891_Front_End.MyStructs;
+using System.Windows.Media;
 
 namespace YAESU_FT_891_Front_End
 {
     /// <summary>
     /// Interaction logic for MorseCode.xaml
     /// </summary>
+    public struct TransportButtons
+    {
+        public const int AddToSequencerListView = 0;
+        public const int RemoveRecordVoice = 2;
+    }
     public enum DvsRecordState
     {
         Stopped = 0,
@@ -49,7 +57,7 @@ namespace YAESU_FT_891_Front_End
     }
     public class DigitalVoiceSystemClass
     {
-        public int Slot {  get; set; }
+        public int CH_Slot {  get; set; }
         public String RecordText { get; set; }
         public TimeSpan RecordingDuration { get; set; }
 
@@ -64,6 +72,15 @@ namespace YAESU_FT_891_Front_End
         private CWDecoderDiagnostic latestDiagnostic;
         private bool hasPendingDiagnostic;
 
+        private List<DigitalVoiceSystemClass> RecordVoices = new List<DigitalVoiceSystemClass>
+        {
+            new DigitalVoiceSystemClass{ CH_Slot=1, RecordText="CQ CQ THIS IS G7UIV", RecordingDuration=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ CH_Slot=2, RecordText="CQ DX CQ DX QRZ", RecordingDuration=TimeSpan.FromSeconds(2) },
+            new DigitalVoiceSystemClass{ CH_Slot=3, RecordText="G7UIV LISTENING QRZ", RecordingDuration=TimeSpan.FromSeconds(2) },
+            new DigitalVoiceSystemClass{ CH_Slot=4, RecordText="CQ CQ G7UIV LISTENING", RecordingDuration=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ CH_Slot=5, RecordText="G7UIV CALLING CQ PHONETIC", RecordingDuration=TimeSpan.FromSeconds(3) }
+        };
+        private List<DigitalVoiceSystemClass> SequencerList = new List<DigitalVoiceSystemClass>();
         public DigitalVoiceSystem()
         {
             InitializeComponent();
@@ -102,46 +119,53 @@ namespace YAESU_FT_891_Front_End
            
         }
 
-        private void MorseCodeButtons_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            var border = sender as Border;
-            var code = border.Tag.ToString();
-            uint switchValue = uint.Parse(code);
-
-            ButtonSelection(Convert.ToByte(switchValue));
-        }
 
         public void ButtonSelection(byte buttonClicked)
         {
-            //if (buttonClicked != ScanBands._START && buttonClicked != ScanBands._STOP)
-            //{
-            //    if (IsScanning) return;
-            //    mainWindow._160MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._80MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._40MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._30MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._20MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._15MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._12MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._11MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._10MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //    mainWindow._6MATextBlock.Foreground = new SolidColorBrush(Colors.White);
-            //}
-
-            //switch (buttonClicked)
-            //{
-            //    case ScanBands._160M:
-            //}
-
-            if (decoder.IsRunning)
+            switch (buttonClicked)
             {
-                decoder.Stop();
+                case TransportButtons.AddToSequencerListView:
+                    if (RecordedVoiceListView.SelectedIndex != -1)
+                    {
+                        var newItem = new DigitalVoiceSystemClass
+                        {
+                            CH_Slot = RecordVoices[RecordedVoiceListView.SelectedIndex].CH_Slot,
+                            RecordText = RecordVoices[RecordedVoiceListView.SelectedIndex].RecordText,
+                            RecordingDuration = RecordVoices[RecordedVoiceListView.SelectedIndex].RecordingDuration
+                        };
+
+                        SequencerList.Add(newItem);
+
+                        StackPanel sp = new StackPanel();
+
+                        sp.Orientation = Orientation.Horizontal;
+                        sp.Height = 24;
+
+                        Label slotLabel = new Label { Content = newItem.CH_Slot, Foreground = new SolidColorBrush(Colors.White) };
+                        Label recordedTextLabel = new Label { Content = newItem.RecordText, Foreground = new SolidColorBrush(Colors.White) };
+                        Label recordingDurationTextLabel = new Label { Content = newItem.RecordingDuration.Seconds, Foreground = new SolidColorBrush(Colors.White) };
+
+                        sp.Children.Add(slotLabel);
+                        sp.Children.Add(recordedTextLabel);
+                        sp.Children.Add(recordingDurationTextLabel);
+
+                        SequencerListView.Items.Add(sp);
+                    }
+                    break;
+                case TransportButtons.RemoveRecordVoice:
+
+                    break;
             }
-            else
-            {
+
+            //if (decoder.IsRunning)
+            //{
+            //    decoder.Stop();
+            //}
+            //else
+            //{
                 
-                decoder.Start();
-            }
+            //    decoder.Start();
+            //}
         }
 
         private void DvsButtons_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -150,6 +174,20 @@ namespace YAESU_FT_891_Front_End
         }
 
         private void DvsTransportButtons_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var border = sender as Border;
+            var code = border.Tag.ToString();
+            uint switchValue = uint.Parse(code);
+
+            ButtonSelection(Convert.ToByte(switchValue));
+        }
+
+        private void SequencerListView_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+
+        }
+
+        private void RecordVoiceListView_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
 
         }

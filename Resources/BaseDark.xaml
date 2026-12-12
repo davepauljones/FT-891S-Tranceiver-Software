@@ -45,7 +45,7 @@
         <Setter Property="SaveWindowPosition" Value="True"/>
     </Style>
     <Style x:Key="UPASMetroWindowStyle" TargetType="{x:Type Controls:MetroWindow}">
-        <Setter Property="Icon" Value="pack://application:,,/Images/UPAS.ico"/>
+        <!--<Setter Property="Icon" Value="pack://application:,,/Images/UPAS.ico"/>-->
         <Setter Property="ResizeMode" Value="CanResizeWithGrip"/>
         <Setter Property="WindowTransitionsEnabled" Value="False"/>
         <Setter Property="Background" Value="Transparent"/>
