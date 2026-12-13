@@ -1225,6 +1225,14 @@ namespace FT891S_CatControl
                 case TranceiverModes.MorseCode:
 
                     break;
+                case TranceiverModes.DigitalVoiceSystem:
+                    //if (currentRadioState.DVS_CH1_Definition.ActiveStatus == ActiveStates.Idle)
+                    //    mainWindow.DigitalVoiceSystemUserControl.SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayCH1, false);
+                    //else if (currentRadioState.DVS_CH1_Definition.ActiveStatus == ActiveStates.Playing)
+                    //    mainWindow.DigitalVoiceSystemUserControl.SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayCH1, true);
+                    //else if (currentRadioState.DVS_CH1_Definition.ActiveStatus == ActiveStates.Recording)
+                    //    mainWindow.DigitalVoiceSystemUserControl.SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayCH1, true);
+                    break;
             }
 
             if (mainWindow.ConsoleDebugLevel == ConsoleDebugLevels.All)
@@ -1548,6 +1556,16 @@ namespace FT891S_CatControl
                         }
                         break;
                     case TranceiverModes.MorseCode:
+                        break;
+                    case TranceiverModes.DigitalVoiceSystem:
+                        //await SendCatCommandAsync("PB", "01", OutGoingDataLoopDelay);
+
+                        //mainWindow.Dispatcher.Invoke(() =>
+                        //{
+                        //    // 4. Update internal frequency state
+                        //    mainWindow.filterWaveControl.SetContourFrequencyInternal(currentRadioState.ContourFreq);
+                        //    mainWindow.filterWaveControl.Update_Contour_Waveform(false);
+                        //});
                         break;
                 }
                 packet++;

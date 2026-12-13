@@ -1,13 +1,14 @@
 ﻿using CWDecoder;
 using System;
-using System.Threading;
 using System.Collections.Generic;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Threading;
-using static YAESU_FT_891_Front_End.MyStructs;
 using System.Windows.Media;
+using System.Windows.Threading;
+using static System.Windows.Forms.AxHost;
+using static YAESU_FT_891_Front_End.MyStructs;
 
 namespace YAESU_FT_891_Front_End
 {
@@ -35,6 +36,12 @@ namespace YAESU_FT_891_Front_End
         public const int ToggleRecordLocked = 0;
         public const int ToggleRecordToSdCard = 1;
         public const int AddToSequencerListView = 3;
+    }
+    public enum ActiveStates
+    {
+        Idle,
+        Playing,
+        Recording
     }
     public enum SequenceTypes
     {
@@ -96,7 +103,8 @@ namespace YAESU_FT_891_Front_End
         public SequenceTypes SequenceType { get; set; }
         public ChannelSlots ChannelSlot { get; set; }
         public String RecordTransscript { get; set; }
-        public TimeSpan RecordingTimeSpan { get; set; }
+        public TimeSpan RecordingTimeSpan { get; set; } = TimeSpan.Zero;
+        public ActiveStates ActiveStatus { get; set; } = ActiveStates.Idle;
 
     }
     public partial class DigitalVoiceSystem : UserControl
@@ -110,12 +118,12 @@ namespace YAESU_FT_891_Front_End
         private bool hasPendingDiagnostic;
 
         private List<DigitalVoiceSystemClass> SequencerPickerList = new List<DigitalVoiceSystemClass>
-        { 
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTransscript="CQ CQ THIS IS G7UIV", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH2, RecordTransscript="CQ DX CQ DX QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTransscript="G7UIV LISTENING QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTransscript="CQ CQ G7UIV LISTENING", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH5, RecordTransscript="G7UIV CALLING CQ PHONETIC", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+        {
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTransscript="CQ CQ THIS IS G7UIV", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH2, RecordTransscript="CQ DX CQ DX QRZ", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTransscript="G7UIV LISTENING QRZ", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTransscript="CQ CQ G7UIV LISTENING", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH5, RecordTransscript="G7UIV CALLING CQ PHONETIC", RecordingTimeSpan=TimeSpan.Zero },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="1s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(1) },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="2s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="3s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
@@ -154,79 +162,99 @@ namespace YAESU_FT_891_Front_End
 
         private void UiTelemetryTimer_Tick(object sender, EventArgs e)
         {
-           
+
         }
-
-        private void CreateSequencePickerListViewItem(ListView listView, DigitalVoiceSystemClass newItem)
-        {
-            var rowPanel = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Height = 18,
-                Tag = newItem
-            };
-
-            var borderBrush = new SolidColorBrush(Colors.Gray);
-
-            Border channelSlotBorder = CreateCellBorder(
-                CreateValueLabel(newItem.ChannelSlot),
-                width: 36,
-                thickness: new Thickness(1),
-                borderBrush: borderBrush);
-
-            Border recordedTranscriptBorder = CreateCellBorder(
-                CreateValueLabel(newItem.RecordTransscript),
-                width: 176,
-                thickness: new Thickness(0, 1, 1, 1), // avoids double vertical line next to first cell
-                borderBrush: borderBrush);
-
-            Border recordingTimeSpanBorder = CreateCellBorder(
-                CreateValueLabel(newItem.RecordingTimeSpan.Seconds),
-                width: 36,
-                thickness: new Thickness(0, 1, 1, 1),
-                borderBrush: borderBrush);
-
-            rowPanel.Children.Add(channelSlotBorder);
-            rowPanel.Children.Add(recordedTranscriptBorder);
-            rowPanel.Children.Add(recordingTimeSpanBorder);
-
-            listView.Items.Add(rowPanel);
-        }
-
-        private static Label CreateValueLabel(object content) => new Label
-        {
-            Content = content,
-            Foreground = new SolidColorBrush(Colors.White),
-            Padding = new Thickness(4, 0, 4, 0),
-            VerticalContentAlignment = VerticalAlignment.Center
-        };
-
-        private static Border CreateCellBorder(UIElement child, double width, Thickness thickness, Brush borderBrush) => new Border
-        {
-            Child = child,
-            Width = width,
-            BorderBrush = borderBrush,
-            BorderThickness = thickness
-        };
 
         public void SequencerPickerButtonSelection(byte buttonClicked)
         {
             switch (buttonClicked)
             {
                 case SequencerPickerButtons.PlayCH1:
-                    
+                    HandlePlayChannelButton(SequencerPickerButtons.PlayCH1, ChannelSlots.CH1);
                     break;
                 case SequencerPickerButtons.PlayCH2:
-
+                    HandlePlayChannelButton(SequencerPickerButtons.PlayCH2, ChannelSlots.CH2);
                     break;
                 case SequencerPickerButtons.PlayCH3:
-
+                    HandlePlayChannelButton(SequencerPickerButtons.PlayCH3, ChannelSlots.CH3);
                     break;
                 case SequencerPickerButtons.PlayCH4:
-
+                    HandlePlayChannelButton(SequencerPickerButtons.PlayCH4, ChannelSlots.CH4);
                     break;
                 case SequencerPickerButtons.PlayCH5:
+                    HandlePlayChannelButton(SequencerPickerButtons.PlayCH5, ChannelSlots.CH5);
+                    break;
+            }
+        }
 
+        private void HandlePlayChannelButton(byte button, ChannelSlots slot)
+        {
+            int index = (int)slot - 1;
+            var channel = SequencerPickerList[index];
+
+            if (channel.ActiveStatus == ActiveStates.Idle)
+            {
+                if (channel.RecordingTimeSpan == TimeSpan.Zero)
+                {
+                    SetSequencerPickerButtonSelection(button, ActiveStates.Recording);
+                }
+                else
+                {
+                    SetSequencerPickerButtonSelection(button, ActiveStates.Playing);
+                }
+            }
+            else if (channel.ActiveStatus == ActiveStates.Playing)
+            {
+                if (channel.RecordingTimeSpan != TimeSpan.Zero)
+                {
+                    SetSequencerPickerButtonSelection(button, ActiveStates.Idle);
+                }
+            }
+            else if (channel.ActiveStatus == ActiveStates.Recording)
+            {
+                SetSequencerPickerButtonSelection(button, ActiveStates.Idle);
+            }
+        }
+        public void SetSequencerPickerButtonSelection(byte button, ActiveStates activeState)
+        {
+            switch (button)
+            {
+                case SequencerPickerButtons.PlayCH1:
+                    ApplyChannelState(ChannelSlots.CH1, activeState, SequencePickerPlayButton1FontAwesome);
+                    break;
+                case SequencerPickerButtons.PlayCH2:
+                    ApplyChannelState(ChannelSlots.CH2, activeState, SequencePickerPlayButton2FontAwesome);
+                    break;
+                case SequencerPickerButtons.PlayCH3:
+                    ApplyChannelState(ChannelSlots.CH3, activeState, SequencePickerPlayButton3FontAwesome);
+                    break;
+                case SequencerPickerButtons.PlayCH4:
+                    ApplyChannelState(ChannelSlots.CH4, activeState, SequencePickerPlayButton4FontAwesome);
+                    break;
+                case SequencerPickerButtons.PlayCH5:
+                    ApplyChannelState(ChannelSlots.CH5, activeState, SequencePickerPlayButton5FontAwesome);
+                    break;
+            }
+        }
+
+        private void ApplyChannelState(ChannelSlots slot, ActiveStates activeState, FontAwesome.WPF.FontAwesome iconControl)
+        {
+            var channel = SequencerPickerList[(int)slot];
+            channel.ActiveStatus = activeState;
+
+            switch (activeState)
+            {
+                case ActiveStates.Idle:
+                    iconControl.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
+                    iconControl.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
+                    break;
+                case ActiveStates.Playing:
+                    iconControl.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
+                    iconControl.Foreground = new SolidColorBrush(Colors.Red);
+                    break;
+                case ActiveStates.Recording:
+                    iconControl.Icon = FontAwesome.WPF.FontAwesomeIcon.Circle;
+                    iconControl.Foreground = new SolidColorBrush(Colors.Red);
                     break;
             }
         }
@@ -290,13 +318,36 @@ namespace YAESU_FT_891_Front_End
                     break;
             }
         }
+        bool RecordLocked = false;
+        bool RecordSdCard = false;
         public void SequencerFunctionButtonSelection(byte buttonClicked)
         {
             switch (buttonClicked)
             {
                 case SequencerFunctionButtons.ToggleRecordLocked:
+                    if (!(RecordLocked))
+                    {
+                        RecordLocked = true;
+                        RecordLockedTextBlock.Foreground = new SolidColorBrush(Colors.Red);
+                    }
+                    else
+                    {
+                        RecordLocked = false;
+                        RecordLockedTextBlock.Foreground = new SolidColorBrush(Colors.White);
+                    }
+                    SequencerPickerList[(int)ChannelSlots.CH1].RecordingTimeSpan = TimeSpan.FromSeconds(3);
                     break;
                 case SequencerFunctionButtons.ToggleRecordToSdCard:
+                    if (!(RecordSdCard))
+                    {
+                        RecordSdCard = true;
+                        RecordSdCardTextBlock.Foreground = new SolidColorBrush(Colors.Red);
+                    }
+                    else
+                    {
+                        RecordSdCard = false;
+                        RecordSdCardTextBlock.Foreground = new SolidColorBrush(Colors.White);
+                    }
                     break;
                 case SequencerFunctionButtons.AddToSequencerListView:
                     if (SequencerPickerListView.SelectedIndex != -1)
@@ -346,5 +397,57 @@ namespace YAESU_FT_891_Front_End
         {
 
         }
+
+        private void CreateSequencePickerListViewItem(ListView listView, DigitalVoiceSystemClass newItem)
+        {
+            var rowPanel = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Height = 18,
+                Tag = newItem
+            };
+
+            var borderBrush = new SolidColorBrush(Colors.Gray);
+
+            Border channelSlotBorder = CreateCellBorder(
+                CreateValueLabel(newItem.ChannelSlot),
+                width: 36,
+                thickness: new Thickness(1),
+                borderBrush: borderBrush);
+
+            Border recordedTranscriptBorder = CreateCellBorder(
+                CreateValueLabel(newItem.RecordTransscript),
+                width: 176,
+                thickness: new Thickness(0, 1, 1, 1), // avoids double vertical line next to first cell
+                borderBrush: borderBrush);
+
+            Border recordingTimeSpanBorder = CreateCellBorder(
+                CreateValueLabel(newItem.RecordingTimeSpan.Seconds),
+                width: 36,
+                thickness: new Thickness(0, 1, 1, 1),
+                borderBrush: borderBrush);
+
+            rowPanel.Children.Add(channelSlotBorder);
+            rowPanel.Children.Add(recordedTranscriptBorder);
+            rowPanel.Children.Add(recordingTimeSpanBorder);
+
+            listView.Items.Add(rowPanel);
+        }
+
+        private static Label CreateValueLabel(object content) => new Label
+        {
+            Content = content,
+            Foreground = new SolidColorBrush(Colors.White),
+            Padding = new Thickness(4, 0, 4, 0),
+            VerticalContentAlignment = VerticalAlignment.Center
+        };
+
+        private static Border CreateCellBorder(UIElement child, double width, Thickness thickness, Brush borderBrush) => new Border
+        {
+            Child = child,
+            Width = width,
+            BorderBrush = borderBrush,
+            BorderThickness = thickness
+        };
     }
 }
