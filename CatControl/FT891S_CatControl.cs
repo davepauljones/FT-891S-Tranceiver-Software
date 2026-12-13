@@ -1478,12 +1478,11 @@ namespace FT891S_CatControl
 
                         if (radioIdValid)
                         {
-                            await Task.Delay(4000);
+                            await Task.Delay(1500);
 
                             await mainWindow.Dispatcher.InvokeAsync(() =>
                             {
-                                mainWindow.tranceiverDisplayModes.SwitchToTranceiverMode(
-                                    TranceiverModes.MainWaterfall);
+                                mainWindow.tranceiverDisplayModes.SwitchToTranceiverMode(TranceiverModes.MainWaterfall);
                             });
                         }
                         break;

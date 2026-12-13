@@ -144,23 +144,55 @@ namespace YAESU_FT_891_Front_End
 
         private void CreateSequencePickerListViewItem(ListView listView, DigitalVoiceSystemClass newItem)
         {
-            var stackPanel = new StackPanel
+            var rowPanel = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
                 Height = 24,
                 Tag = newItem
             };
 
-            Label channelSlotLabel = new Label { Content = newItem.ChannelSlot, Foreground = new SolidColorBrush(Colors.White) };
-            Label recordedTranscriptLabel = new Label { Content = newItem.RecordTransscript, Foreground = new SolidColorBrush(Colors.White) };
-            Label recordingTimeSpanLabel = new Label { Content = newItem.RecordingTimeSpan.Seconds, Foreground = new SolidColorBrush(Colors.White) };
+            var borderBrush = new SolidColorBrush(Colors.Gray);
 
-            stackPanel.Children.Add(channelSlotLabel);
-            stackPanel.Children.Add(recordedTranscriptLabel);
-            stackPanel.Children.Add(recordingTimeSpanLabel);
+            Border channelSlotBorder = CreateCellBorder(
+                CreateValueLabel(newItem.ChannelSlot),
+                width: 36,
+                thickness: new Thickness(1),
+                borderBrush: borderBrush);
 
-            listView.Items.Add(stackPanel);
+            Border recordedTranscriptBorder = CreateCellBorder(
+                CreateValueLabel(newItem.RecordTransscript),
+                width: 176,
+                thickness: new Thickness(0, 1, 1, 1), // avoids double vertical line next to first cell
+                borderBrush: borderBrush);
+
+            Border recordingTimeSpanBorder = CreateCellBorder(
+                CreateValueLabel(newItem.RecordingTimeSpan.Seconds),
+                width: 36,
+                thickness: new Thickness(0, 1, 1, 1),
+                borderBrush: borderBrush);
+
+            rowPanel.Children.Add(channelSlotBorder);
+            rowPanel.Children.Add(recordedTranscriptBorder);
+            rowPanel.Children.Add(recordingTimeSpanBorder);
+
+            listView.Items.Add(rowPanel);
         }
+
+        private static Label CreateValueLabel(object content) => new Label
+        {
+            Content = content,
+            Foreground = new SolidColorBrush(Colors.White),
+            Padding = new Thickness(4, 0, 4, 0),
+            VerticalContentAlignment = VerticalAlignment.Center
+        };
+
+        private static Border CreateCellBorder(UIElement child, double width, Thickness thickness, Brush borderBrush) => new Border
+        {
+            Child = child,
+            Width = width,
+            BorderBrush = borderBrush,
+            BorderThickness = thickness
+        };
 
         public void ButtonSelection(byte buttonClicked)
         {
