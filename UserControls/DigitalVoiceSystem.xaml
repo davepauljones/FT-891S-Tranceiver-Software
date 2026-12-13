@@ -27,8 +27,8 @@
 
                                 <Label Grid.Column="0" Content="Sequence Picker" Height="14" Padding="0" Margin="2,0,0,0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Left" Foreground="White"/>
 
-                                <Grid x:Name="SequencePickerCountGrid" Grid.Column="1" Opacity="0.6" Width="88" Height="14" HorizontalAlignment="Right" Background="White" Visibility="Visible">
-                                    <Label x:Name="SequencePickerCountLabel" Content="1 of 1" Height="38" Padding="0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Center"/>
+                                <Grid x:Name="SequencerPickerCountGrid" Grid.Column="1" Opacity="0.6" Width="88" Height="14" HorizontalAlignment="Right" Background="White" Visibility="Visible">
+                                    <Label x:Name="SequencerPickerCountLabel" Content="1 of 1" Height="38" Padding="0" VerticalAlignment="Top" VerticalContentAlignment="Top" FontWeight="Bold" FontFamily="Consolas" FontSize="12" HorizontalAlignment="Center"/>
                                 </Grid>
                             </Grid>
                         </Border>
@@ -37,16 +37,15 @@
 
                             <StackPanel Orientation="Vertical" Margin="2,2,0,0">
 
-                                <ListView x:Name="SequencePickerListView" SelectionMode="Single" BorderThickness="0" PreviewMouseLeftButtonDown="RecordVoiceListView_PreviewMouseLeftButtonDown">
+                                <ListView x:Name="SequencerPickerListView" SelectionMode="Single" BorderThickness="0">
 
                                     <ListView.ItemContainerStyle>
                                         <Style TargetType="ListViewItem">
-                                            <Setter Property="Height" Value="25.8"/>
+                                            <Setter Property="Height" Value="Auto"/>
                                             <Setter Property="Padding" Value="0"/>
                                             <Setter Property="Margin" Value="0"/>
                                         </Style>
                                     </ListView.ItemContainerStyle>
-
                                     <ListView.Template>
                                         <ControlTemplate>
                                             <ItemsPresenter></ItemsPresenter>
@@ -66,29 +65,29 @@
                 <Border Canvas.Left="268" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
                     <Canvas Width="52" Height="126" VerticalAlignment="Top">
 
-                        <Border Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Add Station To QMB List" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH1" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome Icon="AngleDoubleRight" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                                <fa:FontAwesome Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Increase Threshold Value" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH2" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome Icon="Circle" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                                <fa:FontAwesome Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Threshold Value" Margin="1,0,1,0" BorderThickness="0">
+                        <Border Tag="2" Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH3" Margin="1,0,1,0" BorderThickness="0" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome Icon="Circle" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                                <fa:FontAwesome Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Tag="2" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Decrease Threshold Value" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border Tag="3" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH4" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome Icon="Circle" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                                <fa:FontAwesome Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border x:Name="SortButtonToolTipBorder" Tag="5" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Sort By Signal Strength" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border Tag="4" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH5" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome Icon="Circle" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                                <fa:FontAwesome Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
 
@@ -123,7 +122,7 @@
 
                             <StackPanel Orientation="Vertical" Margin="1,2,0,0">
 
-                                <ListView x:Name="SequencerPlayerListView" SelectionMode="Single" BorderThickness="0" PreviewMouseLeftButtonDown="SequencerListView_PreviewMouseLeftButtonDown">
+                                <ListView x:Name="SequencerPlayerListView" SelectionMode="Single" BorderThickness="0" PreviewMouseLeftButtonDown="SequencerPlayerListView_PreviewMouseLeftButtonDown">
                                     <ListView.ItemContainerStyle>
                                         <Style TargetType="ListViewItem">
                                             <Setter Property="Height" Value="Auto"/>
@@ -147,29 +146,29 @@
                 <Border Canvas.Left="268" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
                     <Canvas Width="52" Height="126" VerticalAlignment="Top">
 
-                        <Border x:Name="SetTimeSpanBorder" Tag="9" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Start Setting The Play Time Span" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border x:Name="PlayBackSpeedBorder" Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Playback Speed Factor" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome x:Name="SetTimeSpanFontAwesome" Icon="ClockOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                                <fa:FontAwesome x:Name="PlayBackSpeedFontAwesome" Icon="ClockOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>
                         </Border>
-                        <Border Tag="2" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Remove Record Voice" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Remove Sequence From Player" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome Icon="MinusSquareOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>
                         </Border>
-                        <Border Tag="4" Canvas.Left="0" Canvas.Top="50" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Clear Sequence" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border Tag="2" Canvas.Left="0" Canvas.Top="50" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Remove All Sequences" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome Icon="SquareOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>
                         </Border>
-                        <Border x:Name="PlayStopButtonBorder" Tag="6" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Start Scanning The QMB" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border x:Name="PlayStopButtonBorder" Tag="3" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Stop The Sequence" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome x:Name="PlayStopButtonIconFontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Tag="7" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Update Selected QMB From VFO" MouseLeftButtonDown="DvsTransportButtons_MouseLeftButtonDown">
+                        <Border Tag="4" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome Icon="Circle" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                                <fa:FontAwesome x:Name="PlayLoopButtonIconFontAwesome" Icon="Retweet" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>
                         </Border>
 
@@ -183,75 +182,57 @@
 
         <Canvas>
 
-            <Border Canvas.Left="-1" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="20" CornerRadius="0,0,0,24" BorderThickness="0"/>
+            <Border Canvas.Left="-1" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="20" CornerRadius="0,0,0,24" BorderThickness="0"/>
 
-            <Border Tag="0" Canvas.Left="20" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+            <Border Tag="0" Canvas.Left="20" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Enable Recording" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="EDIT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="RECORD" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="LOCKED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="1" Canvas.Left="73" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+            <Border Tag="1" Canvas.Left="97" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Enable Recording To SC Card" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="START" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="STOPPED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="RECORD" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="SD CARD" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="2" Canvas.Left="126" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+            <Border Tag="2" Canvas.Left="174" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="93" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="DELAY" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="5s" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="3" Canvas.Left="179" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+            <Border Tag="3" Canvas.Left="268" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="52" ToolTip="Copy Selected Item From Picker To Player" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <Grid>
+                    <fa:FontAwesome Icon="AngleDoubleRight" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="24" Margin="1,-2,0,0"/>
+                </Grid>
+            </Border>
+            <Border Tag="4" Canvas.Left="321" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="REPEAT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="OFF" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="4" Canvas.Left="232" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+            <Border Tag="5" Canvas.Left="398" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="SEND" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="A" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="5" Canvas.Left="285" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+            <Border Tag="6" Canvas.Left="475" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="EDIT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="LOCKED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="6" Canvas.Left="338" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
+            <Border Tag="7" Canvas.Left="552" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="START" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="STOPPED" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
-                </StackPanel>
-            </Border>
-            <Border Tag="7" Canvas.Left="391" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
-                <StackPanel Orientation="Vertical">
-                    <TextBlock Text="DELAY" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="5s" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
-                </StackPanel>
-            </Border>
-            <Border Tag="8" Canvas.Left="444" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
-                <StackPanel Orientation="Vertical">
-                    <TextBlock Text="REPEAT" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="OFF" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
-                </StackPanel>
-            </Border>
-            <Border Tag="9" Canvas.Left="497" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
-                <StackPanel Orientation="Vertical">
-                    <TextBlock Text="SEND" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="B" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
-                </StackPanel>
-            </Border>
-            <Border Tag="10" Canvas.Left="550" Canvas.Top="129" ToolTip="START / STOP DECODING" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="69" MouseLeftButtonDown="DvsButtons_MouseLeftButtonDown">
-                <StackPanel Orientation="Vertical">
-                    <TextBlock Text="START" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
 
-            <Border Canvas.Left="620" Canvas.Top="129" Style="{StaticResource MorseCodeButtonBorderStyle}" Width="21" CornerRadius="0,0,24,0"/>
+            <Border Canvas.Left="620" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="21" CornerRadius="0,0,24,0"/>
 
         </Canvas>
 
