@@ -65,27 +65,27 @@
                 <Border Canvas.Left="268" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
                     <Canvas Width="52" Height="126" VerticalAlignment="Top">
 
-                        <Border Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH1" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border x:Name="SequencePickerPlayButton1Border" Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH1" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome x:Name="SequencePickerPlayButton1FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH2" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border x:Name="SequencePickerPlayButton2Border" Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH2" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome x:Name="SequencePickerPlayButton2FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Tag="2" Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH3" Margin="1,0,1,0" BorderThickness="0" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border x:Name="SequencePickerPlayButton3Border" Tag="2" Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH3" Margin="1,0,1,0" BorderThickness="0" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome x:Name="SequencePickerPlayButton3FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Tag="3" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH4" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border x:Name="SequencePickerPlayButton4Border" Tag="3" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH4" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome x:Name="SequencePickerPlayButton4FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Tag="4" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH5" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border x:Name="SequencePickerPlayButton5Border" Tag="4" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH5" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome x:Name="SequencePickerPlayButton5FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>

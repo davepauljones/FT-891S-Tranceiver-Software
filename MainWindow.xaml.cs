@@ -233,6 +233,8 @@ namespace YAESU_FT_891_Front_End
 
             filterWaveControl.Background = new SolidColorBrush(Colors.Transparent);
 
+            DigitalVoiceSystemUserControl.SetMainWindow(this);
+
             _catManager.StartOutgoingDataLoop();
 
             //Ask rig for Power Switch Status

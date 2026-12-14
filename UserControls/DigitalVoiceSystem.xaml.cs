@@ -1,4 +1,5 @@
 ﻿using CWDecoder;
+using FT891S_CatControl;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -39,8 +40,9 @@ namespace YAESU_FT_891_Front_End
     }
     public enum ActiveStates
     {
-        Idle,
+        IdlePlay,
         Playing,
+        IdleRecord,
         Recording
     }
     public enum SequenceTypes
@@ -104,7 +106,7 @@ namespace YAESU_FT_891_Front_End
         public ChannelSlots ChannelSlot { get; set; }
         public String RecordTransscript { get; set; }
         public TimeSpan RecordingTimeSpan { get; set; } = TimeSpan.Zero;
-        public ActiveStates ActiveStatus { get; set; } = ActiveStates.Idle;
+        public ActiveStates ActiveStatus { get; set; } = ActiveStates.IdleRecord;
 
     }
     public partial class DigitalVoiceSystem : UserControl
@@ -116,6 +118,8 @@ namespace YAESU_FT_891_Front_End
         private bool hasPendingPower;
         private CWDecoderDiagnostic latestDiagnostic;
         private bool hasPendingDiagnostic;
+
+        private MainWindow mainWindow;
 
         private List<DigitalVoiceSystemClass> SequencerPickerList = new List<DigitalVoiceSystemClass>
         {
@@ -150,7 +154,23 @@ namespace YAESU_FT_891_Front_End
             Init_DVS();
         }
 
+        public void SetMainWindow(MainWindow mainWindow)
+        {
+            this.mainWindow = mainWindow;
+        }
+
         private void Init_DVS()
+        {
+            RefreshSequencePickerListView();
+
+            HandlePlayChannelButton(SequencerPickerButtons.PlayCH1, ChannelSlots.CH1);
+            HandlePlayChannelButton(SequencerPickerButtons.PlayCH2, ChannelSlots.CH2);
+            HandlePlayChannelButton(SequencerPickerButtons.PlayCH3, ChannelSlots.CH3);
+            HandlePlayChannelButton(SequencerPickerButtons.PlayCH4, ChannelSlots.CH4);
+            HandlePlayChannelButton(SequencerPickerButtons.PlayCH5, ChannelSlots.CH5);
+        }
+
+        private void RefreshSequencePickerListView()
         {
             SequencerPickerListView.Items.Clear();
 
@@ -164,24 +184,159 @@ namespace YAESU_FT_891_Front_End
         {
 
         }
+        DateTime PlayRecordStartTime = DateTime.MinValue;
 
-        public void SequencerPickerButtonSelection(byte buttonClicked)
+        public async void SequencerPickerButtonSelection(byte buttonClicked)
         {
             switch (buttonClicked)
             {
                 case SequencerPickerButtons.PlayCH1:
+                    if (SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus == ActiveStates.IdlePlay)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus = ActiveStates.Playing;
+                        //Go ahead & Play
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH1_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus == ActiveStates.Playing)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Stop Playing
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus == ActiveStates.IdleRecord)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus = ActiveStates.Recording;
+                        //Go ahead & Start Recording
+                        SequencerPickerList[SequencerPickerButtons.PlayCH1].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
+                        PlayRecordStartTime = DateTime.Now;
+                        await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_CH1_RecordingStartStop }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus == ActiveStates.Recording)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Finish Recording & Goto Idle Play
+                        SequencerPickerList[SequencerPickerButtons.PlayCH1].RecordingTimeSpan = DateTime.Now - PlayRecordStartTime;
+                        await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_RecordingStop }, mainWindow._catManager.OutGoingDataLoopDelay);
+
+                        RefreshSequencePickerListView();
+                    }
+
                     HandlePlayChannelButton(SequencerPickerButtons.PlayCH1, ChannelSlots.CH1);
                     break;
                 case SequencerPickerButtons.PlayCH2:
+                    if (SequencerPickerList[SequencerPickerButtons.PlayCH2].ActiveStatus == ActiveStates.IdlePlay)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH2].ActiveStatus = ActiveStates.Playing;
+                        //Go ahead & Play
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH2].ActiveStatus == ActiveStates.Playing)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH2].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Stop Playing
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH2].ActiveStatus == ActiveStates.IdleRecord)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH2].ActiveStatus = ActiveStates.Recording;
+                        //Go ahead & Start Recording
+                        SequencerPickerList[SequencerPickerButtons.PlayCH2].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
+                        PlayRecordStartTime = DateTime.Now;
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH2].ActiveStatus == ActiveStates.Recording)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH2].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Finish Recording & Goto Idle Play
+                        SequencerPickerList[SequencerPickerButtons.PlayCH2].RecordingTimeSpan = DateTime.Now - PlayRecordStartTime;
+
+                        RefreshSequencePickerListView();
+                    }
+
                     HandlePlayChannelButton(SequencerPickerButtons.PlayCH2, ChannelSlots.CH2);
                     break;
                 case SequencerPickerButtons.PlayCH3:
+                    if (SequencerPickerList[SequencerPickerButtons.PlayCH3].ActiveStatus == ActiveStates.IdlePlay)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH3].ActiveStatus = ActiveStates.Playing;
+                        //Go ahead & Play
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH3].ActiveStatus == ActiveStates.Playing)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH3].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Stop Playing
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH3].ActiveStatus == ActiveStates.IdleRecord)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH3].ActiveStatus = ActiveStates.Recording;
+                        //Go ahead & Start Recording
+                        SequencerPickerList[SequencerPickerButtons.PlayCH3].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
+                        PlayRecordStartTime = DateTime.Now;
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH3].ActiveStatus == ActiveStates.Recording)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH3].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Finish Recording & Goto Idle Play
+                        SequencerPickerList[SequencerPickerButtons.PlayCH3].RecordingTimeSpan = DateTime.Now - PlayRecordStartTime;
+
+                        RefreshSequencePickerListView();
+                    }
+
                     HandlePlayChannelButton(SequencerPickerButtons.PlayCH3, ChannelSlots.CH3);
                     break;
                 case SequencerPickerButtons.PlayCH4:
+                    if (SequencerPickerList[SequencerPickerButtons.PlayCH4].ActiveStatus == ActiveStates.IdlePlay)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH4].ActiveStatus = ActiveStates.Playing;
+                        //Go ahead & Play
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH4].ActiveStatus == ActiveStates.Playing)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH4].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Stop Playing
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH4].ActiveStatus == ActiveStates.IdleRecord)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH4].ActiveStatus = ActiveStates.Recording;
+                        //Go ahead & Start Recording
+                        SequencerPickerList[SequencerPickerButtons.PlayCH4].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
+                        PlayRecordStartTime = DateTime.Now;
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH4].ActiveStatus == ActiveStates.Recording)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH4].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Finish Recording & Goto Idle Play
+                        SequencerPickerList[SequencerPickerButtons.PlayCH4].RecordingTimeSpan = DateTime.Now - PlayRecordStartTime;
+
+                        RefreshSequencePickerListView();
+                    }
+
                     HandlePlayChannelButton(SequencerPickerButtons.PlayCH4, ChannelSlots.CH4);
                     break;
                 case SequencerPickerButtons.PlayCH5:
+                    if (SequencerPickerList[SequencerPickerButtons.PlayCH5].ActiveStatus == ActiveStates.IdlePlay)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH5].ActiveStatus = ActiveStates.Playing;
+                        //Go ahead & Play
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH5].ActiveStatus == ActiveStates.Playing)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH5].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Stop Playing
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH5].ActiveStatus == ActiveStates.IdleRecord)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH5].ActiveStatus = ActiveStates.Recording;
+                        //Go ahead & Start Recording
+                        SequencerPickerList[SequencerPickerButtons.PlayCH5].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
+                        PlayRecordStartTime = DateTime.Now;
+                    }
+                    else if (SequencerPickerList[SequencerPickerButtons.PlayCH5].ActiveStatus == ActiveStates.Recording)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH5].ActiveStatus = ActiveStates.IdlePlay;
+                        //Go ahead & Finish Recording & Goto Idle Play
+                        SequencerPickerList[SequencerPickerButtons.PlayCH5].RecordingTimeSpan = DateTime.Now - PlayRecordStartTime;
+
+                        RefreshSequencePickerListView();
+                    }
+
                     HandlePlayChannelButton(SequencerPickerButtons.PlayCH5, ChannelSlots.CH5);
                     break;
             }
@@ -192,27 +347,49 @@ namespace YAESU_FT_891_Front_End
             int index = (int)slot - 1;
             var channel = SequencerPickerList[index];
 
-            if (channel.ActiveStatus == ActiveStates.Idle)
+            if (channel.ActiveStatus == ActiveStates.IdleRecord)
             {
                 if (channel.RecordingTimeSpan == TimeSpan.Zero)
                 {
-                    SetSequencerPickerButtonSelection(button, ActiveStates.Recording);
+                    SetSequencerPickerButtonSelection(button, ActiveStates.IdleRecord);
                 }
                 else
                 {
-                    SetSequencerPickerButtonSelection(button, ActiveStates.Playing);
+                    SetSequencerPickerButtonSelection(button, ActiveStates.IdleRecord);
+                }
+            }
+            else if (channel.ActiveStatus == ActiveStates.IdlePlay)
+            {
+                if (channel.RecordingTimeSpan != TimeSpan.Zero)
+                {
+                    SetSequencerPickerButtonSelection(button, ActiveStates.IdlePlay);
+                }
+                else
+                {
+                    SetSequencerPickerButtonSelection(button, ActiveStates.IdleRecord);
                 }
             }
             else if (channel.ActiveStatus == ActiveStates.Playing)
             {
                 if (channel.RecordingTimeSpan != TimeSpan.Zero)
                 {
-                    SetSequencerPickerButtonSelection(button, ActiveStates.Idle);
+                    SetSequencerPickerButtonSelection(button, ActiveStates.Playing);
+                }
+                else
+                {
+                    SetSequencerPickerButtonSelection(button, ActiveStates.IdleRecord);
                 }
             }
             else if (channel.ActiveStatus == ActiveStates.Recording)
             {
-                SetSequencerPickerButtonSelection(button, ActiveStates.Idle);
+                if (channel.RecordingTimeSpan != TimeSpan.Zero)
+                {
+                    SetSequencerPickerButtonSelection(button, ActiveStates.Recording);
+                }
+                else
+                {
+                    SetSequencerPickerButtonSelection(button, ActiveStates.IdleRecord);
+                }
             }
         }
         public void SetSequencerPickerButtonSelection(byte button, ActiveStates activeState)
@@ -220,41 +397,49 @@ namespace YAESU_FT_891_Front_End
             switch (button)
             {
                 case SequencerPickerButtons.PlayCH1:
-                    ApplyChannelState(ChannelSlots.CH1, activeState, SequencePickerPlayButton1FontAwesome);
+                    ApplyChannelState(ChannelSlots.CH1, activeState, SequencePickerPlayButton1FontAwesome, SequencePickerPlayButton1Border);
                     break;
                 case SequencerPickerButtons.PlayCH2:
-                    ApplyChannelState(ChannelSlots.CH2, activeState, SequencePickerPlayButton2FontAwesome);
+                    ApplyChannelState(ChannelSlots.CH2, activeState, SequencePickerPlayButton2FontAwesome, SequencePickerPlayButton2Border);
                     break;
                 case SequencerPickerButtons.PlayCH3:
-                    ApplyChannelState(ChannelSlots.CH3, activeState, SequencePickerPlayButton3FontAwesome);
+                    ApplyChannelState(ChannelSlots.CH3, activeState, SequencePickerPlayButton3FontAwesome, SequencePickerPlayButton3Border);
                     break;
                 case SequencerPickerButtons.PlayCH4:
-                    ApplyChannelState(ChannelSlots.CH4, activeState, SequencePickerPlayButton4FontAwesome);
+                    ApplyChannelState(ChannelSlots.CH4, activeState, SequencePickerPlayButton4FontAwesome, SequencePickerPlayButton4Border);
                     break;
                 case SequencerPickerButtons.PlayCH5:
-                    ApplyChannelState(ChannelSlots.CH5, activeState, SequencePickerPlayButton5FontAwesome);
+                    ApplyChannelState(ChannelSlots.CH5, activeState, SequencePickerPlayButton5FontAwesome, SequencePickerPlayButton5Border);
                     break;
             }
         }
 
-        private void ApplyChannelState(ChannelSlots slot, ActiveStates activeState, FontAwesome.WPF.FontAwesome iconControl)
+        private void ApplyChannelState(ChannelSlots slot, ActiveStates activeState, FontAwesome.WPF.FontAwesome iconControl, Border border)
         {
-            var channel = SequencerPickerList[(int)slot];
+            var channel = SequencerPickerList[(int)slot-1];
             channel.ActiveStatus = activeState;
 
             switch (activeState)
             {
-                case ActiveStates.Idle:
+                case ActiveStates.IdlePlay:
                     iconControl.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
                     iconControl.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
+                    border.ToolTip = "Play Idle - Click To Play Sequence";
                     break;
                 case ActiveStates.Playing:
                     iconControl.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
                     iconControl.Foreground = new SolidColorBrush(Colors.Red);
+                    border.ToolTip = "Playing - Click To Stop Playing";
+                    break;
+                case ActiveStates.IdleRecord:
+                    iconControl.Icon = FontAwesome.WPF.FontAwesomeIcon.Circle;
+                    iconControl.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
+                    border.ToolTip = "Record Idle - Click To Start Recording";
                     break;
                 case ActiveStates.Recording:
                     iconControl.Icon = FontAwesome.WPF.FontAwesomeIcon.Circle;
                     iconControl.Foreground = new SolidColorBrush(Colors.Red);
+                    border.ToolTip = "Recording - Click To Finish Recording";
                     break;
             }
         }
