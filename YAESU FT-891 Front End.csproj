@@ -177,12 +177,12 @@
     <Compile Include="CatController\CatController.cs" />
     <Compile Include="MiscFunctions\Functions.cs" />
     <Compile Include="Misc\MyEnums.cs" />
-    <Compile Include="UserControls\GuruMeditationHelper.cs" />
+    <Compile Include="Windows\GuruMeditationWindowHelper.cs" />
     <Compile Include="UserControls\DigitalVoiceSystem.xaml.cs">
       <DependentUpon>DigitalVoiceSystem.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\GuruMeditation.xaml.cs">
-      <DependentUpon>GuruMeditation.xaml</DependentUpon>
+    <Compile Include="Windows\GuruMeditationWindow.xaml.cs">
+      <DependentUpon>GuruMeditationWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\StepUserControl.xaml.cs">
       <DependentUpon>StepUserControl.xaml</DependentUpon>
@@ -205,10 +205,10 @@
     <Compile Include="Management\GainManagement.cs" />
     <Compile Include="RadioMode\FTX1ModeMapper.cs" />
     <Compile Include="SRRSManager.cs" />
-    <Compile Include="UserControls\EventHorizonRequesterInformation.xaml.cs">
+    <Compile Include="Windows\EventHorizonRequesterInformation.xaml.cs">
       <DependentUpon>EventHorizonRequesterInformation.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\EventHorizonRequesterNotification.xaml.cs">
+    <Compile Include="Windows\EventHorizonRequesterNotification.xaml.cs">
       <DependentUpon>EventHorizonRequesterNotification.xaml</DependentUpon>
     </Compile>
     <Compile Include="FilterWave.cs" />
@@ -277,7 +277,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\GuruMeditation.xaml">
+    <Page Include="Windows\GuruMeditationWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -301,11 +301,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\EventHorizonRequesterInformation.xaml">
+    <Page Include="Windows\EventHorizonRequesterInformation.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\EventHorizonRequesterNotification.xaml">
+    <Page Include="Windows\EventHorizonRequesterNotification.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

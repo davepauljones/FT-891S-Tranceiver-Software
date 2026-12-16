@@ -1,16 +1,26 @@
-﻿<UserControl x:Class="YAESU_FT_891_Front_End.GuruMeditation"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
-             mc:Ignorable="d"
-             d:DesignWidth="530" d:DesignHeight="250"
-             SnapsToDevicePixels="True"
-             TextOptions.TextRenderingMode="Grayscale"
-             RenderOptions.ClearTypeHint="Enabled">
+﻿<Window x:Class="YAESU_FT_891_Front_End.GuruMeditationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+        mc:Ignorable="d"
+        Width="530"
+        MinHeight="250"
+        SizeToContent="Height"
+        d:DesignWidth="530"
+        d:DesignHeight="250"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        SnapsToDevicePixels="True"
+        TextOptions.TextRenderingMode="Grayscale"
+        RenderOptions.ClearTypeHint="Enabled">
 
-    <UserControl.Resources>
+    <Window.Resources>
         <!-- Outer card / panel colors derived from ModeUserControl -->
         <SolidColorBrush x:Key="DialogFrameBackground" Color="#808080" />
         <SolidColorBrush x:Key="DialogHeaderBackground" Color="#666666" />
@@ -110,7 +120,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
-    </UserControl.Resources>
+    </Window.Resources>
 
     <!-- Outer rounded container matching ModeUserControl -->
     <Border x:Name="RootBorder"
@@ -121,7 +131,7 @@
             ClipToBounds="True">
         <Grid>
             <Grid.RowDefinitions>
-                <!-- Header bar (draggable if hosted in a Window) -->
+                <!-- Header bar (draggable) -->
                 <RowDefinition Height="38" />
                 <!-- Title row -->
                 <RowDefinition Height="34" />
@@ -139,7 +149,7 @@
                     MouseLeftButtonDown="Header_MouseLeftButtonDown">
                 <DockPanel LastChildFill="True">
                     <TextBlock x:Name="HeaderLabelTextBlock"
-                               Text="{Binding HeaderCaption, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               Text="{Binding HeaderCaption, RelativeSource={RelativeSource AncestorType=Window}}"
                                Foreground="{StaticResource DialogPrimaryText}"
                                FontSize="12"
                                FontWeight="SemiBold"
@@ -150,7 +160,7 @@
             <!-- Row 1: Title -->
             <TextBlock x:Name="MessageTitleTextBlock"
                        Grid.Row="1"
-                       Text="{Binding Title, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
                        Foreground="{StaticResource DialogPrimaryText}"
                        FontSize="18"
                        FontWeight="SemiBold"
@@ -172,7 +182,7 @@
 
                     <fa:FontAwesome x:Name="MessageFontAwesome"
                                     Grid.Column="0"
-                                    Icon="{Binding Icon, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    Icon="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}"
                                     FontSize="28"
                                     Foreground="White"
                                     HorizontalAlignment="Center"
@@ -181,7 +191,7 @@
 
                     <StackPanel Grid.Column="1" Orientation="Vertical" Margin="6,0,4,0">
                         <TextBlock x:Name="InformationTextBlock"
-                                   Text="{Binding Message, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                   Text="{Binding Message, RelativeSource={RelativeSource AncestorType=Window}}"
                                    Foreground="{StaticResource DialogSecondaryText}"
                                    FontSize="14"
                                    FontWeight="Normal"
@@ -190,8 +200,8 @@
 
                         <TextBox x:Name="InputTextBox"
                                  Style="{StaticResource DialogInputTextBoxStyle}"
-                                 Text="{Binding InputText, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 Visibility="{Binding ShowInput, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                 Text="{Binding InputText, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 Visibility="{Binding ShowInput, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BooleanToVisibilityConverter}}"
                                  KeyDown="InputTextBox_KeyDown"
                                  Margin="0,10,0,0" />
                     </StackPanel>
@@ -207,19 +217,19 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center">
                     <Button x:Name="PrimaryButton"
-                            Content="{Binding PrimaryButtonText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            Content="{Binding PrimaryButtonText, RelativeSource={RelativeSource AncestorType=Window}}"
                             Style="{StaticResource DialogActionButtonStyle}"
                             IsDefault="True"
                             Click="PrimaryButton_Click" />
 
                     <Button x:Name="SecondaryButton"
-                            Content="{Binding SecondaryButtonText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            Content="{Binding SecondaryButtonText, RelativeSource={RelativeSource AncestorType=Window}}"
                             Style="{StaticResource DialogSecondaryButtonStyle}"
-                            Visibility="{Binding ShowSecondaryButton, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BooleanToVisibilityConverter}}"
+                            Visibility="{Binding ShowSecondaryButton, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BooleanToVisibilityConverter}}"
                             Margin="12,0,0,0"
                             Click="SecondaryButton_Click" />
                 </StackPanel>
             </Border>
         </Grid>
     </Border>
-</UserControl>
+</Window>

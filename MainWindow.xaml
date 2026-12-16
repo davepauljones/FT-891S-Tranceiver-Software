@@ -1445,9 +1445,6 @@
                         <local:FunctionKeyPickerControl x:Name="CatFunctionPicker" Canvas.Left="30" Canvas.Top="-100" Panel.ZIndex="1"  HorizontalAlignment="Center" VerticalAlignment="Center"
                                         CatFunctionPicked="CatFunctionPicker_CatFunctionPicked" Visibility="Collapsed"/>
 
-                        <local:GuruMeditation x:Name="GuruMeditation" Canvas.Left="100" Canvas.Top="-70" Mode="Input" HeaderCaption="FT-891S" Title="Enter Your Callsign"
-                                      Message="Please provide a valid callsign:" Completed="GuruMeditation_Completed" Visibility="Collapsed"/>
-
                     </Canvas>
                 </Canvas>
             </Canvas>

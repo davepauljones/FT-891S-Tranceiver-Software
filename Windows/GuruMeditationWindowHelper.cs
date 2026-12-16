@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Windows;
 
 namespace YAESU_FT_891_Front_End
 {
@@ -10,25 +9,23 @@ namespace YAESU_FT_891_Front_End
         GM_Information_DvsRecordingComplete
     }
 
-    public class GuruMeditationHelper
+    public class GuruMeditationWindowHelper
     {
         private readonly MainWindow mainWindow;
-        private GuruMeditationType? currentType;
 
-        public GuruMeditationHelper(MainWindow mainWindow)
+        public GuruMeditationWindowHelper(MainWindow mainWindow)
         {
             this.mainWindow = mainWindow ?? throw new ArgumentNullException(nameof(mainWindow));
-            //this.mainWindow.GuruMeditation.Completed += GuruMeditation_Completed;
         }
 
-        public void ShowGuruMeditation(GuruMeditationType guruMeditationType)
+        public DialogCompletedEventArgs ShowGuruMeditation(GuruMeditationType guruMeditationType)
         {
-            currentType = guruMeditationType;
+            var window = new GuruMeditationWindow(mainWindow);
 
             switch (guruMeditationType)
             {
                 case GuruMeditationType.GM_Input_DvsRecordingTranscriptName:
-                    mainWindow.GuruMeditation.Configure(
+                    window.Configure(
                         mode: DialogMode.Input,
                         title: "FT-891S - Requires Input",
                         message: "Please enter a transcript name:",
@@ -38,7 +35,7 @@ namespace YAESU_FT_891_Front_End
                     break;
 
                 case GuruMeditationType.GM_Information_DvsStartRecording:
-                    mainWindow.GuruMeditation.Configure(
+                    window.Configure(
                         mode: DialogMode.Information,
                         title: "FT-891S - Information",
                         message: "Pick up the rig microphone and click OK to start recording:",
@@ -48,7 +45,7 @@ namespace YAESU_FT_891_Front_End
                     break;
 
                 case GuruMeditationType.GM_Information_DvsRecordingComplete:
-                    mainWindow.GuruMeditation.Configure(
+                    window.Configure(
                         mode: DialogMode.Information,
                         title: "FT-891S - Information",
                         message: "Recording Ended:",
@@ -58,37 +55,14 @@ namespace YAESU_FT_891_Front_End
                     break;
 
                 default:
-                    currentType = null;
                     throw new ArgumentOutOfRangeException(nameof(guruMeditationType), guruMeditationType, null);
             }
 
-            mainWindow.GuruMeditation.Visibility = Visibility.Visible;
-        }
+            window.ShowDialog();
 
-        //private void GuruMeditation_Completed(object sender, DialogCompletedEventArgs e)
-        //{
-        //    mainWindow.GuruMeditation.Visibility = Visibility.Collapsed;
-
-        //    if (!currentType.HasValue)
-        //        return;
-
-        //    GuruMeditationType completedType = currentType.Value;
-        //    currentType = null;
-
-        //    ActionGuruMeditation(completedType, e);
-        //}
-
-        public void HandleCompleted(DialogCompletedEventArgs e)
-        {
-            mainWindow.GuruMeditation.Visibility = Visibility.Collapsed;
-
-            if (!currentType.HasValue)
-                return;
-
-            GuruMeditationType completedType = currentType.Value;
-            currentType = null;
-
-            ActionGuruMeditation(completedType, e);
+            var args = new DialogCompletedEventArgs(window.ResultDecision, window.ResultInputValue);
+            ActionGuruMeditation(guruMeditationType, args);
+            return args;
         }
 
         public void ActionGuruMeditation(GuruMeditationType guruMeditationType, DialogCompletedEventArgs e = null)

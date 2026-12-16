@@ -89,7 +89,7 @@ namespace YAESU_FT_891_Front_End
 
         public SelectRadio selectRadio;
 
-        public GuruMeditationHelper guruMeditationHelper;
+        public GuruMeditationWindowHelper guruMeditationHelper;
 
         public MainWindow()
         {
@@ -255,7 +255,7 @@ namespace YAESU_FT_891_Front_End
 
             stepUserControl.ChangeStep(FT891S_CatManager.currentRadioState.TuneStep);
 
-            guruMeditationHelper = new GuruMeditationHelper(this);
+            guruMeditationHelper = new GuruMeditationWindowHelper(this);
 
             if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
             {
@@ -2372,11 +2372,6 @@ namespace YAESU_FT_891_Front_End
                 Console.WriteLine(
                 $"Tuning step changed: {selectedFrequency} Hz");
             }
-        }
-
-        private void GuruMeditation_Completed(object sender, DialogCompletedEventArgs e)
-        {
-            guruMeditationHelper?.HandleCompleted(e);
         }
 
     }

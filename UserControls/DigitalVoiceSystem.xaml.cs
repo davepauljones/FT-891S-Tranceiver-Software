@@ -3,6 +3,7 @@ using FT891S_CatControl;
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -184,6 +185,8 @@ namespace YAESU_FT_891_Front_End
         {
 
         }
+
+
         DateTime PlayRecordStartTime = DateTime.MinValue;
 
         public async void SequencerPickerButtonSelection(byte buttonClicked)
@@ -201,7 +204,7 @@ namespace YAESU_FT_891_Front_End
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus = ActiveStates.IdlePlay;
                         //Go ahead & Stop Playing
-                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay); 
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus == ActiveStates.IdleRecord)
                     {
