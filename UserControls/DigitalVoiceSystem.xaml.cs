@@ -205,6 +205,8 @@ namespace YAESU_FT_891_Front_End
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus == ActiveStates.IdleRecord)
                     {
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsStartRecording);
+
                         SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus = ActiveStates.Recording;
                         //Go ahead & Start Recording
                         SequencerPickerList[SequencerPickerButtons.PlayCH1].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
@@ -219,6 +221,9 @@ namespace YAESU_FT_891_Front_End
                         await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_RecordingStop }, mainWindow._catManager.OutGoingDataLoopDelay);
 
                         RefreshSequencePickerListView();
+
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsRecordingComplete);
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Input_DvsRecordingTranscriptName);
                     }
 
                     HandlePlayChannelButton(SequencerPickerButtons.PlayCH1, ChannelSlots.CH1);

@@ -15,6 +15,7 @@ using System.Windows.Threading;
 using YAESU_FT_891_Front_End.Misc;
 using YAESU_FT_891_Front_End.Models;
 using YAESU_FT_891_Front_End.Radio;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using static YAESU_FT_891_Front_End.Animations;
 using static YAESU_FT_891_Front_End.HelperFunctions;
 using static YAESU_FT_891_Front_End.MyStructs;
@@ -87,6 +88,8 @@ namespace YAESU_FT_891_Front_End
         ButtonConsole.ButtonClickCallBackFunction buttonConsoleAction;
 
         public SelectRadio selectRadio;
+
+        public GuruMeditationHelper guruMeditationHelper;
 
         public MainWindow()
         {
@@ -251,6 +254,8 @@ namespace YAESU_FT_891_Front_End
             Init_FunctionButtonsABC();
 
             stepUserControl.ChangeStep(FT891S_CatManager.currentRadioState.TuneStep);
+
+            guruMeditationHelper = new GuruMeditationHelper(this);
 
             if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
             {
@@ -1096,14 +1101,14 @@ namespace YAESU_FT_891_Front_End
 
         private void CLARButtonCanvas_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
-            {
+            //if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
+            //{
                 Canvas c = (Canvas)sender;
                 AnimateButtonClick(c, () =>
                 {
-                    
+
                 });
-            }
+            //}
         }
 
         public DateTime LastTimeThresholdChangedDateTime = DateTime.Now;
@@ -2367,6 +2372,11 @@ namespace YAESU_FT_891_Front_End
                 Console.WriteLine(
                 $"Tuning step changed: {selectedFrequency} Hz");
             }
+        }
+
+        private void GuruMeditation_Completed(object sender, DialogCompletedEventArgs e)
+        {
+            guruMeditationHelper?.HandleCompleted(e);
         }
 
     }

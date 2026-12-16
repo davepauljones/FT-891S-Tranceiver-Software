@@ -177,8 +177,12 @@
     <Compile Include="CatController\CatController.cs" />
     <Compile Include="MiscFunctions\Functions.cs" />
     <Compile Include="Misc\MyEnums.cs" />
+    <Compile Include="UserControls\GuruMeditationHelper.cs" />
     <Compile Include="UserControls\DigitalVoiceSystem.xaml.cs">
       <DependentUpon>DigitalVoiceSystem.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\GuruMeditation.xaml.cs">
+      <DependentUpon>GuruMeditation.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\StepUserControl.xaml.cs">
       <DependentUpon>StepUserControl.xaml</DependentUpon>
@@ -272,6 +276,10 @@
     <Page Include="UserControls\DigitalVoiceSystem.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\GuruMeditation.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\StepUserControl.xaml">
       <Generator>MSBuild:Compile</Generator>
