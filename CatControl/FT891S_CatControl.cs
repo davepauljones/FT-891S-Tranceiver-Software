@@ -335,6 +335,11 @@ namespace FT891S_CatControl
         public WidthModes Switch { get; set; }
         public WidthValues Values { get; set; }
     }
+    public class PlayBackResult
+    {
+        public int Dvs { get; set; }
+        public PlaybackStates PlaybackState { get; set; }
+    }
     public class TuneResult
     {
         public int Fixed { get; set; }
@@ -746,12 +751,31 @@ namespace FT891S_CatControl
             dict => int.Parse(dict["P1"] + dict["P2"]),
             result => FT891S_CatManager.currentRadioState.RecordState = (RecordStates)result
         );
-        public static readonly FT891S_CatCommand<int> PB = new FT891S_CatCommand<int>(
+        //public static readonly FT891S_CatCommand<int> PB = new FT891S_CatCommand<int>(
+        //    "PB",
+        //    new CatStructure().Expect("P1", 1).Expect("P2", 1),
+        //    new CatStructure().Expect("P1", 1).Expect("P2", 1),
+        //    dict => int.Parse(dict["P1"] + dict["P2"]),
+        //    result => FT891S_CatManager.currentRadioState.PlaybackState = (PlaybackStates)result
+        //);
+        public static readonly FT891S_CatCommand<PlayBackResult> PB = new FT891S_CatCommand<PlayBackResult>(
             "PB",
             new CatStructure().Expect("P1", 1).Expect("P2", 1),
             new CatStructure().Expect("P1", 1).Expect("P2", 1),
-            dict => int.Parse(dict["P1"] + dict["P2"]),
-            result => FT891S_CatManager.currentRadioState.PlaybackState = (PlaybackStates)result
+
+            dict => new PlayBackResult
+            {
+                Dvs = int.Parse(dict["P1"]),
+                PlaybackState = dict.ContainsKey("P2") ? (PlaybackStates)int.Parse(dict["P2"]) : 0
+            },
+            result => {
+                //Do nothing with Dvs
+                FT891S_CatManager.currentRadioState.PlaybackState = result.PlaybackState;
+                if (result.PlaybackState == PlaybackStates.PlayingCh1)
+                {
+                    Console.WriteLine("************************************");
+                }
+            }
         );
         public static readonly Dictionary<string, ICatCommand> ParsersByOpCode = new Dictionary<string, ICatCommand>()
         {
@@ -1558,14 +1582,12 @@ namespace FT891S_CatControl
                     case TranceiverModes.MorseCode:
                         break;
                     case TranceiverModes.DigitalVoiceSystem:
-                        //await SendCatCommandAsync("PB", "01", OutGoingDataLoopDelay);
+                        await SendCatCommandAsync("PB", "0", OutGoingDataLoopDelay);
 
-                        //mainWindow.Dispatcher.Invoke(() =>
-                        //{
-                        //    // 4. Update internal frequency state
-                        //    mainWindow.filterWaveControl.SetContourFrequencyInternal(currentRadioState.ContourFreq);
-                        //    mainWindow.filterWaveControl.Update_Contour_Waveform(false);
-                        //});
+                        mainWindow.Dispatcher.Invoke(() =>
+                        {
+                            mainWindow.DigitalVoiceSystemUserControl.CheckPlayBackStatus();
+                        });
                         break;
                 }
                 packet++;

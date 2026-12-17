@@ -225,7 +225,7 @@
                     <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="7" Canvas.Left="552" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+            <Border Tag="7" Canvas.Left="552" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="67" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>

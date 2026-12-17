@@ -107,6 +107,7 @@ namespace YAESU_FT_891_Front_End
         public ChannelSlots ChannelSlot { get; set; }
         public String RecordTransscript { get; set; }
         public TimeSpan RecordingTimeSpan { get; set; } = TimeSpan.Zero;
+        public DateTime LastPlayingDateTime { get; set; } = DateTime.MinValue;
         public ActiveStates ActiveStatus { get; set; } = ActiveStates.IdleRecord;
 
     }
@@ -225,7 +226,7 @@ namespace YAESU_FT_891_Front_End
 
                         RefreshSequencePickerListView();
 
-                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsRecordingComplete);
+                        //mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsRecordingComplete);
                         mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Input_DvsRecordingTranscriptName);
                     }
 
@@ -399,6 +400,37 @@ namespace YAESU_FT_891_Front_End
                     SetSequencerPickerButtonSelection(button, ActiveStates.IdleRecord);
                 }
             }
+        }
+
+        public void CheckPlayBackStatus()
+        {
+            switch(FT891S_CatManager.currentRadioState.PlaybackState)
+            {
+                case PlaybackStates.Stopped:
+                    if (SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus == ActiveStates.Playing)
+                    {
+                        SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus = ActiveStates.IdlePlay;
+                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayCH1, SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus);
+                    }
+                    break;
+                case PlaybackStates.PlayingCh1:
+                    if (SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus == ActiveStates.Playing)
+                    {
+                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayCH1, SequencerPickerList[SequencerPickerButtons.PlayCH1].ActiveStatus);
+                    }
+                    break;
+                case PlaybackStates.PlayingCh2:
+                    break;
+                case PlaybackStates.PlayingCh3:
+                    break;
+                case PlaybackStates.PlayingCh4:
+                    break;
+                case PlaybackStates.PlayingCh5:
+                    break;
+            }
+
+            Console.Write("FT891S_CatManager.currentRadioState.PlaybackState = ");
+            Console.WriteLine((int)FT891S_CatManager.currentRadioState.PlaybackState);
         }
         public void SetSequencerPickerButtonSelection(byte button, ActiveStates activeState)
         {

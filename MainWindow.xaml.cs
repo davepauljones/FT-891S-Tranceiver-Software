@@ -1104,9 +1104,12 @@ namespace YAESU_FT_891_Front_End
             //if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
             //{
                 Canvas c = (Canvas)sender;
-                AnimateButtonClick(c, () =>
+                AnimateButtonClick(c, async() =>
                 {
-
+                    await _catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH1_PlaybackStart }, _catManager.OutGoingDataLoopDelay);
+                    //await _catManager.SendCatCommandAsync("PB", "0", _catManager.OutGoingDataLoopDelay);
+                    Console.WriteLine((int)FT891S_CatManager.currentRadioState.PlaybackState);
+                    Console.WriteLine("Break");
                 });
             //}
         }
