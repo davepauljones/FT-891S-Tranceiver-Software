@@ -1107,8 +1107,8 @@ namespace YAESU_FT_891_Front_End
                 AnimateButtonClick(c, async() =>
                 {
                     await _catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH1_PlaybackStart }, _catManager.OutGoingDataLoopDelay);
-                    //await _catManager.SendCatCommandAsync("PB", "0", _catManager.OutGoingDataLoopDelay);
-                    Console.WriteLine((int)FT891S_CatManager.currentRadioState.PlaybackState);
+                    await _catManager.SendCatCommandAsync("PB", "0", _catManager.OutGoingDataLoopDelay);
+                    //Console.WriteLine((int)FT891S_CatManager.currentRadioState.PlaybackState);
                     Console.WriteLine("Break");
                 });
             //}

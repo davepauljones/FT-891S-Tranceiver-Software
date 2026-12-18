@@ -1,4 +1,5 @@
 ﻿using HamRadioControls;
+using NAudio.Wave;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -106,7 +107,7 @@ namespace FT891S_CatControl
         public DigitalVoiceSystemClass DVS_CH4_Definition { get; set; }
         public DigitalVoiceSystemClass DVS_CH5_Definition { get; set; }
 
-        public RecordStates RecordState { get; set; }
+        public RecordingStates RecordingState { get; set; }
         public PlaybackStates PlaybackState { get; set; }
     }
 
@@ -339,6 +340,11 @@ namespace FT891S_CatControl
     {
         public int Dvs { get; set; }
         public PlaybackStates PlaybackState { get; set; }
+    }
+    public class RecordingResult
+    {
+        public int Dvs { get; set; }
+        public RecordingStates RecordingState { get; set; }
     }
     public class TuneResult
     {
@@ -744,20 +750,28 @@ namespace FT891S_CatControl
                 FT891S_CatManager.currentRadioState.TuneMode = result.Mode;
             }
         );
-        public static readonly FT891S_CatCommand<int> LM = new FT891S_CatCommand<int>(
-            "LM",
-            new CatStructure().Expect("P1", 1).Expect("P2", 1),
-            new CatStructure().Expect("P1", 1).Expect("P2", 1),
-            dict => int.Parse(dict["P1"] + dict["P2"]),
-            result => FT891S_CatManager.currentRadioState.RecordState = (RecordStates)result
-        );
-        //public static readonly FT891S_CatCommand<int> PB = new FT891S_CatCommand<int>(
-        //    "PB",
+        //public static readonly FT891S_CatCommand<int> LM = new FT891S_CatCommand<int>(
+        //    "LM",
         //    new CatStructure().Expect("P1", 1).Expect("P2", 1),
         //    new CatStructure().Expect("P1", 1).Expect("P2", 1),
         //    dict => int.Parse(dict["P1"] + dict["P2"]),
-        //    result => FT891S_CatManager.currentRadioState.PlaybackState = (PlaybackStates)result
+        //    result => FT891S_CatManager.currentRadioState.RecordState = (RecordStates)result
         //);
+        public static readonly FT891S_CatCommand<RecordingResult> LM = new FT891S_CatCommand<RecordingResult>(
+            "LM",
+            new CatStructure().Expect("P1", 1).Expect("P2", 1),
+            new CatStructure().Expect("P1", 1).Expect("P2", 1),
+
+            dict => new RecordingResult
+            {
+                Dvs = int.Parse(dict["P1"]),
+                RecordingState = dict.ContainsKey("P2") ? (RecordingStates)int.Parse(dict["P2"]) : 0
+            },
+            result => {
+                //Do nothing with Dvs
+                FT891S_CatManager.currentRadioState.RecordingState = result.RecordingState;
+            }
+        );
         public static readonly FT891S_CatCommand<PlayBackResult> PB = new FT891S_CatCommand<PlayBackResult>(
             "PB",
             new CatStructure().Expect("P1", 1).Expect("P2", 1),
@@ -771,10 +785,6 @@ namespace FT891S_CatControl
             result => {
                 //Do nothing with Dvs
                 FT891S_CatManager.currentRadioState.PlaybackState = result.PlaybackState;
-                if (result.PlaybackState == PlaybackStates.PlayingCh1)
-                {
-                    Console.WriteLine("************************************");
-                }
             }
         );
         public static readonly Dictionary<string, ICatCommand> ParsersByOpCode = new Dictionary<string, ICatCommand>()
@@ -1582,6 +1592,15 @@ namespace FT891S_CatControl
                     case TranceiverModes.MorseCode:
                         break;
                     case TranceiverModes.DigitalVoiceSystem:
+                        //DOnt bother checking status of recording as it does nothing at least on a 891
+                        //await SendCatCommandAsync("LM", "0", OutGoingDataLoopDelay);
+
+                        //mainWindow.Dispatcher.Invoke(() =>
+                        //{
+                        //    mainWindow.DigitalVoiceSystemUserControl.CheckRecordingStatus();
+                        //});
+
+
                         await SendCatCommandAsync("PB", "0", OutGoingDataLoopDelay);
 
                         mainWindow.Dispatcher.Invoke(() =>
