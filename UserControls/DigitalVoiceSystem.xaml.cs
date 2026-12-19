@@ -76,7 +76,6 @@ namespace YAESU_FT_891_Front_End
     }
     public enum PlaybackStates
     {
-        Stopped,
         PlayingCh1,
         PlayingCh2,
         PlayingCh3,
@@ -100,6 +99,12 @@ namespace YAESU_FT_891_Front_End
         DVS_CH3_PlaybackStart,
         DVS_CH4_PlaybackStart,
         DVS_CH5_PlaybackStart
+    }
+    public enum PlaybackSlotStatus
+    {
+        Unknown,
+        EmptyOrNoResponse,
+        HasRecording
     }
     public class DigitalVoiceSystemClass
     {
@@ -125,11 +130,11 @@ namespace YAESU_FT_891_Front_End
 
         private List<DigitalVoiceSystemClass> SequencerPickerList = new List<DigitalVoiceSystemClass>
         {
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTransscript="CQ CQ THIS IS G7UIV", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH2, RecordTransscript="CQ DX CQ DX QRZ", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTransscript="G7UIV LISTENING QRZ", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTransscript="CQ CQ G7UIV LISTENING", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH5, RecordTransscript="G7UIV CALLING CQ PHONETIC", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTransscript="EMPTY HAS FIRMWARE GLITCH", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH2, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH5, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="1s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(1) },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="2s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="3s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
@@ -187,6 +192,31 @@ namespace YAESU_FT_891_Front_End
 
         }
 
+        public async Task<bool> CheckPlaybackSlotAsync(PlayBack startCmd, PlayBack stopCmd, string expectedStatus, CancellationToken cancellationToken = default)
+        {
+            var cat = mainWindow._catManager;
+
+            await cat.SendCatCommandAsync(
+                "PB",
+                new object[] { 0, (int)startCmd },
+                cat.OutGoingDataLoopDelay);
+
+            await Task.Delay(120, cancellationToken);
+
+            await cat.SendCatCommandAsync("PB", "0", cat.OutGoingDataLoopDelay);
+
+            await Task.Delay(60, cancellationToken);
+
+            // Swap this for the real property/field on CatManager (e.g. LastResponse, PbStatus, etc.)
+            string rawStatus = string.Empty;
+            string normalized = rawStatus.Trim().TrimEnd(';');
+
+            bool isPlaying = normalized.Equals(expectedStatus, StringComparison.OrdinalIgnoreCase);
+
+            await cat.SendCatCommandAsync("PB", new object[] { 0, (int)stopCmd }, cat.OutGoingDataLoopDelay);
+
+            return isPlaying;
+        }
 
         DateTime PlayRecordStartTime = DateTime.MinValue;
 
@@ -275,26 +305,35 @@ namespace YAESU_FT_891_Front_End
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus = ActiveStates.Playing;
                         //Go ahead & Play
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH3_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus == ActiveStates.Playing)
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus = ActiveStates.IdlePlay;
                         //Go ahead & Stop Playing
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus == ActiveStates.IdleRecord)
                     {
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsStartRecording);
+
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus = ActiveStates.Recording;
                         //Go ahead & Start Recording
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
                         PlayRecordStartTime = DateTime.Now;
+                        await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_CH3_RecordingStartStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus == ActiveStates.Recording)
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus = ActiveStates.IdlePlay;
                         //Go ahead & Finish Recording & Goto Idle Play
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].RecordingTimeSpan = DateTime.Now - PlayRecordStartTime;
+                        await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_RecordingStop }, mainWindow._catManager.OutGoingDataLoopDelay);
 
                         RefreshSequencePickerListView();
+
+                        //mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsRecordingComplete);
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Input_DvsRecordingTranscriptName);
                     }
 
                     HandlePlayChannelButton(SequencerPickerButtons.PlayRecordCH3, ChannelSlots.CH3);
@@ -304,26 +343,35 @@ namespace YAESU_FT_891_Front_End
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus = ActiveStates.Playing;
                         //Go ahead & Play
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH4_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus == ActiveStates.Playing)
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus = ActiveStates.IdlePlay;
                         //Go ahead & Stop Playing
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus == ActiveStates.IdleRecord)
                     {
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsStartRecording);
+
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus = ActiveStates.Recording;
                         //Go ahead & Start Recording
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
                         PlayRecordStartTime = DateTime.Now;
+                        await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_CH4_RecordingStartStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus == ActiveStates.Recording)
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus = ActiveStates.IdlePlay;
                         //Go ahead & Finish Recording & Goto Idle Play
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].RecordingTimeSpan = DateTime.Now - PlayRecordStartTime;
+                        await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_RecordingStop }, mainWindow._catManager.OutGoingDataLoopDelay);
 
                         RefreshSequencePickerListView();
+
+                        //mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsRecordingComplete);
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Input_DvsRecordingTranscriptName);
                     }
 
                     HandlePlayChannelButton(SequencerPickerButtons.PlayRecordCH4, ChannelSlots.CH4);
@@ -333,26 +381,35 @@ namespace YAESU_FT_891_Front_End
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus = ActiveStates.Playing;
                         //Go ahead & Play
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH5_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus == ActiveStates.Playing)
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus = ActiveStates.IdlePlay;
                         //Go ahead & Stop Playing
+                        await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus == ActiveStates.IdleRecord)
                     {
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsStartRecording);
+
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus = ActiveStates.Recording;
                         //Go ahead & Start Recording
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].RecordingTimeSpan = TimeSpan.FromMilliseconds(10);
                         PlayRecordStartTime = DateTime.Now;
+                        await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_CH5_RecordingStartStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus == ActiveStates.Recording)
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus = ActiveStates.IdlePlay;
                         //Go ahead & Finish Recording & Goto Idle Play
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].RecordingTimeSpan = DateTime.Now - PlayRecordStartTime;
+                        await mainWindow._catManager.SendCatCommandAsync("LM", new object[] { 0, (int)LoadMessage.DVS_RecordingStop }, mainWindow._catManager.OutGoingDataLoopDelay);
 
                         RefreshSequencePickerListView();
+
+                        //mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Information_DvsRecordingComplete);
+                        mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Input_DvsRecordingTranscriptName);
                     }
 
                     HandlePlayChannelButton(SequencerPickerButtons.PlayRecordCH5, ChannelSlots.CH5);
@@ -413,82 +470,125 @@ namespace YAESU_FT_891_Front_End
 
         public void CheckPlayBackStatus()
         {
-            switch(FT891S_CatManager.currentRadioState.PlaybackState)
+            //if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
+            //{
+            //    SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
+            //    SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
+            //}
+            if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Playing)
             {
-                case PlaybackStates.Stopped:
-                    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
-                    {
-                        SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
-                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
-                    }
-                    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Playing)
-                    {
-                        SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus = ActiveStates.IdlePlay;
-                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
-                    }
-                    break;
+                SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus = ActiveStates.IdlePlay;
+                SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
+            }
+            if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus == ActiveStates.Playing)
+            {
+                SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus = ActiveStates.IdlePlay;
+                SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH3, SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus);
+            }
+            if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus == ActiveStates.Playing)
+            {
+                SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus = ActiveStates.IdlePlay;
+                SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH4, SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus);
+            }
+            if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus == ActiveStates.Playing)
+            {
+                SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus = ActiveStates.IdlePlay;
+                SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH5, SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus);
+            }
+
+            switch (FT891S_CatManager.currentRadioState.PlaybackState)
+            {
+                //case PlaybackStates.Stopped:
+                //    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
+                //    {
+                //        SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
+                //        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
+                //    }
+                //    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Playing)
+                //    {
+                //        SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus = ActiveStates.IdlePlay;
+                //        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
+                //    }
+                //    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus == ActiveStates.Playing)
+                //    {
+                //        SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus = ActiveStates.IdlePlay;
+                //        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH3, SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus);
+                //    }
+                //    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus == ActiveStates.Playing)
+                //    {
+                //        SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus = ActiveStates.IdlePlay;
+                //        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH4, SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus);
+                //    }
+                //    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus == ActiveStates.Playing)
+                //    {
+                //        SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus = ActiveStates.IdlePlay;
+                //        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH5, SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus);
+                //    }
+                //    break;
                 case PlaybackStates.PlayingCh1:
-                    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
-                    {
-                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
-                    }
+                    //SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.Playing;
+                    //SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
                     break;
                 case PlaybackStates.PlayingCh2:
-                    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Playing)
-                    {
-                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
-                    }
+                    SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus = ActiveStates.Playing;
+                    SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
                     break;
                 case PlaybackStates.PlayingCh3:
+                    SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus = ActiveStates.Playing;
+                    SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH3, SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus);
                     break;
                 case PlaybackStates.PlayingCh4:
+                    SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus = ActiveStates.Playing;
+                    SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH4, SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus);
                     break;
                 case PlaybackStates.PlayingCh5:
+                    SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus = ActiveStates.Playing;
+                    SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH5, SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus);
                     break;
             }
 
             Console.Write("FT891S_CatManager.currentRadioState.PlaybackState = ");
             Console.WriteLine((int)FT891S_CatManager.currentRadioState.PlaybackState);
         }
-        public void CheckRecordingStatus()
-        {
-            switch (FT891S_CatManager.currentRadioState.RecordingState)
-            {
-                case RecordingStates.Stopped:
-                    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Recording)
-                    {
-                        SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdleRecord;
-                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
-                    }
-                    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Recording)
-                    {
-                        SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus = ActiveStates.IdleRecord;
-                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
-                    }
-                    break;
-                case RecordingStates.RecordingCh1:
-                    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Recording)
-                    {
-                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
-                    }
-                    break;
-                case RecordingStates.RecordingCh2:
-                    if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Recording)
-                    {
-                        SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
-                    }
-                    break;
-                case RecordingStates.RecordingCh3:
-                    break;
-                case RecordingStates.RecordingCh4:
-                    break;
-                case RecordingStates.RecordingCh5:
-                    break;
-            }
+        //public void CheckRecordingStatus()
+        //{
+        //    switch (FT891S_CatManager.currentRadioState.RecordingState)
+        //    {
+        //        case RecordingStates.Stopped:
+        //            if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Recording)
+        //            {
+        //                SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdleRecord;
+        //                SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
+        //            }
+        //            if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Recording)
+        //            {
+        //                SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus = ActiveStates.IdleRecord;
+        //                SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
+        //            }
+        //            break;
+        //        case RecordingStates.RecordingCh1:
+        //            if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Recording)
+        //            {
+        //                SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
+        //            }
+        //            break;
+        //        case RecordingStates.RecordingCh2:
+        //            if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Recording)
+        //            {
+        //                SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH2, SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus);
+        //            }
+        //            break;
+        //        case RecordingStates.RecordingCh3:
+        //            break;
+        //        case RecordingStates.RecordingCh4:
+        //            break;
+        //        case RecordingStates.RecordingCh5:
+        //            break;
+        //    }
 
-            Console.Write("FT891S_CatManager.currentRadioState.RecordingState = ");
-            Console.WriteLine((int)FT891S_CatManager.currentRadioState.RecordingState);
-        }
+        //    Console.Write("FT891S_CatManager.currentRadioState.RecordingState = ");
+        //    Console.WriteLine((int)FT891S_CatManager.currentRadioState.RecordingState);
+        //}
         public void SetSequencerPickerButtonSelection(byte button, ActiveStates activeState)
         {
             switch (button)
