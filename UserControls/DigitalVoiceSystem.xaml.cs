@@ -35,9 +35,14 @@ namespace YAESU_FT_891_Front_End
     }
     public struct SequencerFunctionButtons
     {
-        public const int ToggleRecordLocked = 0;
+        public const int ToggleOverWriteRecordings = 0;
         public const int ToggleRecordToSdCard = 1;
         public const int AddToSequencerListView = 3;
+    }
+    public enum EnableDisableStates
+    {
+        Disabled,
+        Enabled
     }
     public enum ActiveStates
     {
@@ -130,7 +135,7 @@ namespace YAESU_FT_891_Front_End
 
         private List<DigitalVoiceSystemClass> SequencerPickerList = new List<DigitalVoiceSystemClass>
         {
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTransscript="EMPTY HAS FIRMWARE GLITCH", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTransscript="EMPTY STATUS NOT WORK", RecordingTimeSpan=TimeSpan.Zero },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH2, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
@@ -170,6 +175,10 @@ namespace YAESU_FT_891_Front_End
         {
             RefreshSequencePickerListView();
 
+            Init_PlayButtons();
+        }
+        private void Init_PlayButtons()
+        {
             HandlePlayChannelButton(SequencerPickerButtons.PlayRecordCH1, ChannelSlots.CH1);
             HandlePlayChannelButton(SequencerPickerButtons.PlayRecordCH2, ChannelSlots.CH2);
             HandlePlayChannelButton(SequencerPickerButtons.PlayRecordCH3, ChannelSlots.CH3);
@@ -219,7 +228,7 @@ namespace YAESU_FT_891_Front_End
         }
 
         DateTime PlayRecordStartTime = DateTime.MinValue;
-
+        DateTime CH1_PlayStartDateTime = DateTime.MinValue;
         public async void SequencerPickerButtonSelection(byte buttonClicked)
         {
             switch (buttonClicked)
@@ -228,6 +237,9 @@ namespace YAESU_FT_891_Front_End
                     if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.IdlePlay)
                     {
                         SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.Playing;
+
+                        CH1_PlayStartDateTime = DateTime.Now;
+
                         //Go ahead & Play
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH1_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
@@ -470,11 +482,14 @@ namespace YAESU_FT_891_Front_End
 
         public void CheckPlayBackStatus()
         {
-            //if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
-            //{
-            //    SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
-            //    SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
-            //}
+            if ((DateTime.Now - CH1_PlayStartDateTime) >= SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].RecordingTimeSpan)
+            {
+                if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
+                {
+                    SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
+                    SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
+                }
+            }
             if (SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Playing)
             {
                 SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus = ActiveStates.IdlePlay;
@@ -640,6 +655,7 @@ namespace YAESU_FT_891_Front_End
                     break;
             }
         }
+        
         bool PlaySequenceActive = false;
         bool PlayLoopActive = false;
         public void SequencerPlayerButtonSelection(byte buttonClicked)
@@ -700,24 +716,48 @@ namespace YAESU_FT_891_Front_End
                     break;
             }
         }
-        bool RecordLocked = false;
+        public void EnableDisableOverWriteRecordings(ActiveStates activeState)
+        {
+            SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = activeState;
+            SequencerPickerList[SequencerPickerButtons.PlayRecordCH2].ActiveStatus = activeState;
+            SequencerPickerList[SequencerPickerButtons.PlayRecordCH3].ActiveStatus = activeState;
+            SequencerPickerList[SequencerPickerButtons.PlayRecordCH4].ActiveStatus = activeState;
+            SequencerPickerList[SequencerPickerButtons.PlayRecordCH5].ActiveStatus = activeState;
+
+            Init_PlayButtons();
+        }
+        bool OverWriteRecording = false;
         bool RecordSdCard = false;
+        private void SetOverWriteRecording(EnableDisableStates enableDisableState)
+        {
+            if (enableDisableState == EnableDisableStates.Disabled)
+            {
+                OverWriteRecording = false;
+                OverWriteRecordingTextBlock.Foreground = new SolidColorBrush(Colors.White);
+            }
+            else
+            {
+                OverWriteRecording = true;
+                OverWriteRecordingTextBlock.Foreground = new SolidColorBrush(Colors.Red);
+            }
+        }
         public void SequencerFunctionButtonSelection(byte buttonClicked)
         {
             switch (buttonClicked)
             {
-                case SequencerFunctionButtons.ToggleRecordLocked:
-                    if (!(RecordLocked))
+                case SequencerFunctionButtons.ToggleOverWriteRecordings:
+                    if (!(OverWriteRecording))
                     {
-                        RecordLocked = true;
-                        RecordLockedTextBlock.Foreground = new SolidColorBrush(Colors.Red);
+                        SetOverWriteRecording(EnableDisableStates.Enabled);
+
+                        EnableDisableOverWriteRecordings(ActiveStates.IdleRecord);
                     }
                     else
                     {
-                        RecordLocked = false;
-                        RecordLockedTextBlock.Foreground = new SolidColorBrush(Colors.White);
+                        SetOverWriteRecording(EnableDisableStates.Disabled);
+
+                        EnableDisableOverWriteRecordings(ActiveStates.IdlePlay);
                     }
-                    SequencerPickerList[(int)ChannelSlots.CH1].RecordingTimeSpan = TimeSpan.FromSeconds(3);
                     break;
                 case SequencerFunctionButtons.ToggleRecordToSdCard:
                     if (!(RecordSdCard))
