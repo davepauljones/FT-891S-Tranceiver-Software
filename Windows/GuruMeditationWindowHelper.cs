@@ -36,11 +36,11 @@ namespace YAESU_FT_891_Front_End
 
                 case GuruMeditationType.GM_Information_DvsStartRecording:
                     window.Configure(
-                        mode: DialogMode.Information,
+                        mode: DialogMode.Requester,
                         title: "FT-891S - Information",
-                        message: "Pick up the rig microphone and click OK to start recording:",
+                        message: "Pick up the rig microphone and click YES to start recording:",
                         headerCaption: "Digital Voice System",
-                        icon: FontAwesome.WPF.FontAwesomeIcon.Info,
+                        icon: FontAwesome.WPF.FontAwesomeIcon.Microphone,
                         defaultInput: "");
                     break;
 
