@@ -133,13 +133,7 @@ namespace YAESU_FT_891_Front_End
     }
     public partial class DigitalVoiceSystem : UserControl
     {
-        public CWDecoderEngine decoder;
-
-        private readonly DispatcherTimer uiTelemetryTimer;
-        private double latestPower;
-        private bool hasPendingPower;
-        private CWDecoderDiagnostic latestDiagnostic;
-        private bool hasPendingDiagnostic;
+        DispatcherTimer dispatcherTimer;
 
         private MainWindow mainWindow;
 
@@ -166,14 +160,57 @@ namespace YAESU_FT_891_Front_End
         {
             InitializeComponent();
 
-            //uiTelemetryTimer = new DispatcherTimer(DispatcherPriority.Background)
-            //{
-            //    Interval = TimeSpan.FromMilliseconds(60)
-            //};
-            //uiTelemetryTimer.Tick += UiTelemetryTimer_Tick;
-            //uiTelemetryTimer.Start();
+            Init_QMB_DispatcherTimer();
         }
 
+        private void Init_QMB_DispatcherTimer()
+        {
+            dispatcherTimer = new DispatcherTimer { Interval = new TimeSpan(0, 0, 0, 5) };
+            dispatcherTimer.Tick += OnDispatcherTimer;
+
+            dispatcherTimer.Stop();
+        }
+        private void OnDispatcherTimer(object sender, EventArgs e)
+        {
+            Console.WriteLine("Dispatcher Timer Has Run!");
+            //NextQuickMemoryBank();
+        }
+        public void SwitchOffSequencePlayerDispatcherTimer()
+        {
+            if (dispatcherTimer.IsEnabled)
+            {
+                dispatcherTimer.Stop();
+                mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
+            }
+        }
+        public void ToggleSequencePlayerDispatcherTimer()
+        {
+            if (dispatcherTimer.IsEnabled)
+            {
+                dispatcherTimer.Stop();
+                mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
+                mainWindow.PlayStopButtonBorder.ToolTip = "Start Sequence Player";
+            }
+            else
+            {
+                dispatcherTimer.Start();
+                mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Pause;
+                mainWindow.PlayStopButtonBorder.ToolTip = "Pause Sequence Player";
+            }
+        }
+        //private void ActivateAndScheduleCurrent()
+        //{
+        //    var current = _items[_currentIndex];
+        //    ItemActivated?.Invoke(current);
+
+        //    // Guard against non-positive durations
+        //    var delay = current.Duration <= TimeSpan.Zero
+        //        ? TimeSpan.FromMilliseconds(1)
+        //        : current.Duration;
+
+        //    _timer.Interval = delay;
+        //    _timer.Start();
+        //}
         public void SetMainWindow(MainWindow mainWindow)
         {
             this.mainWindow = mainWindow;
