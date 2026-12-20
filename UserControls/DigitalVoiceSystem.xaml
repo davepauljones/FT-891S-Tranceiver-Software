@@ -65,29 +65,29 @@
                 <Border Canvas.Left="268" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
                     <Canvas Width="52" Height="126" VerticalAlignment="Top">
 
-                        <Border x:Name="SequencePickerPlayButton1Border" Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH1" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Copy Selected Sequence To Player" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome x:Name="SequencePickerPlayButton1FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
+                                <fa:FontAwesome x:Name="SequencePickerButton1FontAwesomee" Icon="AngleDoubleRight" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="24" Margin="1,-2,0,0"/>
                             </Grid>
                         </Border>
-                        <Border x:Name="SequencePickerPlayButton2Border" Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH2" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Edit Selected Transscript" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome x:Name="SequencePickerPlayButton2FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
+                                <fa:FontAwesome x:Name="SequencePickerButton2FontAwesomee" Icon="Comment" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border x:Name="SequencePickerPlayButton3Border" Tag="2" Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH3" Margin="1,0,1,0" BorderThickness="0" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border  Tag="2" Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="" Margin="1,0,1,0" BorderThickness="0" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome x:Name="SequencePickerPlayButton3FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
+                                <fa:FontAwesome x:Name="SequencePickerButton3FontAwesomee" Icon="None" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border x:Name="SequencePickerPlayButton4Border" Tag="3" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH4" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border  Tag="3" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome x:Name="SequencePickerPlayButton4FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
+                                <fa:FontAwesome x:Name="SequencePickerButton4FontAwesomee" Icon="None" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border x:Name="SequencePickerPlayButton5Border" Tag="4" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Play Back CH5" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border  Tag="4" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome x:Name="SequencePickerPlayButton5FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
+                                <fa:FontAwesome x:Name="SequencePickerButton5FontAwesomee" Icon="None" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
 
@@ -184,51 +184,90 @@
 
             <Border Canvas.Left="-1" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="20" CornerRadius="0,0,0,24" BorderThickness="0"/>
 
-            <Border Tag="0" Canvas.Left="20" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Enable Over Write Recording" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+            <Border x:Name="SequencePickerPlayButton1Border" Tag="0" Canvas.Left="20" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back CH1" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButton1FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="CH 1" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="SequencePickerPlayButton2Border" Tag="1" Canvas.Left="55" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back CH2" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButton2FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="CH 2" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="SequencePickerPlayButton3Border" Tag="2" Canvas.Left="90" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back CH3" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButton3FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="CH 3" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="SequencePickerPlayButton4Border" Tag="3" Canvas.Left="125" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back CH4" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButton4FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="CH 4" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="SequencePickerPlayButton5Border" Tag="4" Canvas.Left="160" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back CH5" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButton5FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="CH 5" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+
+            <Border Canvas.Left="195" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="6" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome Icon="None" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="SequencePickerPlayButtonSD1Border" Tag="5" Canvas.Left="202" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back SD1" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButtonSD1FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="SD 1" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="SequencePickerPlayButtonSD2Border" Tag="6" Canvas.Left="237" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back SD2" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButtonSD2FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="SD 2" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="SequencePickerPlayButtonSD3Border" Tag="7" Canvas.Left="272" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back SD3" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButtonSD3FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="SD 3" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="SequencePickerPlayButtonSD4Border" Tag="8" Canvas.Left="307" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back SD4" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButtonSD4FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="SD 4" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="SequencePickerPlayButtonSD5Border" Tag="9" Canvas.Left="342" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Play Back SD5" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+                <StackPanel Orientation="Vertical">
+                    <fa:FontAwesome x:Name="SequencePickerPlayButtonSD5FontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="12"/>
+                    <TextBlock Text="SD 5" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Margin="0,-3,0,0" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Tag="10" Canvas.Left="377" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="80" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
                     <TextBlock x:Name="OverWriteRecordingTextBlock" Text="OVER WRITE" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="RECORDING" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="1" Canvas.Left="97" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" ToolTip="Enable Recording To SC Card" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+            <Border Tag="11" Canvas.Left="458" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="80" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock x:Name="RecordSdCardTextBlock" Text="RECORD" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock x:Name="RecordSdCardTextBlock" Text="RECORD TO" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
                     <TextBlock Text="SD CARD" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="2" Canvas.Left="174" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="93" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+            <Border Tag="12" Canvas.Left="539" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="80" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
-                </StackPanel>
-            </Border>
-            <Border Tag="3" Canvas.Left="268" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="52" ToolTip="Copy Selected Item From Picker To Player" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
-                <Grid>
-                    <fa:FontAwesome Icon="AngleDoubleRight" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="24" Margin="1,-2,0,0"/>
-                </Grid>
-            </Border>
-            <Border Tag="4" Canvas.Left="321" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
-                <StackPanel Orientation="Vertical">
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
-                </StackPanel>
-            </Border>
-            <Border Tag="5" Canvas.Left="398" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
-                <StackPanel Orientation="Vertical">
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
-                </StackPanel>
-            </Border>
-            <Border Tag="6" Canvas.Left="475" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
-                <StackPanel Orientation="Vertical">
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
-                </StackPanel>
-            </Border>
-            <Border Tag="7" Canvas.Left="552" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="67" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
-                <StackPanel Orientation="Vertical">
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="RESET ALL" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="TO DEFAULT" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
 
