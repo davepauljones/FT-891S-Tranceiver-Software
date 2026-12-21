@@ -75,9 +75,9 @@
                                 <fa:FontAwesome x:Name="SequencePickerButton2FontAwesomee" Icon="Comment" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border  Tag="2" Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="" Margin="1,0,1,0" BorderThickness="0" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
+                        <Border  Tag="2" Canvas.Left="0" Canvas.Top="51" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Edit Selected Duration" Margin="1,0,1,0" BorderThickness="0" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome x:Name="SequencePickerButton3FontAwesomee" Icon="None" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
+                                <fa:FontAwesome x:Name="SequencePickerButton3FontAwesomee" Icon="ClockOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>
                         </Border>
                         <Border  Tag="3" Canvas.Left="0" Canvas.Top="75" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="" MouseLeftButtonDown="SequencerPickerButtons_MouseLeftButtonDown">
@@ -166,7 +166,7 @@
                                 <fa:FontAwesome x:Name="PlayStopButtonIconFontAwesome" Icon="Play" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}" FontSize="16"/>
                             </Grid>
                         </Border>
-                        <Border Tag="4" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
+                        <Border Tag="4" Canvas.Left="0" Canvas.Top="100" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Loop Sequence" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome x:Name="PlayLoopButtonIconFontAwesome" Icon="Retweet" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>

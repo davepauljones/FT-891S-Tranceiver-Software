@@ -5,6 +5,7 @@ namespace YAESU_FT_891_Front_End
     public enum GuruMeditationType
     {
         GM_Input_DvsRecordingTranscriptName,
+        GM_Input_DvsRecordingDuration,
         GM_Information_DvsStartRecording,
         GM_Information_DvsRecordingComplete
     }
@@ -32,6 +33,16 @@ namespace YAESU_FT_891_Front_End
                         headerCaption: "Digital Voice System",
                         icon: FontAwesome.WPF.FontAwesomeIcon.KeyboardOutline,
                         defaultInput: "CQ CQ This is G7UIV");
+                    break;
+
+                case GuruMeditationType.GM_Input_DvsRecordingDuration:
+                    window.Configure(
+                        mode: DialogMode.Input,
+                        title: "FT-891S - Requires Input",
+                        message: "Please enter a Duration:",
+                        headerCaption: "Digital Voice System",
+                        icon: FontAwesome.WPF.FontAwesomeIcon.KeyboardOutline,
+                        defaultInput: "10");
                     break;
 
                 case GuruMeditationType.GM_Information_DvsStartRecording:

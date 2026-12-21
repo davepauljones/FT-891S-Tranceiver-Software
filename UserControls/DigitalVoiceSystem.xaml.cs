@@ -21,7 +21,7 @@ namespace YAESU_FT_891_Front_End
     {
         public const int AddToSequencerListView = 0;
         public const int EditTransscript = 1;
-        public const int Spare1 = 2;
+        public const int EditDuration = 2;
         public const int Spare2 = 3;
         public const int Spare3 = 4;
     }
@@ -125,7 +125,7 @@ namespace YAESU_FT_891_Front_End
     {
         public SequenceTypes SequenceType { get; set; }
         public ChannelSlots ChannelSlot { get; set; }
-        public String RecordTransscript { get; set; }
+        public String RecordTranscript { get; set; }
         public TimeSpan RecordingTimeSpan { get; set; } = TimeSpan.Zero;
         public DateTime LastPlayingDateTime { get; set; } = DateTime.MinValue;
         public ActiveStates ActiveStatus { get; set; } = ActiveStates.IdleRecord;
@@ -133,84 +133,152 @@ namespace YAESU_FT_891_Front_End
     }
     public partial class DigitalVoiceSystem : UserControl
     {
-        DispatcherTimer dispatcherTimer;
+        DispatcherTimer SequencePlayerDispatcherTimer;
 
         private MainWindow mainWindow;
+        private int SequencePlayerCurrentIndex = -1;
 
         private List<DigitalVoiceSystemClass> SequencerPickerList = new List<DigitalVoiceSystemClass>
         {
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTransscript="EMPTY STATUS NOT WORK", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH2, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH5, RecordTransscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="1s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(1) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="2s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="3s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="4s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(4) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTransscript="5s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(5) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD1, RecordTransscript="CQ CQ THIS IS G7UIV", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD2, RecordTransscript="CQ DX CQ DX QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD3, RecordTransscript="G7UIV LISTENING QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD4, RecordTransscript="CQ CQ G7UIV LISTENING", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD5, RecordTransscript="G7UIV CALLING CQ PHONETIC", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH1, RecordTranscript="EMPTY STATUS NOT WORK", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH2, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH5, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="1s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(1) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="2s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="3s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="4s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(4) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="5s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(5) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD1, RecordTranscript="CQ CQ THIS IS G7UIV", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD2, RecordTranscript="CQ DX CQ DX QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD3, RecordTranscript="G7UIV LISTENING QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD4, RecordTranscript="CQ CQ G7UIV LISTENING", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD5, RecordTranscript="G7UIV CALLING CQ PHONETIC", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
         };
         private List<DigitalVoiceSystemClass> SequencerPlayerList = new List<DigitalVoiceSystemClass>();
         public DigitalVoiceSystem()
         {
             InitializeComponent();
 
-            Init_QMB_DispatcherTimer();
+            Init_SequencePlayerDispatcherTimer();
         }
 
-        private void Init_QMB_DispatcherTimer()
+        private void Init_SequencePlayerDispatcherTimer()
         {
-            dispatcherTimer = new DispatcherTimer { Interval = new TimeSpan(0, 0, 0, 5) };
-            dispatcherTimer.Tick += OnDispatcherTimer;
+            SequencePlayerDispatcherTimer = new DispatcherTimer { Interval = new TimeSpan(0, 0, 0, 1) };
+            SequencePlayerDispatcherTimer.Tick += OnSequencePlayerDispatcherTimer;
 
-            dispatcherTimer.Stop();
+            SequencePlayerDispatcherTimer.Stop();
         }
-        private void OnDispatcherTimer(object sender, EventArgs e)
+        private void OnSequencePlayerDispatcherTimer(object sender, EventArgs e)
         {
             Console.WriteLine("Dispatcher Timer Has Run!");
-            //NextQuickMemoryBank();
+            ActivateAndScheduleCurrentSequencePlayerItem();
         }
-        public void SwitchOffSequencePlayerDispatcherTimer()
-        {
-            if (dispatcherTimer.IsEnabled)
-            {
-                dispatcherTimer.Stop();
-                mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
-            }
-        }
-        public void ToggleSequencePlayerDispatcherTimer()
-        {
-            if (dispatcherTimer.IsEnabled)
-            {
-                dispatcherTimer.Stop();
-                mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
-                mainWindow.PlayStopButtonBorder.ToolTip = "Start Sequence Player";
-            }
-            else
-            {
-                dispatcherTimer.Start();
-                mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Pause;
-                mainWindow.PlayStopButtonBorder.ToolTip = "Pause Sequence Player";
-            }
-        }
-        //private void ActivateAndScheduleCurrent()
+        //public void SwitchOffSequencePlayerDispatcherTimer()
         //{
-        //    var current = _items[_currentIndex];
-        //    ItemActivated?.Invoke(current);
-
-        //    // Guard against non-positive durations
-        //    var delay = current.Duration <= TimeSpan.Zero
-        //        ? TimeSpan.FromMilliseconds(1)
-        //        : current.Duration;
-
-        //    _timer.Interval = delay;
-        //    _timer.Start();
+        //    if (SequencePlayerDispatcherTimer.IsEnabled)
+        //    {
+        //        SequencePlayerDispatcherTimer.Stop();
+        //        mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
+        //    }
         //}
+        //public void ToggleSequencePlayerDispatcherTimer()
+        //{
+        //    if (SequencePlayerDispatcherTimer.IsEnabled)
+        //    {
+        //        SequencePlayerDispatcherTimer.Stop();
+        //        mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
+        //        mainWindow.PlayStopButtonBorder.ToolTip = "Start Sequence Player";
+        //        PlayStopButtonIconFontAwesome.Foreground = new SolidColorBrush(Colors.Red);
+        //    }
+        //    else
+        //    {
+        //        SequencePlayerDispatcherTimer.Start();
+        //        mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Pause;
+        //        mainWindow.PlayStopButtonBorder.ToolTip = "Pause Sequence Player";
+        //        PlayStopButtonIconFontAwesome.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
+        //    }
+        //}
+        private async void ActivateAndScheduleCurrentSequencePlayerItem()
+        {
+            if (SequencerPlayerList == null || SequencePlayerCurrentIndex < 0 || SequencePlayerCurrentIndex >= SequencerPlayerList.Count)
+            {
+                if (PlayLoopActive)
+                {
+                    await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
+
+                    SequencePlayerDispatcherTimer.Stop();
+                    SequencePlayerDispatcherTimer.Interval = TimeSpan.FromSeconds(1);
+                    SequencePlayerDispatcherTimer.Start();
+
+                    PlayStopButtonBorder.ToolTip = "Pause Sequence Player";
+                    PlayStopButtonIconFontAwesome.Foreground = new SolidColorBrush(Colors.Red);   
+                }
+                else
+                {
+                    await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
+
+                    SequencePlayerDispatcherTimer.Stop();
+
+                    PlayStopButtonBorder.ToolTip = "Start Sequence Player";
+                    PlayStopButtonIconFontAwesome.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
+                }
+
+                SequencePlayerCurrentIndex = 0;
+
+                return;
+            }
+
+            var current = SequencerPlayerList[SequencePlayerCurrentIndex];
+
+            SequencerPlayerListView.SelectedIndex = SequencePlayerCurrentIndex;
+            //ItemActivated?.Invoke(current);
+
+            // Guard against non-positive durations
+            var delay = current.RecordingTimeSpan <= TimeSpan.Zero ? TimeSpan.FromMilliseconds(1) : current.RecordingTimeSpan;
+
+            SequencePlayerDispatcherTimer.Stop();
+            SequencePlayerDispatcherTimer.Interval = delay;
+            SequencePlayerDispatcherTimer.Start();
+
+            Console.WriteLine("ActivateAndScheduleCurrentSequencePlayerItem");
+            Console.Write("CHANNEL SLOT ");
+            Console.Write(current.ChannelSlot.ToString());
+            Console.Write(", Transcript = ");
+            Console.Write(current.RecordTranscript  );
+            Console.Write(", RecordingTimeSpan = ");
+            Console.WriteLine(current.RecordingTimeSpan);
+
+            await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
+
+            switch (current.ChannelSlot)
+            {
+                case ChannelSlots.CH1:
+                    //Go ahead & Play
+                    await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH1_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    break;
+                case ChannelSlots.CH2:
+                    //Go ahead & Play
+                    await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH2_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    break;
+                case ChannelSlots.CH3:
+                    //Go ahead & Play
+                    await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH3_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    break;
+                case ChannelSlots.CH4:
+                    //Go ahead & Play
+                    await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH4_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    break;
+                case ChannelSlots.CH5:
+                    //Go ahead & Play
+                    await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH5_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    break;
+            }
+
+            SequencePlayerCurrentIndex++;
+        }
         public void SetMainWindow(MainWindow mainWindow)
         {
             this.mainWindow = mainWindow;
@@ -267,11 +335,6 @@ namespace YAESU_FT_891_Front_End
             }
         }
 
-        private void UiTelemetryTimer_Tick(object sender, EventArgs e)
-        {
-
-        }
-
         public async Task<bool> CheckPlaybackSlotAsync(PlayBack startCmd, PlayBack stopCmd, string expectedStatus, CancellationToken cancellationToken = default)
         {
             var cat = mainWindow._catManager;
@@ -310,7 +373,7 @@ namespace YAESU_FT_891_Front_End
                         var newItem = new DigitalVoiceSystemClass
                         {
                             ChannelSlot = SequencerPickerList[SequencerPickerListView.SelectedIndex].ChannelSlot,
-                            RecordTransscript = SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordTransscript,
+                            RecordTranscript = SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordTranscript,
                             RecordingTimeSpan = SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordingTimeSpan
                         };
 
@@ -319,14 +382,26 @@ namespace YAESU_FT_891_Front_End
                     }
                     break;
                 case SequencerPickerButtons.EditTransscript:
-                    DialogCompletedEventArgs dcea = mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Input_DvsRecordingTranscriptName);
+                    DialogCompletedEventArgs dcea_TransscriptName = mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Input_DvsRecordingTranscriptName);
 
-                    if (dcea?.Decision == DialogDecision.Primary)
+                    if (dcea_TransscriptName?.Decision == DialogDecision.Primary)
                     {
-                        SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordTransscript = dcea.InputValue;
+                        SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordTranscript = dcea_TransscriptName.InputValue;
                     }
                     else
-                        SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordTransscript = "UNNAMED";
+                        SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordTranscript = "UNNAMED";
+
+                    RefreshSequencePickerListView();
+                    break;
+                case SequencerPickerButtons.EditDuration:
+                    DialogCompletedEventArgs dcea_Duration = mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Input_DvsRecordingDuration);
+
+                    if (dcea_Duration?.Decision == DialogDecision.Primary)
+                    {
+                        SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordingTimeSpan = TimeSpan.FromSeconds(Convert.ToInt16(dcea_Duration.InputValue));
+                    }
+                    else
+                        SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordingTimeSpan = SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordingTimeSpan;
 
                     RefreshSequencePickerListView();
                     break;
@@ -575,7 +650,6 @@ namespace YAESU_FT_891_Front_End
             }
         }
         
-        bool PlaySequenceActive = false;
         bool PlayLoopActive = false;
         public void SequencerPlayerButtonSelection(byte buttonClicked)
         {
@@ -596,29 +670,22 @@ namespace YAESU_FT_891_Front_End
                     SequencerPlayerList.Clear();
                     break;
                 case SequencerPlayerButtons.PlayStopSequence:
-                    //if (dispatcherTimer.IsEnabled)
-                    //{
-                    //    dispatcherTimer.Stop();
-                    //    mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
-                    //    mainWindow.PlayStopButtonBorder.ToolTip = "Start Scanning The QMB";
-                    //}
-                    //else
-                    //{
-                    //    dispatcherTimer.Start();
-                    //    mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Pause;
-                    //    mainWindow.PlayStopButtonBorder.ToolTip = "Pause Scanning The QMB";
-                    //}
-                    if (!(PlaySequenceActive))
+                    if (SequencePlayerDispatcherTimer.IsEnabled)
                     {
-                        PlaySequenceActive = true;
-                        PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
-                        PlayStopButtonIconFontAwesome.Foreground = new SolidColorBrush(Colors.Red);
+                        SequencePlayerDispatcherTimer.Stop();
+                        PlayStopButtonBorder.ToolTip = "Start Sequence Player";
+                        PlayStopButtonIconFontAwesome.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
                     }
                     else
                     {
-                        PlaySequenceActive = false;
-                        PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Pause;
-                        PlayStopButtonIconFontAwesome.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
+                        SequencePlayerDispatcherTimer.Stop();
+                        SequencePlayerDispatcherTimer.Interval = TimeSpan.FromSeconds(1);
+                        SequencePlayerDispatcherTimer.Start();
+                        
+                        PlayStopButtonBorder.ToolTip = "Pause Sequence Player";
+                        PlayStopButtonIconFontAwesome.Foreground = new SolidColorBrush(Colors.Red);
+
+                        SequencePlayerCurrentIndex = 0;
                     }
                     break;
                 case SequencerPlayerButtons.PlayLoop:
@@ -704,10 +771,10 @@ namespace YAESU_FT_891_Front_End
 
                         if (dcea?.Decision == DialogDecision.Primary)
                         {
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].RecordTransscript = dcea.InputValue;
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].RecordTranscript = dcea.InputValue;
                         }
                         else
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].RecordTransscript = "UNNAMED";
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].RecordTranscript = "UNNAMED";
 
                         RefreshSequencePickerListView();
                     }
@@ -753,10 +820,10 @@ namespace YAESU_FT_891_Front_End
 
                         if (dcea?.Decision == DialogDecision.Primary)
                         {
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].RecordTransscript = dcea.InputValue;
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].RecordTranscript = dcea.InputValue;
                         }
                         else
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].RecordTransscript = "UNNAMED";
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].RecordTranscript = "UNNAMED";
 
                         RefreshSequencePickerListView();
                     }
@@ -802,10 +869,10 @@ namespace YAESU_FT_891_Front_End
 
                         if (dcea?.Decision == DialogDecision.Primary)
                         {
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH3].RecordTransscript = dcea.InputValue;
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH3].RecordTranscript = dcea.InputValue;
                         }
                         else
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH3].RecordTransscript = "UNNAMED";
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH3].RecordTranscript = "UNNAMED";
 
                         RefreshSequencePickerListView();
                     }
@@ -851,10 +918,10 @@ namespace YAESU_FT_891_Front_End
 
                         if (dcea?.Decision == DialogDecision.Primary)
                         {
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH4].RecordTransscript = dcea.InputValue;
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH4].RecordTranscript = dcea.InputValue;
                         }
                         else
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH4].RecordTransscript = "UNNAMED";
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH4].RecordTranscript = "UNNAMED";
 
                         RefreshSequencePickerListView();
                     }
@@ -900,10 +967,10 @@ namespace YAESU_FT_891_Front_End
 
                         if (dcea?.Decision == DialogDecision.Primary)
                         {
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].RecordTransscript = dcea.InputValue;
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].RecordTranscript = dcea.InputValue;
                         }
                         else
-                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].RecordTransscript = "UNNAMED";
+                            SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].RecordTranscript = "UNNAMED";
 
                         RefreshSequencePickerListView();
                     }
@@ -992,7 +1059,7 @@ namespace YAESU_FT_891_Front_End
                 borderBrush: borderBrush);
 
             Border recordedTranscriptBorder = CreateCellBorder(
-                CreateValueLabel(newItem.RecordTransscript),
+                CreateValueLabel(newItem.RecordTranscript),
                 width: 176,
                 thickness: new Thickness(0, 1, 1, 1), // avoids double vertical line next to first cell
                 borderBrush: borderBrush);
