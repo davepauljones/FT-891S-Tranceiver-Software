@@ -257,6 +257,9 @@ namespace YAESU_FT_891_Front_End
 
             guruMeditationHelper = new GuruMeditationWindowHelper(this);
 
+            PlaySequenceBorder.Opacity = 0.2;
+            LoopSequenceBorder.Opacity = 0.2;
+
             if (FT891S_CatManager.currentRadioState.DeveloperMode == (int)DeveloperModes.DeveloperMode_ON)
             {
                 //Speech Recognition   
@@ -2377,5 +2380,14 @@ namespace YAESU_FT_891_Front_End
             }
         }
 
+        private void PlayToggleBorder_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DigitalVoiceSystemUserControl.PlayStopSequenceToggle();
+        }
+
+        private void LoopToggleBorder_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DigitalVoiceSystemUserControl.LoopSequenceToggle();
+        }
     }
 }

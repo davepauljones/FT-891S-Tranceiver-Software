@@ -478,6 +478,13 @@
                                 <Label x:Name="FunctionModeLabel" Content="LEVEL" FontFamily="Consolas" Foreground="Orange" Padding="0" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalAlignment="Top" VerticalContentAlignment="Top" Margin="0,-1,0,0"/>
                             </Border>
 
+                            <Border x:Name="PlaySequenceBorder" Canvas.Left="569" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="34" Background="Beige" IsHitTestVisible="True" Panel.ZIndex="1" MouseLeftButtonDown="PlayToggleBorder_MouseLeftButtonDown">
+                                <Label Content="PLAY" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Width="30" Foreground="Black"/>
+                            </Border>
+                            <Border x:Name="LoopSequenceBorder" Canvas.Left="605" Canvas.Top="57" Style="{StaticResource DisplayThreeCharSmallBorderStyle}" Width="34" Background="Beige" IsHitTestVisible="True" Panel.ZIndex="1" MouseLeftButtonDown="LoopToggleBorder_MouseLeftButtonDown">
+                                <Label Content="LOOP" Style="{StaticResource DisplayThreeCharSmallLabelStyle}" Width="30" Foreground="Black"/>
+                            </Border>
+
                             <Border Canvas.Left="230" Canvas.Top="2" Style="{StaticResource DisplayThreeCharBorderStyle}" Background="DarkGoldenrod" MouseLeftButtonDown="StepBorder_MouseLeftButtonDown" IsHitTestVisible="True">
                                 <Label Content="STEP" Style="{StaticResource DisplayThreeCharLabelStyle}" />
                             </Border>

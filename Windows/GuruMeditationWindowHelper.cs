@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace YAESU_FT_891_Front_End
 {
@@ -21,6 +22,13 @@ namespace YAESU_FT_891_Front_End
 
         public DialogCompletedEventArgs ShowGuruMeditation(GuruMeditationType guruMeditationType)
         {
+            return ShowGuruMeditation<string>(guruMeditationType, null);
+        }
+
+        public DialogCompletedEventArgs ShowGuruMeditation<T>(
+            GuruMeditationType guruMeditationType,
+            T existingValue)
+        {
             var window = new GuruMeditationWindow(mainWindow);
 
             switch (guruMeditationType)
@@ -32,17 +40,17 @@ namespace YAESU_FT_891_Front_End
                         message: "Please enter a transcript name:",
                         headerCaption: "Digital Voice System",
                         icon: FontAwesome.WPF.FontAwesomeIcon.KeyboardOutline,
-                        defaultInput: "CQ CQ This is G7UIV");
+                        defaultInput: ResolveDefaultInput(existingValue, "CQ CQ This is G7UIV"));
                     break;
 
                 case GuruMeditationType.GM_Input_DvsRecordingDuration:
                     window.Configure(
                         mode: DialogMode.Input,
                         title: "FT-891S - Requires Input",
-                        message: "Please enter a Duration:",
+                        message: "Please enter a duration (seconds):",
                         headerCaption: "Digital Voice System",
                         icon: FontAwesome.WPF.FontAwesomeIcon.KeyboardOutline,
-                        defaultInput: "10");
+                        defaultInput: ResolveDurationSeconds(existingValue, "10"));
                     break;
 
                 case GuruMeditationType.GM_Information_DvsStartRecording:
@@ -74,6 +82,29 @@ namespace YAESU_FT_891_Front_End
             var args = new DialogCompletedEventArgs(window.ResultDecision, window.ResultInputValue);
             ActionGuruMeditation(guruMeditationType, args);
             return args;
+        }
+
+        private static string ResolveDefaultInput<T>(T existingValue, string fallback)
+        {
+            if (existingValue == null)
+                return fallback;
+
+            var text = existingValue.ToString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text;
+        }
+        private static string ResolveDurationSeconds<T>(T existingValue, string fallback)
+        {
+            if (existingValue == null)
+                return fallback;
+
+            if (existingValue is TimeSpan ts)
+                return ((int)Math.Round(ts.TotalSeconds)).ToString(CultureInfo.InvariantCulture);
+
+            if (existingValue is IFormattable formattable)
+                return formattable.ToString(null, CultureInfo.InvariantCulture);
+
+            var text = existingValue.ToString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text;
         }
 
         public void ActionGuruMeditation(GuruMeditationType guruMeditationType, DialogCompletedEventArgs e = null)
