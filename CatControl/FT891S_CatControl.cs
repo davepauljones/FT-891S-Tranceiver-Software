@@ -107,6 +107,17 @@ namespace FT891S_CatControl
         public DigitalVoiceSystemClass DVS_CH4_Definition { get; set; }
         public DigitalVoiceSystemClass DVS_CH5_Definition { get; set; }
 
+        public DigitalVoiceSystemClass DVS_Play_POS0_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS1_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS2_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS3_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS4_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS5_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS6_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS7_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS8_Definition { get; set; }
+        public DigitalVoiceSystemClass DVS_Play_POS9_Definition { get; set; }
+
         public RecordingStates RecordingState { get; set; }
         public PlaybackStates PlaybackState { get; set; }
     }

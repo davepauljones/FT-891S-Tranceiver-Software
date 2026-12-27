@@ -151,12 +151,12 @@
                                 <fa:FontAwesome x:Name="PlayBackSpeedFontAwesome" Icon="ClockOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>
                         </Border>
-                        <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Remove Sequence From Player" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
+                        <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Empty Sequence From Player" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome Icon="MinusSquareOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>
                         </Border>
-                        <Border Tag="2" Canvas.Left="0" Canvas.Top="50" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Remove All Sequences" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
+                        <Border Tag="2" Canvas.Left="0" Canvas.Top="50" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Empty All Sequences" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
                                 <fa:FontAwesome Icon="SquareOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>

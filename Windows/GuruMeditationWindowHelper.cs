@@ -8,7 +8,8 @@ namespace YAESU_FT_891_Front_End
         GM_Input_DvsRecordingTranscriptName,
         GM_Input_DvsRecordingDuration,
         GM_Information_DvsStartRecording,
-        GM_Information_DvsRecordingComplete
+        GM_Information_DvsRecordingComplete,
+        GM_Request_DvsPlayerClear
     }
 
     public class GuruMeditationWindowHelper
@@ -72,6 +73,15 @@ namespace YAESU_FT_891_Front_End
                         icon: FontAwesome.WPF.FontAwesomeIcon.Info,
                         defaultInput: "");
                     break;
+                case GuruMeditationType.GM_Request_DvsPlayerClear:
+                    window.Configure(
+                        mode: DialogMode.Requester,
+                        title: "FT-891S - Requester",
+                        message: "Clear Player List:",
+                        headerCaption: "Digital Voice System",
+                        icon: FontAwesome.WPF.FontAwesomeIcon.Warning,
+                        defaultInput: "");
+                    break;
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(guruMeditationType), guruMeditationType, null);
@@ -127,6 +137,9 @@ namespace YAESU_FT_891_Front_End
                     break;
 
                 case GuruMeditationType.GM_Information_DvsRecordingComplete:
+                    // TODO: Any post-acknowledgement cleanup
+                    break;
+                case GuruMeditationType.GM_Request_DvsPlayerClear:
                     // TODO: Any post-acknowledgement cleanup
                     break;
             }

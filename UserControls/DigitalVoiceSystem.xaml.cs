@@ -81,6 +81,20 @@ namespace YAESU_FT_891_Front_End
         SD4,
         SD5
     }
+    public enum PlaySlots
+    {
+        PS0,
+        PS1,
+        PS2,
+        PS3,
+        PS4,
+        PS5,
+        PS6,
+        PS7,
+        PS8,
+        PS9,
+        Empty
+    }
     public enum RecordingStates
     {
         Stopped,
@@ -146,6 +160,7 @@ namespace YAESU_FT_891_Front_End
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH3, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH4, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.CH5, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="1s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(1) },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="2s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.TS0, RecordTranscript="3s Time Span", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
@@ -155,9 +170,21 @@ namespace YAESU_FT_891_Front_End
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD2, RecordTranscript="CQ DX CQ DX QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD3, RecordTranscript="G7UIV LISTENING QRZ", RecordingTimeSpan=TimeSpan.FromSeconds(2) },
             new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD4, RecordTranscript="CQ CQ G7UIV LISTENING", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
-            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD5, RecordTranscript="G7UIV CALLING CQ PHONETIC", RecordingTimeSpan=TimeSpan.FromSeconds(3) },
+            new DigitalVoiceSystemClass{ ChannelSlot=ChannelSlots.SD5, RecordTranscript="G7UIV CALLING CQ PHONETIC", RecordingTimeSpan=TimeSpan.FromSeconds(3) }
         };
-        private List<DigitalVoiceSystemClass> SequencerPlayerList = new List<DigitalVoiceSystemClass>();
+        private List<DigitalVoiceSystemClass> SequencerPlayerList = new List<DigitalVoiceSystemClass>
+        {
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS0, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS1, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS2, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS3, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS4, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS5, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS6, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS7, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS8, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero },
+            new DigitalVoiceSystemClass{ ChannelSlot=(ChannelSlots)PlaySlots.PS9, RecordTranscript="EMPTY", RecordingTimeSpan=TimeSpan.Zero }
+        };
         public DigitalVoiceSystem()
         {
             InitializeComponent();
@@ -177,31 +204,7 @@ namespace YAESU_FT_891_Front_End
             Console.WriteLine("Dispatcher Timer Has Run!");
             ActivateAndScheduleCurrentSequencePlayerItem();
         }
-        //public void SwitchOffSequencePlayerDispatcherTimer()
-        //{
-        //    if (SequencePlayerDispatcherTimer.IsEnabled)
-        //    {
-        //        SequencePlayerDispatcherTimer.Stop();
-        //        mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
-        //    }
-        //}
-        //public void ToggleSequencePlayerDispatcherTimer()
-        //{
-        //    if (SequencePlayerDispatcherTimer.IsEnabled)
-        //    {
-        //        SequencePlayerDispatcherTimer.Stop();
-        //        mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Play;
-        //        mainWindow.PlayStopButtonBorder.ToolTip = "Start Sequence Player";
-        //        PlayStopButtonIconFontAwesome.Foreground = new SolidColorBrush(Colors.Red);
-        //    }
-        //    else
-        //    {
-        //        SequencePlayerDispatcherTimer.Start();
-        //        mainWindow.PlayStopButtonIconFontAwesome.Icon = FontAwesome.WPF.FontAwesomeIcon.Pause;
-        //        mainWindow.PlayStopButtonBorder.ToolTip = "Pause Sequence Player";
-        //        PlayStopButtonIconFontAwesome.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
-        //    }
-        //}
+       
         private async void ActivateAndScheduleCurrentSequencePlayerItem()
         {
             if (SequencerPlayerList == null || SequencePlayerCurrentIndex < 0 || SequencePlayerCurrentIndex >= SequencerPlayerList.Count)
@@ -237,6 +240,13 @@ namespace YAESU_FT_891_Front_End
             var current = SequencerPlayerList[SequencePlayerCurrentIndex];
 
             SequencerPlayerListView.SelectedIndex = SequencePlayerCurrentIndex;
+
+            if (SequencerPlayerListView.SelectedItem != null)
+            {
+                SequencerPlayerListView.UpdateLayout();
+                SequencerPlayerListView.ScrollIntoView(SequencerPlayerListView.SelectedItem);
+            }
+
             //ItemActivated?.Invoke(current);
 
             // Guard against non-positive durations
@@ -288,6 +298,8 @@ namespace YAESU_FT_891_Front_End
 
             LoadSavedSequencerPickerList();
 
+            LoadSavedSequencerPlayerList();
+
             Init_DVS();
         }
 
@@ -307,9 +319,127 @@ namespace YAESU_FT_891_Front_End
             SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].ChannelSlot = ChannelSlots.CH5;
             //overwrite the slot to fixed value CH1 etc
         }
+        private void LoadSavedSequencerPlayerList()
+        {
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS0_Definition, PlaySlots.PS0);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS1_Definition, PlaySlots.PS1);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS2_Definition, PlaySlots.PS2);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS3_Definition, PlaySlots.PS3);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS4_Definition, PlaySlots.PS4);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS5_Definition, PlaySlots.PS5);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS6_Definition, PlaySlots.PS6);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS7_Definition, PlaySlots.PS7);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS8_Definition, PlaySlots.PS8);
+            LoadSafelySequenceList(SequencerPlayerList, FT891S_CatManager.currentRadioState.DVS_Play_POS9_Definition, PlaySlots.PS9);
+        }
+        private void LoadSafelySequenceList(List<DigitalVoiceSystemClass> sourceList, DigitalVoiceSystemClass inspectedDVS, PlaySlots playSlot)
+        {
+            if (inspectedDVS != null)
+            {
+                if (inspectedDVS.ChannelSlot >= (ChannelSlots)PlaySlots.PS0 && inspectedDVS.ChannelSlot <= (ChannelSlots)PlaySlots.Empty)
+                    sourceList[(int)playSlot].ChannelSlot = inspectedDVS.ChannelSlot;
+                else
+                {
+                    sourceList[(int)playSlot].ChannelSlot = (ChannelSlots)PlaySlots.Empty;
+                }
+
+                if (inspectedDVS.RecordingTimeSpan > TimeSpan.Zero)
+                {
+                    sourceList[(int)playSlot].RecordingTimeSpan = inspectedDVS.RecordingTimeSpan;
+                }
+
+                if (!string.IsNullOrWhiteSpace(inspectedDVS.RecordTranscript))
+                {
+                    sourceList[(int)playSlot].RecordTranscript = inspectedDVS.RecordTranscript;
+                }
+
+                if (inspectedDVS.LastPlayingDateTime != DateTime.MinValue)
+                {
+                    sourceList[(int)playSlot].LastPlayingDateTime = inspectedDVS.LastPlayingDateTime;
+                }
+
+                sourceList[(int)playSlot].ActiveStatus = inspectedDVS.ActiveStatus;
+            }
+        }
+        //private DigitalVoiceSystemClass LoadSafelySequenceList2(List<DigitalVoiceSystemClass> sourceList, ListView targetListView,
+        //                                    DigitalVoiceSystemClass inspectedDVS, int index, ChannelSlots? fallbackSlot = null)
+        //{
+        //    var returnedDVSC = new DigitalVoiceSystemClass();
+
+        //    if (sourceList == null || index < 0 || index >= sourceList.Count)
+        //    {
+        //        return returnedDVSC;
+        //    }
+
+        //    var targetItem = sourceList[index] ?? new DigitalVoiceSystemClass();
+        //    sourceList[index] = targetItem;
+
+        //    if (inspectedDVS != null)
+        //    {
+        //        bool hasValidSlot = Enum.IsDefined(typeof(ChannelSlots), inspectedDVS.ChannelSlot);
+        //        if (hasValidSlot)
+        //        {
+        //            targetItem.ChannelSlot = inspectedDVS.ChannelSlot;
+        //        }
+        //        else if (fallbackSlot.HasValue)
+        //        {
+        //            targetItem.ChannelSlot = fallbackSlot.Value;
+        //        }
+
+        //        if (!string.IsNullOrWhiteSpace(inspectedDVS.RecordTranscript))
+        //        {
+        //            targetItem.RecordTranscript = inspectedDVS.RecordTranscript;
+        //        }
+
+        //        if (inspectedDVS.RecordingTimeSpan > TimeSpan.Zero)
+        //        {
+        //            targetItem.RecordingTimeSpan = inspectedDVS.RecordingTimeSpan;
+        //        }
+
+        //        if (inspectedDVS.LastPlayingDateTime != DateTime.MinValue)
+        //        {
+        //            targetItem.LastPlayingDateTime = inspectedDVS.LastPlayingDateTime;
+        //        }
+
+        //        targetItem.ActiveStatus = inspectedDVS.ActiveStatus;
+        //    }
+        //    else if (fallbackSlot.HasValue)
+        //    {
+        //        targetItem.ChannelSlot = fallbackSlot.Value;
+        //    }
+
+        //    // Copy into returnedDVSC so callers get a detached snapshot
+        //    returnedDVSC.SequenceType = targetItem.SequenceType;
+        //    returnedDVSC.ChannelSlot = targetItem.ChannelSlot;
+        //    returnedDVSC.RecordTranscript = targetItem.RecordTranscript;
+        //    returnedDVSC.RecordingTimeSpan = targetItem.RecordingTimeSpan;
+        //    returnedDVSC.LastPlayingDateTime = targetItem.LastPlayingDateTime;
+        //    returnedDVSC.ActiveStatus = targetItem.ActiveStatus;
+
+        //    if (targetListView != null && index < targetListView.Items.Count)
+        //    {
+        //        var rowPanel = new StackPanel
+        //        {
+        //            Orientation = Orientation.Horizontal,
+        //            Height = 18,
+        //            Tag = targetItem
+        //        };
+
+        //        var borderBrush = new SolidColorBrush(Colors.Gray);
+        //        rowPanel.Children.Add(CreateCellBorder(CreateValueLabel(targetItem.ChannelSlot), 36, new Thickness(1), borderBrush));
+        //        rowPanel.Children.Add(CreateCellBorder(CreateValueLabel(targetItem.RecordTranscript), 176, new Thickness(0, 1, 1, 1), borderBrush));
+        //        rowPanel.Children.Add(CreateCellBorder(CreateValueLabel(targetItem.RecordingTimeSpan.Seconds), 36, new Thickness(0, 1, 1, 1), borderBrush));
+
+        //        targetListView.Items[index] = rowPanel;
+        //    }
+
+        //    return returnedDVSC;
+        //}
         private void Init_DVS()
         {
             RefreshSequencePickerListView();
+
+            RefreshSequencePlayerListView();
 
             Init_PlayButtons();
         }
@@ -334,7 +464,36 @@ namespace YAESU_FT_891_Front_End
 
             foreach (DigitalVoiceSystemClass newItem in SequencerPickerList)
             {
-                CreateSequencePickerListViewItem(SequencerPickerListView, newItem);
+                CreateSequenceListViewItem(SequencerPickerListView, newItem);
+            }
+        }
+        private void RefreshSequencePlayerListView()
+        {
+            SequencerPlayerListView.Items.Clear();
+
+            foreach (DigitalVoiceSystemClass newItem in SequencerPlayerList)
+            {
+                CreateSequenceListViewItem(SequencerPlayerListView, newItem);
+            }
+        }
+        private void EmptySequencePlayerSelectedItem(int selectedIndex)
+        {
+            SequencerPlayerList[selectedIndex].ChannelSlot = ChannelSlots.TS0;
+            SequencerPlayerList[selectedIndex].RecordTranscript = "EMPTY";
+            SequencerPlayerList[selectedIndex].RecordingTimeSpan = TimeSpan.Zero;
+            SequencerPlayerList[selectedIndex].ActiveStatus = ActiveStates.IdleRecord;
+
+            UpdateDVSPlayDefinitions((PlaySlots)selectedIndex);
+        }
+        private void EmptySequencePlayerList()
+        {
+            int index = 0;
+
+            foreach (DigitalVoiceSystemClass item in SequencerPlayerList)
+            {
+                EmptySequencePlayerSelectedItem(index);
+
+                index++;
             }
         }
 
@@ -364,6 +523,42 @@ namespace YAESU_FT_891_Front_End
             return isPlaying;
         }
 
+        private void UpdateDVSPlayDefinitions(PlaySlots ps)
+        {
+            switch(ps)
+            {
+                case PlaySlots.PS0:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS0_Definition = SequencerPlayerList[(int)PlaySlots.PS0];
+                    break;
+                case PlaySlots.PS1:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS1_Definition = SequencerPlayerList[(int)PlaySlots.PS1];
+                    break;
+                case PlaySlots.PS2:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS2_Definition = SequencerPlayerList[(int)PlaySlots.PS2];
+                    break;
+                case PlaySlots.PS3:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS3_Definition = SequencerPlayerList[(int)PlaySlots.PS3];
+                    break;
+                case PlaySlots.PS4:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS4_Definition = SequencerPlayerList[(int)PlaySlots.PS4];
+                    break;
+                case PlaySlots.PS5:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS5_Definition = SequencerPlayerList[(int)PlaySlots.PS5];
+                    break;
+                case PlaySlots.PS6:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS6_Definition = SequencerPlayerList[(int)PlaySlots.PS6];
+                    break;
+                case PlaySlots.PS7:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS7_Definition = SequencerPlayerList[(int)PlaySlots.PS7];
+                    break;
+                case PlaySlots.PS8:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS8_Definition = SequencerPlayerList[(int)PlaySlots.PS8];
+                    break;
+                case PlaySlots.PS9:
+                    FT891S_CatManager.currentRadioState.DVS_Play_POS9_Definition = SequencerPlayerList[(int)PlaySlots.PS9];
+                    break;
+            }
+        }
         DateTime PlayRecordStartTime = DateTime.MinValue;
         DateTime CH1_PlayStartDateTime = DateTime.MinValue;
         public async void SequencerPickerButtonSelection(byte buttonClicked)
@@ -380,8 +575,14 @@ namespace YAESU_FT_891_Front_End
                             RecordingTimeSpan = SequencerPickerList[SequencerPickerListView.SelectedIndex].RecordingTimeSpan
                         };
 
-                        CreateSequencePickerListViewItem(SequencerPlayerListView, newItem);
-                        SequencerPlayerList.Add(newItem);
+                        if (SequencerPlayerListView.SelectedIndex != -1)
+                        {
+                            SequencerPlayerList[SequencerPlayerListView.SelectedIndex] = newItem;
+                            
+                            UpdateDVSPlayDefinitions((PlaySlots)SequencerPlayerListView.SelectedIndex);
+                            
+                            RefreshSequencePlayerListView();
+                        }
                     }
                     break;
                 case SequencerPickerButtons.EditTransscript:
@@ -675,13 +876,18 @@ namespace YAESU_FT_891_Front_End
                 case SequencerPlayerButtons.RemoveSelectedSequence:
                     if (SequencerPlayerListView.SelectedIndex != -1)
                     {
-                        SequencerPlayerList.RemoveAt(SequencerPlayerListView.SelectedIndex);
-                        SequencerPlayerListView.Items.RemoveAt(SequencerPlayerListView.SelectedIndex);
+                        EmptySequencePlayerSelectedItem(SequencerPlayerListView.SelectedIndex);
+                        RefreshSequencePlayerListView();
                     }
                     break;
                 case SequencerPlayerButtons.RemoveAllSequences:
-                    SequencerPlayerListView.Items.Clear();
-                    SequencerPlayerList.Clear();
+                    DialogCompletedEventArgs dcear = mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Request_DvsPlayerClear);
+
+                    if (dcear?.Decision == DialogDecision.Primary)
+                    {
+                        EmptySequencePlayerList();
+                        RefreshSequencePlayerListView();
+                    }
                     break;
                 case SequencerPlayerButtons.PlayStopSequence:
                     PlayStopSequenceToggle();
@@ -703,7 +909,7 @@ namespace YAESU_FT_891_Front_End
             else
             {
                 SequencePlayerDispatcherTimer.Stop();
-                SequencePlayerDispatcherTimer.Interval = TimeSpan.FromSeconds(1);
+                SequencePlayerDispatcherTimer.Interval = TimeSpan.Zero;
                 SequencePlayerDispatcherTimer.Start();
 
                 PlayStopButtonBorder.ToolTip = "Pause Sequence Player";
@@ -1030,7 +1236,13 @@ namespace YAESU_FT_891_Front_End
                     }
                     break;
                 case SequencerFunctionButtons.ResetAllToDefault:
-                    //do reset all to default
+                    DialogCompletedEventArgs dcear = mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Request_DvsPlayerClear);
+
+                    if (dcear?.Decision == DialogDecision.Primary)
+                    {
+                        EmptySequencePlayerList();
+                        RefreshSequencePlayerListView();
+                    }
                     break;
             }
         }
@@ -1067,7 +1279,7 @@ namespace YAESU_FT_891_Front_End
 
         }
 
-        private void CreateSequencePickerListViewItem(ListView listView, DigitalVoiceSystemClass newItem)
+        private void CreateSequenceListViewItem(ListView listView, DigitalVoiceSystemClass newItem)
         {
             var rowPanel = new StackPanel
             {
