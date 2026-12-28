@@ -146,9 +146,9 @@
                 <Border Canvas.Left="268" Canvas.Top="0" BorderThickness="1" BorderBrush="LightGray" Padding="0">
                     <Canvas Width="52" Height="126" VerticalAlignment="Top">
 
-                        <Border x:Name="PlayBackSpeedBorder" Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Playback Speed Factor" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
+                        <Border x:Name="RandomisePauseTimeBorder" Tag="0" Canvas.Left="0" Canvas.Top="0" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Randomise Pause Time" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
                             <Grid>
-                                <fa:FontAwesome x:Name="PlayBackSpeedFontAwesome" Icon="ClockOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
+                                <fa:FontAwesome x:Name="RandomisePauseTimeFontAwesome" Icon="ClockOutline" Style="{StaticResource StationScopeTransportButtonsFontAwesomeIconStyle}"/>
                             </Grid>
                         </Border>
                         <Border Tag="1" Canvas.Left="0" Canvas.Top="25" Style="{StaticResource StationScopeTransportButtonBorderStyle}" ToolTip="Empty Sequence From Player" MouseLeftButtonDown="SequencerPlayerButtons_MouseLeftButtonDown">
@@ -264,10 +264,10 @@
                     <TextBlock Text="SD CARD" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
-            <Border Tag="12" Canvas.Left="539" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="80" MouseLeftButtonDown="SequencerFunctionButtons_MouseLeftButtonDown">
+            <Border Tag="12" Canvas.Left="539" Canvas.Top="129" Style="{StaticResource DVSButtonBorderStyle}" Width="80">
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="RESET ALL" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
-                    <TextBlock Text="TO DEFAULT" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
+                    <TextBlock Text="RANDOM" Style="{StaticResource StationScopeButtonATextBlockStyle}" Foreground="White"/>
+                    <TextBlock x:Name="RandomPauseTimeTextBlock" Text="None" Style="{StaticResource StationScopeButtonBTextBlockStyle}" Foreground="White"/>
                 </StackPanel>
             </Border>
 

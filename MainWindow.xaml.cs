@@ -818,7 +818,7 @@ namespace YAESU_FT_891_Front_End
                 // --- SHORT PRESS ACTION (Released early) ---
                 AnimateButtonClick(c, async () =>
                 {
-
+                    ActionABCButtons(FT891S_CatManager.currentRadioState.ButtonA_Definition.ShortLabel);
                 });
             }
         }
@@ -863,7 +863,7 @@ namespace YAESU_FT_891_Front_End
                 // --- SHORT PRESS ACTION (Released early) ---
                 AnimateButtonClick(c, async () =>
                 {
-
+                    ActionABCButtons(FT891S_CatManager.currentRadioState.ButtonB_Definition.ShortLabel);
                 });
             }
         }
@@ -908,7 +908,7 @@ namespace YAESU_FT_891_Front_End
                 // --- SHORT PRESS ACTION (Released early) ---
                 AnimateButtonClick(c, async () =>
                 {
-
+                    ActionABCButtons(FT891S_CatManager.currentRadioState.ButtonC_Definition.ShortLabel);
                 });
             }
         }
@@ -2190,21 +2190,60 @@ namespace YAESU_FT_891_Front_End
         {
             _pendingDefinition = e.ControlDefinition;
 
+            string shortLabel = "BootUp";
+
             switch (currentFunctionButton)
             {
                 case FT891_FunctionButton.A:
                     FT891S_CatManager.currentRadioState.ButtonA_Definition = _pendingDefinition;
                     AButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonA_Definition.ShortLabel;
+                    shortLabel = FT891S_CatManager.currentRadioState.ButtonA_Definition.ShortLabel;
                     break;
                 case FT891_FunctionButton.B:
                     FT891S_CatManager.currentRadioState.ButtonB_Definition = _pendingDefinition;
                     BButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonB_Definition.ShortLabel;
+                    shortLabel = FT891S_CatManager.currentRadioState.ButtonB_Definition.ShortLabel;
                     break;
                 case FT891_FunctionButton.C:
                     FT891S_CatManager.currentRadioState.ButtonC_Definition = _pendingDefinition;
                     CButtonLabelLabel.Content = FT891S_CatManager.currentRadioState.ButtonC_Definition.ShortLabel;
+                    shortLabel = FT891S_CatManager.currentRadioState.ButtonC_Definition.ShortLabel;
                     break;
             }
+
+            ActionABCButtons(shortLabel);
+        }
+        private void ActionABCButtons(string shortLabel)
+        {
+            int tranceiverMode = TranceiverModes.BootUp;
+
+            switch (shortLabel)
+            {
+                case "BootUp":
+                    tranceiverMode = TranceiverModes.BootUp;
+                    break;
+                case "Waterfall":
+                    tranceiverMode = TranceiverModes.MainWaterfall;
+                    break;
+                case "StationScope":
+                    tranceiverMode = TranceiverModes.StationScope;
+                    break;
+                case "NoiseFilters":
+                    tranceiverMode = TranceiverModes.NoiseFilters;
+                    break;
+                case "MorseCode":
+                    tranceiverMode = TranceiverModes.MorseCode;
+                    break;
+                case "VoiceSystem":
+                    tranceiverMode = TranceiverModes.DigitalVoiceSystem;
+                    break;
+                case "None":
+                default:
+                    tranceiverMode = TranceiverModes.BootUp;
+                    break;
+            }
+
+            tranceiverDisplayModes.SwitchToTranceiverMode(tranceiverMode);
         }
         private void Init_FunctionButtonsABC()
         {
@@ -2372,6 +2411,8 @@ namespace YAESU_FT_891_Front_End
             tuningStep = selectedFrequency;
 
             FT891S_CatManager.currentRadioState.TuneStep = selectedStep;
+
+            StepTextBlock.Text = $"{selectedFrequency} Hz";
 
             if (ConsoleDebugLevel == ConsoleDebugLevels.All)
             {

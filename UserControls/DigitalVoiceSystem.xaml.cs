@@ -28,7 +28,7 @@ namespace YAESU_FT_891_Front_End
     }
     public struct SequencerPlayerButtons
     {
-        public const int PlayBackSpeedFactor = 0;
+        public const int RandomisePauseTime = 0;
         public const int RemoveSelectedSequence = 1;
         public const int RemoveAllSequences = 2;
         public const int PlayStopSequence = 3;
@@ -204,7 +204,9 @@ namespace YAESU_FT_891_Front_End
             Console.WriteLine("Dispatcher Timer Has Run!");
             ActivateAndScheduleCurrentSequencePlayerItem();
         }
-       
+
+        private static readonly Random _random = new Random();
+        private static readonly object _randomLock = new object();
         private async void ActivateAndScheduleCurrentSequencePlayerItem()
         {
             if (SequencerPlayerList == null || SequencePlayerCurrentIndex < 0 || SequencePlayerCurrentIndex >= SequencerPlayerList.Count)
@@ -250,7 +252,32 @@ namespace YAESU_FT_891_Front_End
             //ItemActivated?.Invoke(current);
 
             // Guard against non-positive durations
-            var delay = current.RecordingTimeSpan <= TimeSpan.Zero ? TimeSpan.FromMilliseconds(1) : current.RecordingTimeSpan;
+            var delay = current.RecordingTimeSpan <= TimeSpan.Zero
+                            ? TimeSpan.FromMilliseconds(1)
+                            : current.RecordingTimeSpan;
+
+            if (RandomisePauseTimeActive && current.ChannelSlot == ChannelSlots.TS0)
+            {
+                const double jitter = 0.25;
+                double sample;
+                lock (_randomLock)
+                {
+                    sample = _random.NextDouble(); // [0.0, 1.0)
+                }
+
+                double multiplier = 1.0 + (sample * 2.0 - 1.0) * jitter; // [0.75, 1.25]
+                delay = TimeSpan.FromTicks((long)(delay.Ticks * multiplier));
+
+                // Optional: keep a minimum floor so you don't end up with 0 ticks
+                if (delay < TimeSpan.FromMilliseconds(1))
+                    delay = TimeSpan.FromMilliseconds(1);
+
+                RandomPauseTimeTextBlock.Text = $"{delay.TotalSeconds:F2}s";
+            }
+            else
+            {
+                RandomPauseTimeTextBlock.Text = "None";
+            }
 
             SequencePlayerDispatcherTimer.Stop();
             SequencePlayerDispatcherTimer.Interval = delay;
@@ -866,12 +893,13 @@ namespace YAESU_FT_891_Front_End
         }
         
         bool PlayLoopActive = false;
+        bool RandomisePauseTimeActive = false;
         public void SequencerPlayerButtonSelection(byte buttonClicked)
         {
             switch (buttonClicked)
             {
-                case SequencerPlayerButtons.PlayBackSpeedFactor:
-                    
+                case SequencerPlayerButtons.RandomisePauseTime:
+                    RandomisePauseTimeToggle();
                     break;
                 case SequencerPlayerButtons.RemoveSelectedSequence:
                     if (SequencerPlayerListView.SelectedIndex != -1)
@@ -895,6 +923,21 @@ namespace YAESU_FT_891_Front_End
                 case SequencerPlayerButtons.PlayLoop:
                     LoopSequenceToggle();
                     break;
+            }
+        }
+        private void RandomisePauseTimeToggle()
+        {
+            if (!(RandomisePauseTimeActive))
+            {
+                RandomisePauseTimeActive = true;
+                RandomisePauseTimeFontAwesome.Foreground = new SolidColorBrush(Colors.Red);
+                RandomisePauseTimeBorder.ToolTip = "Disable Random Pause Time";
+            }
+            else
+            {
+                RandomisePauseTimeActive = false;
+                RandomisePauseTimeFontAwesome.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
+                RandomisePauseTimeBorder.ToolTip = "Enable Random Pause Time";
             }
         }
         public void PlayStopSequenceToggle()

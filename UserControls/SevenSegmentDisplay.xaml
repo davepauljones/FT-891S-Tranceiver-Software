@@ -9,6 +9,7 @@
              Focusable="True"
              KeyDown="SevenSegmentUserControl_KeyDown"
              MouseLeftButtonDown="SevenSegmentUserControl_MouseLeftButtonDown"
+             MouseDoubleClick="SevenSegmentUserControl_MouseDoubleClick"
              MouseWheel="SevenSegmentUserControl_MouseWheel"
              MouseLeave="SevenSegmentUserControl_MouseLeave">
 

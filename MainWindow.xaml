@@ -351,7 +351,9 @@
                  PreviewMouseWheel="VFOKnobAreaCanvas_PreviewMouseWheel"
                  PreviewMouseDown="VFOKnobAreaCanvas_PreviewMouseDown"
                  PreviewMouseMove="VFOKnobAreaCanvas_PreviewMouseMove"
-                 PreviewMouseUp="VFOKnobAreaCanvas_PreviewMouseUp"/>
+                 PreviewMouseUp="VFOKnobAreaCanvas_PreviewMouseUp">
+                        <TextBlock x:Name="StepTextBlock" Canvas.Left="166" Canvas.Top="16" Text="1000000Hz" Width="70" Height="18" FontSize="14" Foreground="White" Opacity="0.4" TextAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False" />
+                    </Canvas>
 
                     <Canvas x:Name="FButtonCanvas"
                 Width="90"
@@ -1449,7 +1451,7 @@
                         <modeUserControl:ModeUserControl x:Name="modeUserControl" Canvas.Left="170" Canvas.Top="-12" Panel.ZIndex="1" Width="300" Height="166" ModeChanged="ModeUserControl_ModeChanged" Visibility="Hidden"/>
 
                         <!-- Picker Overlay (starts collapsed/hidden) -->
-                        <local:FunctionKeyPickerControl x:Name="CatFunctionPicker" Canvas.Left="30" Canvas.Top="-100" Panel.ZIndex="1"  HorizontalAlignment="Center" VerticalAlignment="Center"
+                        <local:DisplayPickerControl x:Name="CatFunctionPicker" Canvas.Left="80" Canvas.Top="4" Panel.ZIndex="1"  HorizontalAlignment="Center" VerticalAlignment="Center"
                                         CatFunctionPicked="CatFunctionPicker_CatFunctionPicked" Visibility="Collapsed"/>
 
                     </Canvas>

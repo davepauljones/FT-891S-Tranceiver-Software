@@ -108,6 +108,22 @@ namespace YAESU_FT_891_Front_End
             };
         }
 
+        private void SevenSegmentUserControl_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton != MouseButton.Left)
+                return;
+
+            HexDigit = HexDigits.Zero;
+            ScrollWheelEnabled = true;
+            IsEditing = true;
+            this.Background = new SolidColorBrush(Colors.Orange);
+            this.Focus();
+
+            var bindingExpression = this.GetBindingExpression(HexDigitProperty);
+            bindingExpression?.UpdateSource();
+
+            e.Handled = true;
+        }
 
         private static void OnHexDigitChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
