@@ -101,19 +101,27 @@ namespace YAESU_FT_891_Front_End
         {
             if (GainSlider == null) return;
 
-            GainSlider.Minimum = Minimum;
-            GainSlider.Maximum = Maximum;
-
-            DoubleCollection ticks = new DoubleCollection();
-            double range = Maximum - Minimum;
-            double step = range / 8.0;
-
-            for (int i = 0; i <= 8; i++)
+            _isUpdatingSlider = true;
+            try
             {
-                ticks.Add(Math.Round(Minimum + (step * i)));
-            }
+                GainSlider.Minimum = Minimum;
+                GainSlider.Maximum = Maximum;
 
-            GainSlider.Ticks = ticks;
+                DoubleCollection ticks = new DoubleCollection();
+                double range = Maximum - Minimum;
+                double step = range / 8.0;
+
+                for (int i = 0; i <= 8; i++)
+                {
+                    ticks.Add(Math.Round(Minimum + (step * i)));
+                }
+
+                GainSlider.Ticks = ticks;
+            }
+            finally
+            {
+                _isUpdatingSlider = false;
+            }
         }
 
         public void SetSupportedGains(IEnumerable<int> supportedGains)

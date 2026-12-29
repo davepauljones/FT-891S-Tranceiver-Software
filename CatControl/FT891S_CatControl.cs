@@ -1413,7 +1413,10 @@ namespace FT891S_CatControl
                     case 7:
                         if (mainWindow.TranceiverTXRXState == TranceiverStates.RadioTXOff)
                         {
-                            await SendCatCommandAsync("RG", "0", mainWindow._catManager.OutGoingDataLoopDelay);
+                            if (FT891S_CatManager.currentRadioState.CurrentRFDialFunction == RFDialFunctionModes.RFDial_RF)
+                                await SendCatCommandAsync("RG", "0", mainWindow._catManager.OutGoingDataLoopDelay);
+                            else if (FT891S_CatManager.currentRadioState.CurrentRFDialFunction == RFDialFunctionModes.RFDial_SQL)
+                                await SendCatCommandAsync("SQ", "0", mainWindow._catManager.OutGoingDataLoopDelay);
                         }
                         break;
                     case 8:

@@ -606,7 +606,7 @@ namespace YAESU_FT_891_Front_End
                     // 2. Add the step to the current value
                     proposedValue = FT891S_CatManager.currentRadioState.SQGain + step;
 
-                    // 3. Force it to stay strictly between 0 and 255
+                    // 3. Force it to stay strictly between 0 and 100
 
                     FT891S_CatManager.currentRadioState.SQGain = Math.Min(Math.Max(proposedValue, 0), FT891S_CatManager.currentRadioState.SQGainMaxValue);
 
@@ -1066,7 +1066,7 @@ namespace YAESU_FT_891_Front_End
 
             frequencyManagement.SetFrequency(MemorySlot.MemorySlots.VFO_A, item.station.Frequency, MainFrequencyTextBlock);
 
-            await _catManager.SendCatCommandAsync("RG", new object[] { 0, 30 }, _catManager.OutGoingDataLoopDelay);
+            await _catManager.SendCatCommandAsync("RG", new object[] { 0, FT891S_CatManager.currentRadioState.RFGainMaxValue }, _catManager.OutGoingDataLoopDelay);
         }
         private async void QMBListView_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -1092,7 +1092,7 @@ namespace YAESU_FT_891_Front_End
 
             frequencyManagement.SetFrequency(MemorySlot.MemorySlots.VFO_A, item.station.Frequency, MainFrequencyTextBlock);
 
-            await _catManager.SendCatCommandAsync("RG", new object[] { 0, 30 }, _catManager.OutGoingDataLoopDelay);
+            await _catManager.SendCatCommandAsync("RG", new object[] { 0, FT891S_CatManager.currentRadioState.RFGainMaxValue }, _catManager.OutGoingDataLoopDelay);
 
             if (ConsoleDebugLevel == ConsoleDebugLevels.CurrentDebug)
             {
@@ -1339,27 +1339,27 @@ namespace YAESU_FT_891_Front_End
                         }
                         break;
                     case RFDialFunctionModes.RFDial_SQL:
-                        //if (FT891S_CatManager.currentRadioState.RFGain > 0 && FT891S_CatManager.currentRadioState.RFGain < FT891S_CatManager.currentRadioState.RFGainMaxValue)
-                        //{
-                        //    lastRFGain = FT891S_CatManager.currentRadioState.RFGain;
+                        if (FT891S_CatManager.currentRadioState.SQGain > 0 && FT891S_CatManager.currentRadioState.SQGain < FT891S_CatManager.currentRadioState.SQGainMaxValue)
+                        {
+                            lastSQGain = FT891S_CatManager.currentRadioState.SQGain;
 
-                        //    FT891S_CatManager.currentRadioState.RFGain = 0;
-                        //    RFGainTextBlock.Foreground = new SolidColorBrush(Colors.Red);
-                        //    await _catManager.SendCatCommandAsync("RG", new object[] { 0, 0 }, _catManager.OutGoingDataLoopDelay);
-                        //}
-                        //else
-                        //{
-                        //    FT891S_CatManager.currentRadioState.RFGain = lastRFGain;
-                        //    RFGainTextBlock.Foreground = new SolidColorBrush(Colors.White);
-                        //    await _catManager.SendCatCommandAsync("RG", new object[] { 0, lastRFGain }, _catManager.OutGoingDataLoopDelay);
-                        //}
+                            FT891S_CatManager.currentRadioState.SQGain = 0;
+                            RFGainTextBlock.Foreground = new SolidColorBrush(Colors.Red);
+                            await _catManager.SendCatCommandAsync("SQ", new object[] { 0, 0 }, _catManager.OutGoingDataLoopDelay);
+                        }
+                        else
+                        {
+                            FT891S_CatManager.currentRadioState.SQGain = lastSQGain;
+                            RFGainTextBlock.Foreground = new SolidColorBrush(Colors.White);
+                            await _catManager.SendCatCommandAsync("SQ", new object[] { 0, lastSQGain }, _catManager.OutGoingDataLoopDelay);
+                        }
 
-                        //// --- WE CLICKED ---
-                        //if (ConsoleDebugLevel == ConsoleDebugLevels.CurrentDebug)
-                        //{
-                        //    Console.WriteLine("RFGainKnobAreaCanvas_MouseLeftButtonDown (Triggered via fast-click threshold) = " + lastRFGain);
-                        //    Console.WriteLine(FT891S_CatManager.currentRadioState.RFGain);
-                        //}
+                        // --- WE CLICKED ---
+                        if (ConsoleDebugLevel == ConsoleDebugLevels.CurrentDebug)
+                        {
+                            Console.WriteLine("RFGainKnobAreaCanvas_MouseLeftButtonDown (Triggered via fast-click threshold) = " + lastSQGain);
+                            Console.WriteLine(FT891S_CatManager.currentRadioState.SQGain);
+                        }
                         break;
                 }
 
@@ -1931,11 +1931,13 @@ namespace YAESU_FT_891_Front_End
                     FT891S_CatManager.currentRadioState.CurrentRFDialFunction = RFDialFunctionModes.RFDial_RF;
                     RFLabelBorder.Opacity = 1;
                     await _catManager.SendCatCommandAsync("EX", "0301020", _catManager.OutGoingDataLoopDelay);
+                    await _catManager.SendCatCommandAsync("RG", new object[] { 0, FT891S_CatManager.currentRadioState.RFGain }, _catManager.OutGoingDataLoopDelay);
                     break;
                 case RFDialFunctionModes.RFDial_SQL:
                     FT891S_CatManager.currentRadioState.CurrentRFDialFunction = RFDialFunctionModes.RFDial_SQL;
                     SQLLabelBorder.Opacity = 1;
                     await _catManager.SendCatCommandAsync("EX", "0301021", _catManager.OutGoingDataLoopDelay);
+                    await _catManager.SendCatCommandAsync("SQ", new object[] { 0, FT891S_CatManager.currentRadioState.SQGain }, _catManager.OutGoingDataLoopDelay);
                     break;
                 case RFDialFunctionModes.RFDial_SPR:
                     FT891S_CatManager.currentRadioState.CurrentRFDialFunction = RFDialFunctionModes.RFDial_SPR;
