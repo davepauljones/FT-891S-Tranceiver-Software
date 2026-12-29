@@ -1880,22 +1880,25 @@ namespace YAESU_FT_891_Front_End
             {
                 byte catValue = _modeMapper.ToCAT(radioMode);
 
-                if (radioMode == RadioMode.USB)
-                    await _catManager.SendCatCommandAsync("EX", new object[] { "1107", 0 }, _catManager.OutGoingDataLoopDelay);
-                else if (radioMode == RadioMode.LSB)
-                    await _catManager.SendCatCommandAsync("EX", new object[] { "1107", 1 }, _catManager.OutGoingDataLoopDelay);
-                else if (radioMode == RadioMode.CW_U)
-                    await _catManager.SendCatCommandAsync("EX", new object[] { "0707", 0 }, _catManager.OutGoingDataLoopDelay);
-                else if (radioMode == RadioMode.CW_L)
-                    await _catManager.SendCatCommandAsync("EX", new object[] { "0707", 1 }, _catManager.OutGoingDataLoopDelay);
-                else if (radioMode == RadioMode.DATA_U)
-                    await _catManager.SendCatCommandAsync("EX", new object[] { "0812", 0 }, _catManager.OutGoingDataLoopDelay);
-                else if (radioMode == RadioMode.DATA_L)
-                    await _catManager.SendCatCommandAsync("EX", new object[] { "0812", 1 }, _catManager.OutGoingDataLoopDelay);
-                else if (radioMode == RadioMode.RTTY_U)
-                    await _catManager.SendCatCommandAsync("EX", new object[] { "1011", 0 }, _catManager.OutGoingDataLoopDelay);
-                else if (radioMode == RadioMode.RTTY_L)
-                    await _catManager.SendCatCommandAsync("EX", new object[] { "1011", 1 }, _catManager.OutGoingDataLoopDelay);
+                if (FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FT_891)
+                {
+                    if (radioMode == RadioMode.USB)
+                        await _catManager.SendCatCommandAsync("EX", new object[] { "1107", 0 }, _catManager.OutGoingDataLoopDelay);
+                    else if (radioMode == RadioMode.LSB)
+                        await _catManager.SendCatCommandAsync("EX", new object[] { "1107", 1 }, _catManager.OutGoingDataLoopDelay);
+                    else if (radioMode == RadioMode.CW_U)
+                        await _catManager.SendCatCommandAsync("EX", new object[] { "0707", 0 }, _catManager.OutGoingDataLoopDelay);
+                    else if (radioMode == RadioMode.CW_L)
+                        await _catManager.SendCatCommandAsync("EX", new object[] { "0707", 1 }, _catManager.OutGoingDataLoopDelay);
+                    else if (radioMode == RadioMode.DATA_U)
+                        await _catManager.SendCatCommandAsync("EX", new object[] { "0812", 0 }, _catManager.OutGoingDataLoopDelay);
+                    else if (radioMode == RadioMode.DATA_L)
+                        await _catManager.SendCatCommandAsync("EX", new object[] { "0812", 1 }, _catManager.OutGoingDataLoopDelay);
+                    else if (radioMode == RadioMode.RTTY_U)
+                        await _catManager.SendCatCommandAsync("EX", new object[] { "1011", 0 }, _catManager.OutGoingDataLoopDelay);
+                    else if (radioMode == RadioMode.RTTY_L)
+                        await _catManager.SendCatCommandAsync("EX", new object[] { "1011", 1 }, _catManager.OutGoingDataLoopDelay);
+                }
 
                 await _catManager.SendCatCommandAsync("MD", new object[] { 0, ((int)Convert.ToInt16(catValue)).ToString("X") }, _catManager.OutGoingDataLoopDelay);
 
@@ -1916,7 +1919,7 @@ namespace YAESU_FT_891_Front_End
                 SetRFDialFunctionMode(tagValue);
             }
         }
-        public void SetRFDialFunctionMode(RFDialFunctionModes dialFunctionMode)
+        public async void SetRFDialFunctionMode(RFDialFunctionModes dialFunctionMode)
         {
             RFLabelBorder.Opacity = 0.3;
             SQLLabelBorder.Opacity = 0.3;
@@ -1927,14 +1930,17 @@ namespace YAESU_FT_891_Front_End
                 case RFDialFunctionModes.RFDial_RF:
                     FT891S_CatManager.currentRadioState.CurrentRFDialFunction = RFDialFunctionModes.RFDial_RF;
                     RFLabelBorder.Opacity = 1;
+                    await _catManager.SendCatCommandAsync("EX", "0301020", _catManager.OutGoingDataLoopDelay);
                     break;
                 case RFDialFunctionModes.RFDial_SQL:
                     FT891S_CatManager.currentRadioState.CurrentRFDialFunction = RFDialFunctionModes.RFDial_SQL;
                     SQLLabelBorder.Opacity = 1;
+                    await _catManager.SendCatCommandAsync("EX", "0301021", _catManager.OutGoingDataLoopDelay);
                     break;
                 case RFDialFunctionModes.RFDial_SPR:
                     FT891S_CatManager.currentRadioState.CurrentRFDialFunction = RFDialFunctionModes.RFDial_SPR;
                     SPRLabelBorder.Opacity = 1;
+                    await _catManager.SendCatCommandAsync("EX", "0301022", _catManager.OutGoingDataLoopDelay);
                     break;
             }
         }

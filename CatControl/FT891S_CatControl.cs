@@ -1346,7 +1346,9 @@ namespace FT891S_CatControl
         {
             if (!(mainWindow.waterFallSweep.SweepActive))
             {
-                await SendCatCommandAsync("BY", OutGoingDataLoopDelay);
+
+                if (FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FT_891)
+                    await SendCatCommandAsync("BY", OutGoingDataLoopDelay);
 
                 await SendCatCommandAsync("FA", OutGoingDataLoopDelay);
 

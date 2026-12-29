@@ -47,7 +47,7 @@ namespace YAESU_FT_891_Front_End
         public const int PlayRecordSD4 = 8;
         public const int PlayRecordSD5 = 9;
         public const int ToggleOverWriteRecordings = 10;
-        public const int ToggleRecordToSdCard = 11;
+        public const int ToggleEnableTX = 11;
         public const int ResetAllToDefault = 12;
     }
     public enum EnableDisableStates
@@ -703,12 +703,24 @@ namespace YAESU_FT_891_Front_End
 
         public void CheckPlayBackStatus()
         {
-            if ((DateTime.Now - CH1_PlayStartDateTime) >= SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].RecordingTimeSpan)
+            if (FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FT_710
+                || FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FTX_1)
             {
                 if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
                 {
                     SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
                     SetSequencerPickerButtonSelection(SequencerFunctionButtons.PlayRecordCH1, SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus);
+                }
+            }
+            else
+            {
+                if ((DateTime.Now - CH1_PlayStartDateTime) >= SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].RecordingTimeSpan)
+                {
+                    if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
+                    {
+                        SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
+                        SetSequencerPickerButtonSelection(SequencerFunctionButtons.PlayRecordCH1, SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus);
+                    }
                 }
             }
             if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Playing)
@@ -731,6 +743,10 @@ namespace YAESU_FT_891_Front_End
                 SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].ActiveStatus = ActiveStates.IdlePlay;
                 SetSequencerPickerButtonSelection(SequencerFunctionButtons.PlayRecordCH5, SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].ActiveStatus);
             }
+
+            if (FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FT_710
+                || FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FTX_1)
+                FT891S_CatManager.currentRadioState.PlaybackState -= 1;
 
             switch (FT891S_CatManager.currentRadioState.PlaybackState)
             {
@@ -762,8 +778,12 @@ namespace YAESU_FT_891_Front_End
                 //    }
                 //    break;
                 case PlaybackStates.PlayingCh1:
-                    //SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus = ActiveStates.Playing;
-                    //SetSequencerPickerButtonSelection(SequencerPickerButtons.PlayRecordCH1, SequencerPickerList[SequencerPickerButtons.PlayRecordCH1].ActiveStatus);
+                    if (FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FT_710
+                        || FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FTX_1)
+                    {
+                        SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus = ActiveStates.Playing;
+                        SetSequencerPickerButtonSelection(SequencerFunctionButtons.PlayRecordCH1, SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus);
+                    }
                     break;
                 case PlaybackStates.PlayingCh2:
                     SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].ActiveStatus = ActiveStates.Playing;
@@ -843,22 +863,7 @@ namespace YAESU_FT_891_Front_End
                     break;
                 case SequencerFunctionButtons.PlayRecordCH5:
                     ApplyChannelState(ChannelSlots.CH5, activeState, SequencePickerPlayButton5FontAwesome, SequencePickerPlayButton5Border);
-                    break;
-                case SequencerFunctionButtons.PlayRecordSD1:
-                    ApplyChannelState(ChannelSlots.SD1, activeState, SequencePickerPlayButtonSD1FontAwesome, SequencePickerPlayButtonSD1Border);
-                    break;
-                case SequencerFunctionButtons.PlayRecordSD2:
-                    ApplyChannelState(ChannelSlots.SD2, activeState, SequencePickerPlayButtonSD2FontAwesome, SequencePickerPlayButtonSD2Border);
-                    break;
-                case SequencerFunctionButtons.PlayRecordSD3:
-                    ApplyChannelState(ChannelSlots.SD3, activeState, SequencePickerPlayButtonSD3FontAwesome, SequencePickerPlayButtonSD3Border);
-                    break;
-                case SequencerFunctionButtons.PlayRecordSD4:
-                    ApplyChannelState(ChannelSlots.SD4, activeState, SequencePickerPlayButtonSD4FontAwesome, SequencePickerPlayButtonSD4Border);
-                    break;
-                case SequencerFunctionButtons.PlayRecordSD5:
-                    ApplyChannelState(ChannelSlots.SD5, activeState, SequencePickerPlayButtonSD5FontAwesome, SequencePickerPlayButtonSD5Border);
-                    break;
+                    break; 
             }
         }
 
@@ -988,7 +993,7 @@ namespace YAESU_FT_891_Front_End
             Init_PlayButtons();
         }
         bool OverWriteRecording = false;
-        bool RecordSdCard = false;
+        bool EnableTX = false;
         private void SetOverWriteRecording(EnableDisableStates enableDisableState)
         {
             if (enableDisableState == EnableDisableStates.Disabled)
@@ -1266,16 +1271,18 @@ namespace YAESU_FT_891_Front_End
                         EnableDisableOverWriteRecordings(ActiveStates.IdlePlay);
                     }
                     break;
-                case SequencerFunctionButtons.ToggleRecordToSdCard:
-                    if (!(RecordSdCard))
+                case SequencerFunctionButtons.ToggleEnableTX:
+                    if (!(EnableTX))
                     {
-                        RecordSdCard = true;
-                        RecordSdCardTextBlock.Foreground = new SolidColorBrush(Colors.Red);
+                        EnableTX = true;
+                        EnableTXTextBlock.Foreground = new SolidColorBrush(Colors.Red);
+                        EnableTXONOFFTextBlock.Text = "ON";
                     }
                     else
                     {
-                        RecordSdCard = false;
-                        RecordSdCardTextBlock.Foreground = new SolidColorBrush(Colors.White);
+                        EnableTX = false;
+                        EnableTXTextBlock.Foreground = new SolidColorBrush(Colors.White);
+                        EnableTXONOFFTextBlock.Text = "OFF";
                     }
                     break;
                 case SequencerFunctionButtons.ResetAllToDefault:
