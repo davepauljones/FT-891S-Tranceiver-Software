@@ -18,6 +18,7 @@ namespace YAESU_FT_891_Front_End
         public const int NoiseFilters = 3;
         public const int MorseCode = 4;
         public const int DigitalVoiceSystem = 5;
+        public const int SWRBandSweep = 6;
         public const int FunctionMenu = 10;
         public const int CatCommandLog = 11;
         public const int Settings = 12;
@@ -63,6 +64,9 @@ namespace YAESU_FT_891_Front_End
 
             TranceiverMode DigitalVoiceSystem = new TranceiverMode { ID = TranceiverModes.DigitalVoiceSystem, ShortName = "DVS SYSTEM", LongName = "DVS SYSTEM", HasTabItem = true };
             TranceiverModesDictionary.Add(TranceiverModes.DigitalVoiceSystem, DigitalVoiceSystem);
+
+            TranceiverMode SWRBandSweep = new TranceiverMode { ID = TranceiverModes.SWRBandSweep, ShortName = "SWR SWEEP", LongName = "SWR BAND SWEEP", HasTabItem = true };
+            TranceiverModesDictionary.Add(TranceiverModes.SWRBandSweep, SWRBandSweep);
 
             TranceiverMode FunctionMenu = new TranceiverMode { ID = TranceiverModes.FunctionMenu, ShortName = "FUNCTION", LongName = "FUNCTION MENU", HasTabItem = false };
             TranceiverModesDictionary.Add(TranceiverModes.FunctionMenu, FunctionMenu);
@@ -121,6 +125,10 @@ namespace YAESU_FT_891_Front_End
                 tranceiverMode = TranceiverModes.DigitalVoiceSystem;
             }
             else if (tranceiverMode == TranceiverModes.DigitalVoiceSystem)
+            {
+                tranceiverMode = TranceiverModes.SWRBandSweep;
+            }
+            else if (tranceiverMode == TranceiverModes.SWRBandSweep)
             {
                 tranceiverMode = TranceiverModes.MainWaterfall;
             }

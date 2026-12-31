@@ -28,7 +28,7 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>4</ApplicationRevision>
+    <ApplicationRevision>5</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -180,6 +180,9 @@
     <Compile Include="UserControls\DisplayPickerControl.xaml.cs">
       <DependentUpon>DisplayPickerControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\SWRBandSweepControl.xaml.cs">
+      <DependentUpon>SWRBandSweepControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Windows\GuruMeditationWindowHelper.cs" />
     <Compile Include="UserControls\DigitalVoiceSystem.xaml.cs">
       <DependentUpon>DigitalVoiceSystem.xaml</DependentUpon>
@@ -278,6 +281,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\DisplayPickerControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\SWRBandSweepControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -238,6 +238,8 @@ namespace YAESU_FT_891_Front_End
 
             DigitalVoiceSystemUserControl.SetMainWindow(this);
 
+            SWRBandSweepUserControl.SetMainWindow(this);
+
             _catManager.StartOutgoingDataLoop();
 
             //Ask rig for Power Switch Status

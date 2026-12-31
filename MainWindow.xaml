@@ -1382,6 +1382,11 @@
                                     <local:DigitalVoiceSystem x:Name="DigitalVoiceSystemUserControl"/>
                                 </Grid>
                             </TabItem>
+                            <TabItem Tag="6">
+                                <Grid>
+                                    <local:SWRBandSweepControl x:Name="SWRBandSweepUserControl"/>
+                                </Grid>
+                            </TabItem>
 
                             <TabItem Tag="11">
                                 <Grid>
