@@ -4,8 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
-             d:DesignHeight="140" d:DesignWidth="460">
-    <Border Width="460" Height="140" Panel.ZIndex="1" CornerRadius="5" Background="Gray" Visibility="Visible">
+             d:DesignHeight="160" d:DesignWidth="460">
+    <Border Width="460" Height="160" Panel.ZIndex="1" CornerRadius="5" Background="Gray" Visibility="Visible">
         <Canvas>
             <TextBlock Text="ABC FUNCTION"
                        Style="{StaticResource SimulatedWaterfallTextBlockStyle}"
@@ -34,7 +34,18 @@
                 <TextBlock Text="DigitalVoiceSystem" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
             </Border>
 
-            <Border x:Name="CLEARBorder" Tag="NONE" Canvas.Left="382" Canvas.Top="110" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" BorderBrush="White" BorderThickness="2" Width="70" Height="21" Background="Gray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+            <!-- Row 3 (y=100) -->
+            <Border x:Name="SWRBandSweepBorder" Tag="SWRBandSweep" Canvas.Left="4" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" Width="150" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="SWRBandSweep" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border Tag="SPARE1" Canvas.Left="154" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" Width="150" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+            <Border Tag="SAPRE2" Canvas.Left="304" Canvas.Top="100" Style="{StaticResource SimulatedWaterfallBorderStyle}" Width="150" CornerRadius="3" Background="LightGray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
+                <TextBlock Text="" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="Black" />
+            </Border>
+
+            <Border x:Name="CLEARBorder" Tag="NONE" Canvas.Left="382" Canvas.Top="130" Style="{StaticResource SimulatedWaterfallBorderStyle}" CornerRadius="3" BorderBrush="White" BorderThickness="2" Width="70" Height="21" Background="Gray" MouseLeftButtonDown="ControlBorder_MouseLeftButtonDown">
                 <TextBlock Text="CLEAR" Style="{StaticResource SimulatedWaterfallTextBlockStyle}" Foreground="White" Margin="0,-1.5,0,0" />
             </Border>
         </Canvas>

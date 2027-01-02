@@ -9,7 +9,8 @@ namespace YAESU_FT_891_Front_End
     {
         Information,
         Requester,
-        Input
+        Input,
+        Warning
     }
 
     public enum DialogDecision
@@ -193,6 +194,13 @@ namespace YAESU_FT_891_Front_End
                         InputTextBox.Focus();
                         InputTextBox.SelectAll();
                     }));
+                    break;
+                case DialogMode.Warning:
+                    ShowInput = false;
+                    ShowSecondaryButton = true;
+                    PrimaryButtonText = "OK";
+                    SecondaryButtonText = "Cancel";
+                    Icon = FontAwesomeIcon.Warning;
                     break;
             }
         }

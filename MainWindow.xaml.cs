@@ -2247,6 +2247,15 @@ namespace YAESU_FT_891_Front_End
                 case "VoiceSystem":
                     tranceiverMode = TranceiverModes.DigitalVoiceSystem;
                     break;
+                case "SWRSweep":
+                    tranceiverMode = TranceiverModes.SWRBandSweep;
+                    break;
+                case "SPARE1":
+                    //tranceiverMode = TranceiverModes.DigitalVoiceSystem;
+                    break;
+                case "SPARE2":
+                    //tranceiverMode = TranceiverModes.DigitalVoiceSystem;
+                    break;
                 case "None":
                 default:
                     tranceiverMode = TranceiverModes.BootUp;

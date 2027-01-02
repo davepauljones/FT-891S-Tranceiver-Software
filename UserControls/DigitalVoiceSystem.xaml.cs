@@ -225,6 +225,11 @@ namespace YAESU_FT_891_Front_End
                 }
                 else
                 {
+                    //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                    //{
+                    //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    //}
+
                     await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
 
                     SequencePlayerDispatcherTimer.Stop();
@@ -258,6 +263,11 @@ namespace YAESU_FT_891_Front_End
 
             if (RandomisePauseTimeActive && current.ChannelSlot == ChannelSlots.TS0)
             {
+                //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                //{
+                //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+                //}
+
                 const double jitter = 0.25;
                 double sample;
                 lock (_randomLock)
@@ -293,26 +303,51 @@ namespace YAESU_FT_891_Front_End
 
             await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
 
+            //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+            //{
+            //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+            //}
+
             switch (current.ChannelSlot)
             {
                 case ChannelSlots.CH1:
                     //Go ahead & Play
+                    //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                    //{
+                    //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    //}
                     await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH1_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     break;
                 case ChannelSlots.CH2:
                     //Go ahead & Play
+                    //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                    //{
+                    //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    //}
                     await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH2_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     break;
                 case ChannelSlots.CH3:
                     //Go ahead & Play
+                    //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                    //{
+                    //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    //}
                     await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH3_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     break;
                 case ChannelSlots.CH4:
                     //Go ahead & Play
+                    //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                    //{
+                    //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    //}
                     await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH4_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     break;
                 case ChannelSlots.CH5:
                     //Go ahead & Play
+                    //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                    //{
+                    //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                    //}
                     await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH5_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     break;
             }
@@ -388,80 +423,7 @@ namespace YAESU_FT_891_Front_End
                 sourceList[(int)playSlot].ActiveStatus = inspectedDVS.ActiveStatus;
             }
         }
-        //private DigitalVoiceSystemClass LoadSafelySequenceList2(List<DigitalVoiceSystemClass> sourceList, ListView targetListView,
-        //                                    DigitalVoiceSystemClass inspectedDVS, int index, ChannelSlots? fallbackSlot = null)
-        //{
-        //    var returnedDVSC = new DigitalVoiceSystemClass();
-
-        //    if (sourceList == null || index < 0 || index >= sourceList.Count)
-        //    {
-        //        return returnedDVSC;
-        //    }
-
-        //    var targetItem = sourceList[index] ?? new DigitalVoiceSystemClass();
-        //    sourceList[index] = targetItem;
-
-        //    if (inspectedDVS != null)
-        //    {
-        //        bool hasValidSlot = Enum.IsDefined(typeof(ChannelSlots), inspectedDVS.ChannelSlot);
-        //        if (hasValidSlot)
-        //        {
-        //            targetItem.ChannelSlot = inspectedDVS.ChannelSlot;
-        //        }
-        //        else if (fallbackSlot.HasValue)
-        //        {
-        //            targetItem.ChannelSlot = fallbackSlot.Value;
-        //        }
-
-        //        if (!string.IsNullOrWhiteSpace(inspectedDVS.RecordTranscript))
-        //        {
-        //            targetItem.RecordTranscript = inspectedDVS.RecordTranscript;
-        //        }
-
-        //        if (inspectedDVS.RecordingTimeSpan > TimeSpan.Zero)
-        //        {
-        //            targetItem.RecordingTimeSpan = inspectedDVS.RecordingTimeSpan;
-        //        }
-
-        //        if (inspectedDVS.LastPlayingDateTime != DateTime.MinValue)
-        //        {
-        //            targetItem.LastPlayingDateTime = inspectedDVS.LastPlayingDateTime;
-        //        }
-
-        //        targetItem.ActiveStatus = inspectedDVS.ActiveStatus;
-        //    }
-        //    else if (fallbackSlot.HasValue)
-        //    {
-        //        targetItem.ChannelSlot = fallbackSlot.Value;
-        //    }
-
-        //    // Copy into returnedDVSC so callers get a detached snapshot
-        //    returnedDVSC.SequenceType = targetItem.SequenceType;
-        //    returnedDVSC.ChannelSlot = targetItem.ChannelSlot;
-        //    returnedDVSC.RecordTranscript = targetItem.RecordTranscript;
-        //    returnedDVSC.RecordingTimeSpan = targetItem.RecordingTimeSpan;
-        //    returnedDVSC.LastPlayingDateTime = targetItem.LastPlayingDateTime;
-        //    returnedDVSC.ActiveStatus = targetItem.ActiveStatus;
-
-        //    if (targetListView != null && index < targetListView.Items.Count)
-        //    {
-        //        var rowPanel = new StackPanel
-        //        {
-        //            Orientation = Orientation.Horizontal,
-        //            Height = 18,
-        //            Tag = targetItem
-        //        };
-
-        //        var borderBrush = new SolidColorBrush(Colors.Gray);
-        //        rowPanel.Children.Add(CreateCellBorder(CreateValueLabel(targetItem.ChannelSlot), 36, new Thickness(1), borderBrush));
-        //        rowPanel.Children.Add(CreateCellBorder(CreateValueLabel(targetItem.RecordTranscript), 176, new Thickness(0, 1, 1, 1), borderBrush));
-        //        rowPanel.Children.Add(CreateCellBorder(CreateValueLabel(targetItem.RecordingTimeSpan.Seconds), 36, new Thickness(0, 1, 1, 1), borderBrush));
-
-        //        targetListView.Items[index] = rowPanel;
-        //    }
-
-        //    return returnedDVSC;
-        //}
+        
         private void Init_DVS()
         {
             RefreshSequencePickerListView();
@@ -701,14 +663,37 @@ namespace YAESU_FT_891_Front_End
             }
         }
 
-        public void CheckPlayBackStatus()
+        public async void CheckPlayBackStatus()
         {
+            int TXCount = 0;
+
+            //if (FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FT_710
+            //    || FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FTX_1)
+            //{
+            //    foreach (DigitalVoiceSystemClass dvsc in SequencerPickerList)
+            //    {
+            //        if (dvsc.ActiveStatus == ActiveStates.Playing)
+            //        {
+            //            TXCount++;
+            //        }
+            //    }
+
+            //    if (TXCount == 0)
+            //    {
+            //        if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+            //        {
+            //            await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+            //        }
+            //    }
+            //}
+
             if (FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FT_710
                 || FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FTX_1)
             {
                 if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
                 {
                     SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
+
                     SetSequencerPickerButtonSelection(SequencerFunctionButtons.PlayRecordCH1, SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus);
                 }
             }
@@ -746,7 +731,9 @@ namespace YAESU_FT_891_Front_End
 
             if (FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FT_710
                 || FT891S_CatManager.currentRadioState.RadioID == SelectRadio.RadioIdentifications.FTX_1)
-                FT891S_CatManager.currentRadioState.PlaybackState -= 1;
+            {
+                FT891S_CatManager.currentRadioState.PlaybackState -= 1; 
+            }
 
             switch (FT891S_CatManager.currentRadioState.PlaybackState)
             {
@@ -945,10 +932,12 @@ namespace YAESU_FT_891_Front_End
                 RandomisePauseTimeBorder.ToolTip = "Enable Random Pause Time";
             }
         }
-        public void PlayStopSequenceToggle()
+        public async void PlayStopSequenceToggle()
         {
             if (SequencePlayerDispatcherTimer.IsEnabled)
             {
+                await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+                
                 SequencePlayerDispatcherTimer.Stop();
                 PlayStopButtonBorder.ToolTip = "Start Sequence Player";
                 PlayStopButtonIconFontAwesome.Foreground = (SolidColorBrush)new BrushConverter().ConvertFromString("#7FFFFFFF");
@@ -1018,12 +1007,17 @@ namespace YAESU_FT_891_Front_End
 
                         CH1_PlayStartDateTime = DateTime.Now;
 
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        //}
                         //Go ahead & Play
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH1_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus == ActiveStates.Playing)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH1].ActiveStatus = ActiveStates.IdlePlay;
+
                         //Go ahead & Stop Playing
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
@@ -1067,12 +1061,22 @@ namespace YAESU_FT_891_Front_End
                     if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].ActiveStatus == ActiveStates.IdlePlay)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].ActiveStatus = ActiveStates.Playing;
+
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        //}
                         //Go ahead & Play
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH2_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].ActiveStatus == ActiveStates.Playing)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH2].ActiveStatus = ActiveStates.IdlePlay;
+
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        //}
                         //Go ahead & Stop Playing
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
@@ -1116,12 +1120,22 @@ namespace YAESU_FT_891_Front_End
                     if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH3].ActiveStatus == ActiveStates.IdlePlay)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH3].ActiveStatus = ActiveStates.Playing;
+                        
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        //}
                         //Go ahead & Play
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH3_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH3].ActiveStatus == ActiveStates.Playing)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH3].ActiveStatus = ActiveStates.IdlePlay;
+
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        //}
                         //Go ahead & Stop Playing
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
@@ -1165,12 +1179,22 @@ namespace YAESU_FT_891_Front_End
                     if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH4].ActiveStatus == ActiveStates.IdlePlay)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH4].ActiveStatus = ActiveStates.Playing;
+
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        //}
                         //Go ahead & Play
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH4_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
                     else if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH4].ActiveStatus == ActiveStates.Playing)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH4].ActiveStatus = ActiveStates.IdlePlay;
+
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        //}
                         //Go ahead & Stop Playing
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
@@ -1214,12 +1238,25 @@ namespace YAESU_FT_891_Front_End
                     if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].ActiveStatus == ActiveStates.IdlePlay)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].ActiveStatus = ActiveStates.Playing;
+
                         //Go ahead & Play
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_CH5_PlaybackStart }, mainWindow._catManager.OutGoingDataLoopDelay);
+
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await Task.Delay(10);
+
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, mainWindow._catManager.OutGoingDataLoopDelay);  
+                        //} 
                     }
                     else if (SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].ActiveStatus == ActiveStates.Playing)
                     {
                         SequencerPickerList[SequencerFunctionButtons.PlayRecordCH5].ActiveStatus = ActiveStates.IdlePlay;
+
+                        //if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        //{
+                        //    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        //}
                         //Go ahead & Stop Playing
                         await mainWindow._catManager.SendCatCommandAsync("PB", new object[] { 0, (int)PlayBack.DVS_PlaybackStop }, mainWindow._catManager.OutGoingDataLoopDelay);
                     }
@@ -1280,6 +1317,10 @@ namespace YAESU_FT_891_Front_End
                     }
                     else
                     {
+                        if (EnableTX && FT891S_CatManager.currentRadioState.RadioID != SelectRadio.RadioIdentifications.FT_891)
+                        {
+                            await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, mainWindow._catManager.OutGoingDataLoopDelay);
+                        }
                         EnableTX = false;
                         EnableTXTextBlock.Foreground = new SolidColorBrush(Colors.White);
                         EnableTXONOFFTextBlock.Text = "OFF";

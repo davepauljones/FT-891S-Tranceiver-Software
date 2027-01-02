@@ -85,6 +85,7 @@ namespace FT891S_CatControl
         public BCMode DNFMode { get; set; }
 
         public FastStep FastStep { get; set; }
+        public TXState TXState { get; set; }
         public LockVFO LockVFO { get; set; }
 
         public String ComPort { get; set; }
@@ -383,6 +384,7 @@ namespace FT891S_CatControl
         public int IfShiftHz { get; set; }// SHift from 0-1200Hz in 20Hz steps
     }
     public enum FastStep { FastStep_OFF = 0, FastStep_ON = 1 }
+    public enum TXState { TXState_OFF = 0, TXState_ON = 1, TXReadState = 2 }
     public enum LockVFO { LockVFO_OFF = 0, LockVFO_ON = 1 }
 
     public enum DeveloperModes { DeveloperMode_OFF = 0, DeveloperMode_ON = 1 }
@@ -761,13 +763,6 @@ namespace FT891S_CatControl
                 FT891S_CatManager.currentRadioState.TuneMode = result.Mode;
             }
         );
-        //public static readonly FT891S_CatCommand<int> LM = new FT891S_CatCommand<int>(
-        //    "LM",
-        //    new CatStructure().Expect("P1", 1).Expect("P2", 1),
-        //    new CatStructure().Expect("P1", 1).Expect("P2", 1),
-        //    dict => int.Parse(dict["P1"] + dict["P2"]),
-        //    result => FT891S_CatManager.currentRadioState.RecordState = (RecordStates)result
-        //);
         public static readonly FT891S_CatCommand<RecordingResult> LM = new FT891S_CatCommand<RecordingResult>(
             "LM",
             new CatStructure().Expect("P1", 1).Expect("P2", 1),
@@ -797,6 +792,13 @@ namespace FT891S_CatControl
                 //Do nothing with Dvs
                 FT891S_CatManager.currentRadioState.PlaybackState = result.PlaybackState;
             }
+        );
+        public static readonly FT891S_CatCommand<int> TX = new FT891S_CatCommand<int>(
+            "TX",
+            new CatStructure().Expect("P1", 1),
+            new CatStructure().Expect("P1", 1),
+            dict => int.Parse(dict["P1"]),
+            result => FT891S_CatManager.currentRadioState.TXState = (TXState)result
         );
         public static readonly Dictionary<string, ICatCommand> ParsersByOpCode = new Dictionary<string, ICatCommand>()
         {
@@ -834,7 +836,8 @@ namespace FT891S_CatControl
             { "LK", LK },
             { "AC", AC },
             { "LM", LM },
-            { "PB", PB }
+            { "PB", PB },
+            { "TX", TX }
         };
 
         // Example method to build the transmission string for the radio

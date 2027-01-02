@@ -9,7 +9,8 @@ namespace YAESU_FT_891_Front_End
         GM_Input_DvsRecordingDuration,
         GM_Information_DvsStartRecording,
         GM_Information_DvsRecordingComplete,
-        GM_Request_DvsPlayerClear
+        GM_Request_DvsPlayerClear,
+        GM_Warning_SWRBandSweep
     }
 
     public class GuruMeditationWindowHelper
@@ -79,6 +80,15 @@ namespace YAESU_FT_891_Front_End
                         title: "FT-891S - Requester",
                         message: "Clear Player List:",
                         headerCaption: "Digital Voice System",
+                        icon: FontAwesome.WPF.FontAwesomeIcon.Warning,
+                        defaultInput: "");
+                    break;
+                case GuruMeditationType.GM_Warning_SWRBandSweep:
+                    window.Configure(
+                        mode: DialogMode.Warning,
+                        title: "FT-891S - Warning",
+                        message: "Set your ouput power to MIN 5W and set MODE to FM_N:",
+                        headerCaption: "SWR Band Sweep",
                         icon: FontAwesome.WPF.FontAwesomeIcon.Warning,
                         defaultInput: "");
                     break;

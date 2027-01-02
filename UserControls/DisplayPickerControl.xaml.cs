@@ -16,7 +16,8 @@ namespace YAESU_FT_891_Front_End
         StationScope,
         NoiseFilters,
         MorseCode,
-        DigitalVoiceSystem
+        DigitalVoiceSystem,
+        SWRBandSweep
     }
 
     public sealed class Ft891CatControlDefinition
@@ -81,7 +82,8 @@ namespace YAESU_FT_891_Front_End
                 { Displays.NoiseFilters, Tuple.Create(NoiseFiltersBorder, NoiseFiltersBorder.Child as TextBlock) },
                 { Displays.MorseCode, Tuple.Create(MorseCodeBorder, MorseCodeBorder.Child as TextBlock) },
                 { Displays.DigitalVoiceSystem, Tuple.Create(DigitalVoiceSystemBorder, DigitalVoiceSystemBorder.Child as TextBlock) },
-                
+                { Displays.SWRBandSweep, Tuple.Create(SWRBandSweepBorder, SWRBandSweepBorder.Child as TextBlock) },
+
                 { Displays.NONE, Tuple.Create(CLEARBorder, CLEARBorder.Child as TextBlock) }
             };
 
@@ -93,7 +95,8 @@ namespace YAESU_FT_891_Front_End
                 { Displays.StationScope, new Ft891CatControlDefinition { Display = Displays.StationScope, ShortLabel = "StationScope", CatReadCommand = "FA;", CatWritePrefix = "FB", Description = "Station Scope" } },
                 { Displays.NoiseFilters, new Ft891CatControlDefinition { Display = Displays.NoiseFilters, ShortLabel = "NoiseFilters", CatReadCommand = "FA;", CatWritePrefix = "FB", Description = "Noise Filters" } },
                 { Displays.MorseCode, new Ft891CatControlDefinition { Display = Displays.MorseCode, ShortLabel = "MorseCode", CatReadCommand = "FA;", CatWritePrefix = "FB", Description = "Morse Code" } },
-                { Displays.DigitalVoiceSystem, new Ft891CatControlDefinition { Display = Displays.DigitalVoiceSystem, ShortLabel = "VoiceSystem", CatReadCommand = "FA;", CatWritePrefix = "FB", Description = "Voice System" } }
+                { Displays.DigitalVoiceSystem, new Ft891CatControlDefinition { Display = Displays.DigitalVoiceSystem, ShortLabel = "VoiceSystem", CatReadCommand = "FA;", CatWritePrefix = "FB", Description = "Voice System" } },
+                { Displays.SWRBandSweep, new Ft891CatControlDefinition { Display = Displays.SWRBandSweep, ShortLabel = "SWRSweep", CatReadCommand = "FA;", CatWritePrefix = "FB", Description = "SWR Sweep" } }
             };
         }
 

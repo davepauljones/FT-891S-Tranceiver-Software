@@ -88,6 +88,7 @@ namespace YAESU_FT_891_Front_End
         MainWindow mainWindow;
         private readonly List<Polygon> dynamicVerticalLines = new List<Polygon>();
         private readonly ArrayList[] bandSweepPoints;
+        private readonly ArrayList[] bandPreviousSweepPoints;
 
         private int selectedBandIndex = SweepBands._20M;
         private bool isSweeping;
@@ -101,9 +102,11 @@ namespace YAESU_FT_891_Front_End
         public SWRBandSweepControl()
         {
             bandSweepPoints = new ArrayList[Bands.Length];
+            bandPreviousSweepPoints = new ArrayList[Bands.Length];
             for (int i = 0; i < Bands.Length; i++)
             {
                 bandSweepPoints[i] = new ArrayList();
+                bandPreviousSweepPoints[i] = new ArrayList();
             }
 
             InitializeComponent();
@@ -136,121 +139,10 @@ namespace YAESU_FT_891_Front_End
             selectedBandIndex = bandIndex;
             RebuildVerticalGridLines(Bands[selectedBandIndex]);
             RedrawCurve();
+            RedrawPreviousCurve();
 
             BandSelected?.Invoke(this, selectedBandIndex);
         }
-
-        ////case TranceiverModes.SWRBandSweep:
-        //if (mainWindow.TranceiverTXRXState == TranceiverStates.RadioTXOn)
-        //{
-        //    await SendCatCommandAsync("RM", new object[] { (int) MeterTypes.SWR }, 5);
-        //}
-        //public async void SWRSweepBand(MainWindow mainWindow, SerialPort _port, long startFrequency, long endFrequency, long freqStep)
-        //{
-        //    if (isSweeping) return;
-
-        //    var window = Application.Current.MainWindow as MainWindow;
-        //    window.RigBlurVFOCanvas.Visibility = Visibility.Visible;
-        //    window.RigBlurVFOCanvasBlurEffect.Radius = 4;
-
-        //    StationSeekActiveList.Clear();
-        //    mainWindow.StationScopeListView.Items.Clear();
-
-        //    mainWindow._catManager.StopOutgoingDataLoop();
-
-        //    ChangeSortMode(StationScopeSortModes.Frequency);
-
-        //    IsScanning = true;
-
-        //    await Task.Delay(100);
-
-        //    await mainWindow._catManager.SendCatCommandAsync("RG", new object[] { 0, FT891S_CatManager.currentRadioState.RFGainMaxValue }, mainWindow._catManager.OutGoingDataLoopDelay);
-
-        //    await mainWindow._catManager.SendCatCommandAsync("SQ", new object[] { 0, FT891S_CatManager.currentRadioState.SQGainMinValue }, mainWindow._catManager.OutGoingDataLoopDelay);
-
-        //    await mainWindow._catManager.SendCatCommandAsync("FA", new object[] { startFrequency }, mainWindow._catManager.OutGoingDataLoopDelay);
-
-        //    await Task.Delay(100);
-
-        //    if (mainWindow.TranceiverTXRXState == TranceiverStates.RadioTXOff)
-        //    {
-        //        await mainWindow._catManager.SendCatCommandAsync("RM", new object[] { (int)MeterTypes.DependsOnFrontPanelMETER }, mainWindow._catManager.OutGoingDataLoopDelay);
-        //    }
-
-        //    await Task.Delay(100);
-
-        //    Int32 PositionInTheList = 1;
-
-        //    for (long freq = startFrequency; freq <= endFrequency; freq += freqStep)
-        //    {
-        //        if (freq != startFrequency) await mainWindow._catManager.SendCatCommandAsync("FA", new object[] { freq }, 5);
-
-        //        mainWindow.frequencyManagement.SetFrequencyUI(MemorySlot.MemorySlots.VFO_A, freq, mainWindow.MainFrequencyTextBlock);
-        //        mainWindow.LargeFrequencyDisplay.Frequency = freq;
-
-        //        if (mainWindow.TranceiverTXRXState == TranceiverStates.RadioTXOff)
-        //        {
-        //            if (freq != startFrequency) await mainWindow._catManager.SendCatCommandAsync("RM", new object[] { (int)MeterTypes.DependsOnFrontPanelMETER }, 5);
-        //        }
-
-        //        window.RigBlurVFOCanvas.Visibility = Visibility.Visible;
-        //        window.RigBlurVFOCanvasBlurEffect.Radius = 4;
-
-        //        if (signalStrengthThreshold != CurrentThresholdValue) signalStrengthThreshold = CurrentThresholdValue;
-
-        //        if (mainWindow.ConsoleDebugLevel == ConsoleDebugLevels.CurrentDebug)
-        //        {
-        //            Console.Write("FT891S_CatManager.currentRadioState.CurrentMeterReading is ");
-        //            Console.WriteLine(FT891S_CatManager.currentRadioState.CurrentMeterReading);
-        //            Console.Write("signalStrengthThreshold is ");
-        //            Console.WriteLine(signalStrengthThreshold);
-        //        }
-
-        //        if (MainWindow.GetSMeterInteger(FT891S_CatManager.currentRadioState.CurrentMeterReading) >= signalStrengthThreshold)
-        //        {
-        //            StationSeekClass station = new StationSeekClass { ID = PositionInTheList, Frequency = freq, NumTimesEmpty = 0, SignalStrength = FT891S_CatManager.currentRadioState.CurrentMeterReading };
-
-        //            AddActiveStation(station);
-
-        //            CreateStationScopeUserControlFromStationSeekClass(station);
-
-        //            PositionInTheList++;
-        //        }
-
-        //        if (RequestToStopScanning)
-        //        {
-        //            break;
-        //        }
-        //    }
-
-        //    IsScanning = false;
-        //    RequestToStopScanning = false;
-        //    ButtonSelection(ScanBands._STOP);
-
-        //    Console.Write("mainWindow.modeUserControl._currentMode = ");
-        //    Console.WriteLine(mainWindow.modeUserControl._currentMode);
-
-        //    if (mainWindow.modeUserControl._currentMode == RadioMode.LSB || mainWindow.modeUserControl._currentMode == RadioMode.USB)
-        //        await mainWindow._catManager.SendCatCommandAsync("RG", new object[] { 0, 0 }, mainWindow._catManager.OutGoingDataLoopDelay);
-        //    else
-        //        await mainWindow._catManager.SendCatCommandAsync("SQ", new object[] { 0, FT891S_CatManager.currentRadioState.SQGainDefault }, mainWindow._catManager.OutGoingDataLoopDelay);
-
-        //    await Task.Delay(20);
-
-        //    if (mainWindow.ConsoleDebugLevel == ConsoleDebugLevels.All)
-        //    {
-        //        Console.Write("StationSeekActiveList Count is ");
-        //        Console.WriteLine(StationSeekActiveList.Count);
-        //    }
-        //    await Task.Delay(20);
-
-        //    window.RigBlurVFOCanvas.Visibility = Visibility.Hidden;
-        //    IsScanning = false;
-
-        //    UpdateListLabelCount(mainWindow.StationScopeListView, StationSeekActiveList, mainWindow.FoundStationCountLabel, false);
-
-        //    mainWindow._catManager.StartOutgoingDataLoop();
-        //}
 
         public void SetBandMinSwrReadout(int bandIndex, double minSwr)
         {
@@ -523,6 +415,46 @@ namespace YAESU_FT_891_Front_End
             return ratio * PlotHeight;
         }
 
+        public void PromoteCurrentSweepToPrevious(int? bandIndex = null)
+        {
+            int targetBand = bandIndex ?? selectedBandIndex;
+            if (targetBand < 0 || targetBand >= bandSweepPoints.Length)
+                return;
+
+            ArrayList current = bandSweepPoints[targetBand];
+            if (current.Count == 0)
+                return; // Nothing to keep from a prior sweep
+
+            ArrayList previous = bandPreviousSweepPoints[targetBand];
+            previous.Clear();
+            foreach (object item in current)
+            {
+                previous.Add(item);
+            }
+
+            if (targetBand == selectedBandIndex)
+            {
+                RedrawPreviousCurve();
+            }
+        }
+
+        private void RedrawPreviousCurve()
+        {
+            PointCollection pts = new PointCollection();
+            BandDefinition band = Bands[selectedBandIndex];
+            ArrayList points = bandPreviousSweepPoints[selectedBandIndex];
+
+            foreach (object item in points)
+            {
+                if (!TryExtractPoint(item, out long freqHz, out double swr))
+                    continue;
+
+                pts.Add(new Point(FreqToX(freqHz, band), SwrToY(swr)));
+            }
+
+            PreviousSwrCurvePolyline.Points = pts;
+        }
+
         private void SWRBandSweepButtons_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             var border = sender as Border;
@@ -616,12 +548,127 @@ namespace YAESU_FT_891_Front_End
             }
             else
             {
-                StartStopTextBlock.Foreground = new SolidColorBrush(Colors.Orange);
-                SweepToggleRequested?.Invoke(this, true);
-                _ = RunDummySweepAsync(stepHz: 5000, delayMs: 20, streamLive: true);
+                DialogCompletedEventArgs dceaw = mainWindow.guruMeditationHelper.ShowGuruMeditation(GuruMeditationType.GM_Warning_SWRBandSweep);
+
+                if (dceaw?.Decision == DialogDecision.Primary)
+                {
+                    StartStopTextBlock.Foreground = new SolidColorBrush(Colors.Orange);
+                    SetSweepingState(true);
+                    SweepToggleRequested?.Invoke(this, true);
+                    _ = RunSweepAsync(stepHz: 5000, delayMs: 5, streamLive: true);
+
+                    // _ = RunDummySweepAsync(stepHz: 5000, delayMs: 20, streamLive: true);
+                }
             }
         }
+        public async Task RunSweepAsync(long stepHz = 5000, int delayMs = 25, bool streamLive = true, int? bandIndex = null)
+        {
+            mainWindow._catManager.StopOutgoingDataLoop();
 
+            CancelDummySweep();
+            dummySweepCts = new CancellationTokenSource();
+            CancellationToken token = dummySweepCts.Token;
+
+            int targetBand = bandIndex ?? selectedBandIndex;
+            if (targetBand < 0 || targetBand >= Bands.Length)
+                return;
+
+            BandDefinition band = Bands[targetBand];
+            long spanHz = band.EndHz - band.StartHz;
+            if (spanHz <= 0 || stepHz <= 0)
+                return;
+
+            // Pick a realistic resonance point inside the band and a mild dip depth
+            long centerHz = band.StartHz + (long)(spanHz * 0.42);
+            double bandwidthHz = Math.Max(15_000.0, spanHz * 0.16);
+            double minResonantSwr = 1.25;
+            double maxDetunedSwr = 4.6;
+
+            var rng = new Random(band.Index * 1009 + 7);
+            var dummyData = new ArrayList();
+
+            PromoteCurrentSweepToPrevious(targetBand);
+            SetSweepingState(true);
+            if (streamLive)
+            {
+                ClearSweepData(targetBand);
+            }
+
+            try
+            {
+                if (streamLive)
+                {
+                    await mainWindow._catManager.SendCatCommandAsync("FA", new object[] { band.StartHz }, delayMs);
+
+                    mainWindow.frequencyManagement.SetFrequencyUI(MemorySlot.MemorySlots.VFO_A, band.StartHz, mainWindow.MainFrequencyTextBlock);
+                    mainWindow.LargeFrequencyDisplay.Frequency = band.StartHz;
+
+                    mainWindow.UpdateTranceiverTXRXState(TranceiverStates.RadioTXOn);
+
+                    await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, delayMs);
+
+                    await mainWindow._catManager.SendCatCommandAsync("RM", new object[] { (int)MeterTypes.SWR }, delayMs);
+                }
+
+                for (long freqHz = band.StartHz; freqHz <= band.EndHz; freqHz += stepHz)
+                {
+                    token.ThrowIfCancellationRequested();
+
+                    double normalizedOffset = (freqHz - centerHz) / bandwidthHz;
+                    double dipFactor = 1.0 / (1.0 + normalizedOffset * normalizedOffset); // Lorentzian-style curve
+                    double swr = maxDetunedSwr - (maxDetunedSwr - minResonantSwr) * dipFactor;
+
+                    // Slight measurement jitter + clamp to 1.0..5.0
+                    swr += (rng.NextDouble() - 0.5) * 0.12;
+                    swr = Math.Max(MinSwr, Math.Min(MaxSwr, swr));
+
+                    var point = new SwrSweepPoint(freqHz, swr);
+                    dummyData.Add(point);
+
+                    if (streamLive)
+                    {
+                        await mainWindow._catManager.SendCatCommandAsync("FA", new object[] { freqHz }, delayMs);
+
+                        mainWindow.frequencyManagement.SetFrequencyUI(MemorySlot.MemorySlots.VFO_A, freqHz, mainWindow.MainFrequencyTextBlock);
+                        mainWindow.LargeFrequencyDisplay.Frequency = freqHz;
+
+                        mainWindow.UpdateTranceiverTXRXState(TranceiverStates.RadioTXOn);
+
+                        await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_ON }, delayMs);
+
+                        await mainWindow._catManager.SendCatCommandAsync("RM", new object[] { (int)MeterTypes.SWR }, delayMs);
+
+                        swr = MainWindow.GetSMeterInteger(FT891S_CatManager.currentRadioState.CurrentMeterReading);
+
+                        Console.Write("Current SWR = ");
+                        Console.WriteLine(swr);
+
+                        AddSweepPoint(freqHz, swr, targetBand);
+                        
+                        if (delayMs > 0)
+                        {
+                            //await Task.Delay(delayMs, token);
+                        }
+                    }
+                }
+
+                if (!streamLive)
+                {
+                    SetSweepData(dummyData, targetBand);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Sweep stopped by user or new sweep started
+            }
+            finally
+            {
+                await mainWindow._catManager.SendCatCommandAsync("TX", new object[] { (int)TXState.TXState_OFF }, delayMs);
+                mainWindow.UpdateTranceiverTXRXState(TranceiverStates.RadioTXOff);
+                SetSweepingState(false);
+                mainWindow._catManager.StartOutgoingDataLoop();
+            }
+        }
         private CancellationTokenSource dummySweepCts;
 
         /// <summary>
